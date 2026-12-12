@@ -1,0 +1,22 @@
+# บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด (SIRABHIWAT GROUP CO., LTD.)
+
+> บริษัทวิศวกรรมระบบน้ำครบวงจรในภาคใต้ของประเทศไทย สำนักงานใหญ่ 333 หมู่ที่ 11 ต.ท่าช้าง อ.บางกล่ำ จ.สงขลา 90110 สาขา 55/5 หมู่ที่ 2 ต.ทุ่งบุหลัง อ.ทุ่งหว้า จ.สตูล 91120 โทร 061-558-5522, 081-145-2613 อีเมล sirabhiwat.group@gmail.com
+
+## บริการ
+- [ออกแบบและติดตั้งระบบบำบัดน้ำ](https://siriwat6489-dotcom.github.io/sirabhiwat/services.html#treatment): ออกแบบและติดตั้งระบบผลิตน้ำประปา น้ำดื่ม และระบบบำบัดน้ำเสีย ให้ได้คุณภาพน้ำตามที่หน่วยงานกำหนด โดยทีมวิศวกรสิ่งแวดล้อมของบริษัท
+- [ระบบน้ำหล่อเย็น คูลลิ่ง](https://siriwat6489-dotcom.github.io/sirabhiwat/services.html#cooling): ดูแลระบบน้ำในหอหล่อเย็นและระบบชิลเลอร์ ไม่ให้เกิดตะกรัน สนิม และตะไคร่ ช่วยยืดอายุเครื่องจักรและลดค่าไฟ
+- [งานทุ่นลอยน้ำ HDPE](https://siriwat6489-dotcom.github.io/sirabhiwat/services.html#pontoon): ออกแบบและประกอบทุ่นลอยน้ำ HDPE ทนแดด ทนน้ำเค็ม ไม่เป็นสนิม สำหรับงานบนผิวน้ำทุกรูปแบบ
+- [เชื่อมและวางท่อ HDPE](https://siriwat6489-dotcom.github.io/sirabhiwat/services.html#welding): ทีมช่างพร้อมเครื่องเชื่อม เลือกวิธีเชื่อมให้เหมาะกับขนาดท่อและหน้างาน และทดสอบแรงดันน้ำก่อนส่งมอบทุกงาน
+- [ระบบปั๊มน้ำและระบบประปา](https://siriwat6489-dotcom.github.io/sirabhiwat/services.html#pump): ออกแบบ ติดตั้ง และปรับปรุงระบบปั๊มน้ำและระบบจ่ายน้ำ ให้แรงดันพอ ประหยัดไฟ และซ่อมบำรุงง่าย
+- [จัดซื้อ จัดหาท่อและอุปกรณ์](https://siriwat6489-dotcom.github.io/sirabhiwat/services.html#procurement): จัดหาท่อ ข้อต่อ วาล์ว ปั๊ม และอุปกรณ์ระบบน้ำทุกชนิด ตามสเปกหรือ BOQ ของโครงการ พร้อมจัดส่งถึงหน้างาน
+
+## หน้าเว็บ
+- [เกี่ยวกับเรา](https://siriwat6489-dotcom.github.io/sirabhiwat/about.html)
+- [ผลงาน](https://siriwat6489-dotcom.github.io/sirabhiwat/portfolio.html)
+- [ร่วมงาน](https://siriwat6489-dotcom.github.io/sirabhiwat/careers.html)
+- [ติดต่อ](https://siriwat6489-dotcom.github.io/sirabhiwat/contact.html)
+
+## บริษัทในเครือ
+- หาดใหญ่วอเตอร์ https://www.hatyaiwater.com/
+- ตะวันไพพ์ https://www.tawanpipe.co.th/
+- เซาท์เทค https://www.southtech.co.th/

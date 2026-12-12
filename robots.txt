@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://siriwat6489-dotcom.github.io/sirabhiwat/sitemap.xml
