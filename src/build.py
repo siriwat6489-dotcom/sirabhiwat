@@ -409,6 +409,8 @@ for fn,v in pages.items():
     t,d,b=v[:3]; ex=v[3] if len(v)>3 else ''
     open(f'{OUT}/{fn}','w').write(page(fn,t,d,b,ex))
 open(f'{OUT}/assets/favicon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 46"><rect width="46" height="46" rx="12" fill="#0e63b8"/><path d="M14 30c0 4 4 6 9 6s9-2 9-6-4-5-9-6-9-3-9-7 4-6 9-6 9 2 9 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>')
+INDEXNOW_KEY='358bd514668ebe5b58b85f615e818373'
+open(f'{OUT}/{INDEXNOW_KEY}.txt','w').write(INDEXNOW_KEY)
 open(f'{OUT}/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n')
 open(f'{OUT}/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{url(fn)}</loc><lastmod>2026-12-12</lastmod></url>' for fn in pages)+'</urlset>\n')
 open(f'{OUT}/llms.txt','w').write(f'''# บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด (SIRABHIWAT GROUP CO., LTD.)
