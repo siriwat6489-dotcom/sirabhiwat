@@ -34,7 +34,7 @@ def scene(k,label,vb='0 0 240 170',par='xMidYMid slice',extra=''):
 PHONE1,PHONE2,EMAIL='061-558-5522','081-145-2613','sirabhiwat.group@gmail.com'
 HQ='333 หมู่ที่ 11 ต.ท่าช้าง อ.บางกล่ำ จ.สงขลา 90110'
 BR='55/5 หมู่ที่ 2 ต.ทุ่งบุหลัง อ.ทุ่งหว้า จ.สตูล 91120'
-MAPHQ='https://www.google.com/maps/search/?api=1&amp;query=333+%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B9%88+11+%E0%B8%97%E0%B9%88%E0%B8%B2%E0%B8%8A%E0%B9%89%E0%B8%B2%E0%B8%87+%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%A5%E0%B9%88%E0%B8%B3+%E0%B8%AA%E0%B8%87%E0%B8%82%E0%B8%A5%E0%B8%B2'
+MAPHQ='https://maps.app.goo.gl/57UQSm4wPDjt6F9x5'
 MAPBR='https://www.google.com/maps/search/?api=1&amp;query=%E0%B8%97%E0%B8%B8%E0%B9%88%E0%B8%87%E0%B8%9A%E0%B8%B8%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87+%E0%B8%97%E0%B8%B8%E0%B9%88%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B9%89%E0%B8%B2+%E0%B8%AA%E0%B8%95%E0%B8%B9%E0%B8%A5'
 SVC=[
  dict(id='treatment',i='drop',s='treat',h='ออกแบบและติดตั้งระบบบำบัดน้ำ',p='ระบบผลิตน้ำประปา น้ำดื่ม RO และบำบัดน้ำเสีย ออกแบบโดยวิศวกรสิ่งแวดล้อม พร้อมทำ BOQ',
@@ -68,7 +68,7 @@ LD='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.
  "description":"รับออกแบบและติดตั้งระบบบำบัดน้ำ ระบบน้ำหล่อเย็น ทุ่นลอยน้ำ HDPE เชื่อมท่อ HDPE ระบบปั๊มน้ำ และจัดหาท่อกับอุปกรณ์ระบบน้ำ ในสงขลา สตูล และภาคใต้",
  "address":{"@type":"PostalAddress","streetAddress":"333 หมู่ที่ 11 ต.ท่าช้าง","addressLocality":"อ.บางกล่ำ","addressRegion":"สงขลา","postalCode":"90110","addressCountry":"TH"},
  "department":[{"@type":"LocalBusiness","name":"สิราภิวัฒน์ กรุ๊ป สาขาสตูล","telephone":"+66615585522","address":{"@type":"PostalAddress","streetAddress":"55/5 หมู่ที่ 2 ต.ทุ่งบุหลัง","addressLocality":"อ.ทุ่งหว้า","addressRegion":"สตูล","postalCode":"91120","addressCountry":"TH"}}],
- "areaServed":["สงขลา","สตูล","พัทลุง","ตรัง","ปัตตานี","ยะลา","นราธิวาส"],
+ "hasMap":"https://maps.app.goo.gl/57UQSm4wPDjt6F9x5","areaServed":["สงขลา","สตูล","พัทลุง","ตรัง","ปัตตานี","ยะลา","นราธิวาส"],
  "contactPoint":[{"@type":"ContactPoint","telephone":"+66615585522","contactType":"sales","availableLanguage":["th"]},{"@type":"ContactPoint","telephone":"+66811452613","contactType":"customer service","availableLanguage":["th"]}],
  "sameAs":["https://www.hatyaiwater.com/","https://www.tawanpipe.co.th/","https://www.southtech.co.th/"],
  "makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":x["h"],"description":x["d"]}} for x in SVC]},ensure_ascii=False)+'</script>'
@@ -85,6 +85,7 @@ def page(fn,title,desc,body):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta name="google-site-verification" content="P0jP9rDKfeSVB78UKyDnP5g7VZnKzLb87TCYhjckV-U" />
 <link rel="canonical" href="{BASE}{"" if fn=="index.html" else fn}">
 <meta property="og:title" content="{title}"><meta property="og:url" content="{BASE}{"" if fn=="index.html" else fn}"><meta property="og:locale" content="th_TH"><meta property="og:description" content="{desc}"><meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
