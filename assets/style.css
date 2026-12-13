@@ -296,3 +296,17 @@ label small{color:var(--mute);font-weight:300}
 .refs{padding-left:22px;font-size:14px;color:var(--mute);display:grid;gap:8px;word-break:break-word}
 .refs a{white-space:nowrap}
 .refnote{font-size:14px;color:var(--mute)}
+/* real logo + photos (13 Dec 2026) */
+.logo img{height:46px;width:auto;flex:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo img{background:#fff;border-radius:10px;padding:3px}}
+:root[data-theme=dark] .logo img{background:#fff;border-radius:10px;padding:3px}
+figure.pc{margin:0}
+.pc>a{display:block;width:100%;height:100%}
+.pc img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.pc:hover img{transform:scale(1.04)}
+.collage .main img,.collage .small img{display:block;width:100%;height:auto}
+.collage .main img{aspect-ratio:4/3;object-fit:cover}
+.ph{margin:0;border-radius:16px;overflow:hidden;background:var(--navy2)}
+.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.ph figcaption{padding:8px 14px;font-size:13px;color:#b8cbe0;background:var(--navy2)}
+@media (prefers-reduced-motion:reduce){.pc img{transition:none}.pc:hover img{transform:none}}

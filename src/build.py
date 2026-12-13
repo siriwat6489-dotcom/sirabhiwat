@@ -127,7 +127,16 @@ SEG=[
 WHY=[('search','วัดก่อน แล้วค่อยออกแบบ','ลงสำรวจหน้างาน วัดปริมาณน้ำ และวิเคราะห์คุณภาพน้ำ ก่อนเลือกระบบ ไม่เดาจากแบบสำเร็จรูป'),('layers','คิดค่าใช้จ่ายตลอดอายุระบบ','ระบบที่ถูกตอนซื้อแต่กินไฟทุกเดือนไม่ใช่ระบบที่ถูก เราเทียบทางเลือกให้เห็นทั้งสองด้าน'),('check','ทดสอบก่อนส่งมอบ','ทดสอบแรงดันและเดินระบบจริง ก่อนส่งมอบพร้อมแบบและคู่มือ'),('team','จบในเครือเดียว','วิศวกร ช่าง ท่อ และอุปกรณ์ มาจากเครือเดียวกัน ไม่ต้องประสานหลายเจ้า')]
 FEAT=[('team','ทีมวิศวกรและช่างของเราเอง','ออกแบบ เขียนแบบ ทำ BOQ และคุมงานหน้างาน'),('pen','ออกแบบตามการใช้งานจริง','วิเคราะห์น้ำและความต้องการก่อนเลือกระบบ'),('check','ทดสอบทุกงานก่อนส่งมอบ','ทดสอบแรงดันและเดินระบบจริง'),('layers','สำรวจถึงดูแล','ตั้งแต่สำรวจ ออกแบบ จัดหา ติดตั้ง ถึงดูแลต่อ')]
 GROUP=[('HW','หาดใหญ่วอเตอร์','ออกแบบ ติดตั้ง ระบบน้ำ ระบบท่อ ระบบปั๊ม และระบบดับเพลิง ในหาดใหญ่และภาคใต้','https://www.hatyaiwater.com/','hatyaiwater.com'),('TP','ตะวันไพพ์','ท่อ HDPE PVC ท่อร้อยสายไฟ และบริการเชื่อมท่อ HDPE สำนักงานนนทบุรีและหาดใหญ่','https://www.tawanpipe.co.th/','tawanpipe.co.th'),('ST','เซาท์เทค','ท่อ SRPE และ HDPE สำหรับงานโครงสร้างพื้นฐาน งานระบายน้ำ และงานประปา','https://www.southtech.co.th/','southtech.co.th')]
-WORKS=[('treatment','treat','ระบบบำบัดน้ำเสียโรงงาน'),('pontoon','float','ท่าเทียบเรือทุ่นลอยน้ำ HDPE'),('welding','weld','วางและเชื่อมท่อประปา HDPE'),('cooling','cool','ปรับปรุงระบบน้ำหล่อเย็นโรงงาน'),('pump','pump','ติดตั้งระบบปั๊มน้ำอาคาร'),('procurement','supply','จัดหาท่อและอุปกรณ์ตาม BOQ')]
+# ผลงานจริง (คุณวินยืนยัน 13 ธ.ค. 2569: ลูกค้าอนุญาตให้ลงรูป แต่ต้องระบุว่าเป็นงานของที่ไหน)
+WORKS=[('pontoon','work-sungaikolok','ทุ่นลอยน้ำ HDPE และท่อสูบน้ำดิบ','โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส','ทุ่นลอยน้ำ HDPE รองรับท่อสูบน้ำดิบกลางบ่อ พร้อมเชื่อมท่อ HDPE แบบชนด้วยความร้อนบนฝั่ง'),
+ ('pump','work-banglang','ระบบปั๊มน้ำและท่อในห้องปั๊ม','กฟผ. บางลาง จ.ยะลา','งานระบบปั๊มน้ำ วาล์ว และท่อในห้องปั๊ม'),
+ ('pump','work-centara','ปรับปรุงท่อและวาล์วห้องปั๊ม','โรงแรมเซ็นทารา หาดใหญ่ จ.สงขลา','งานเชื่อมต่อท่อและวาล์วในห้องปั๊มของอาคาร พร้อมตรวจรอยเชื่อม'),
+ ('welding','work-khlongngae','วางและเชื่อมท่อ HDPE','สถานีไฟฟ้าคลองแงะ จ.สงขลา','ทีมวิศวกรตรวจหน้างานในสถานีไฟฟ้า งานเชื่อมท่อมีบันทึกค่าการเชื่อมด้วยเครื่องบันทึกข้อมูล'),
+ ('build','work-satun-carpark','โครงหลังคาเหล็กลานจอดรถ','การไฟฟ้าส่วนภูมิภาคจังหวัดสตูล','งานโครงสร้างเหล็กและหลังคาลานจอดรถ'),
+ ('build','work-langu','รื้อถอนและเตรียมพื้นที่','โรงน้ำแข็ง อ.ละงู จ.สตูล','งานรื้อถอนอาคารเดิมและเตรียมพื้นที่ก่อนก่อสร้าง')]
+WCAT={'build':'งานก่อสร้างอื่น ๆ'}
+WIMG={w[0]:w for w in reversed(WORKS)}
+WIMG['pump']=('pump','work-banglang-2','ระบบปั๊มน้ำและท่อในห้องปั๊ม','กฟผ. บางลาง จ.ยะลา','')
 STEPS3=[('สำรวจและฟังโจทย์','ลงดูหน้างาน วัดปริมาณน้ำ เก็บตัวอย่างน้ำ และฟังข้อจำกัดของคุณ เช่น ห้ามหยุดผลิต หรืองบประมาณ'),('ออกแบบและเสนอราคา','เลือกระบบพร้อมเหตุผล เขียนแบบ ทำ BOQ แยกรายการ และใบเสนอราคาที่เทียบได้'),('ติดตั้ง ทดสอบ และส่งมอบ','ทีมช่างของเรา คุมงานโดยวิศวกร ทดสอบแรงดันและเดินระบบ อบรม แล้วจึงส่งมอบ')]
 CASE=[('โจทย์','ลูกค้าคือใคร เจอปัญหาอะไร และกระทบธุรกิจแค่ไหน'),('ข้อจำกัดหน้างาน','พื้นที่ งบ เวลา ห้ามหยุดผลิต น้ำเค็ม หรือดินอ่อน'),('วิธีคิดของวิศวกร','ทางเลือกที่พิจารณา และเหตุผลที่เลือกแบบนี้'),('สิ่งที่ทำ','ขนาดระบบ วัสดุ วิธีติดตั้ง และระยะเวลา'),('ผลลัพธ์ที่วัดได้','ค่าน้ำก่อนและหลัง ผลทดสอบแรงดัน หรือค่าไฟที่เปลี่ยนไป'),('รูปก่อน ระหว่าง และหลัง','ให้เห็นงานจริงทุกขั้น')]
 JOBS=[dict(id='foreman',h='โฟร์แมนควบคุมงานหน้างาน',n='1 อัตรา',area='โซนภาคใต้',sal=(12000,14000),
@@ -150,11 +159,11 @@ GFAQ=[('สิราภิวัฒน์ กรุ๊ป ให้บริก�
 PEOPLE=''.join(f'<g transform="translate({x} 300)"><circle cy="-62" r="11" fill="#e3b58e"/><path d="M-12 -74h24v-6a12 8 0 0 0-24 0z" fill="{"#fff" if i==1 else "#ffb020"}"/><rect x="-14" y="-50" width="28" height="36" rx="6" fill="#ff7a1a"/><rect x="-14" y="-38" width="28" height="4" fill="#e8eef4"/><rect x="-12" y="-14" width="10" height="14" fill="#1c2b3a"/><rect x="2" y="-14" width="10" height="14" fill="#1c2b3a"/></g>' for i,x in enumerate([90,250,410]))
 TANKS=''.join(f'<rect x="{40+i*150}" y="150" width="120" height="150" rx="10" fill="#13457a"/><rect x="{40+i*150}" y="200" width="120" height="100" fill="#2aa6d6" opacity=".85"/><ellipse cx="{100+i*150}" cy="150" rx="60" ry="12" fill="#1d5a96"/>' for i in range(3))
 ABOUTIMG=f'<svg viewBox="0 0 520 400" role="img" aria-label="ภาพวาดทีมงานที่โรงบำบัดน้ำ"><rect width="520" height="400" fill="#0a2d57"/><rect y="300" width="520" height="100" fill="#082545"/>{TANKS}<path d="M160 270h30M310 270h30" stroke="#111" stroke-width="10"/>{PEOPLE}</svg>'
-def collage(): return f'<div class="collage"><div class="main">{ABOUTIMG}</div><div class="small">{scene("weld","งานเชื่อมท่อ HDPE",par="xMidYMid meet")}</div><div class="tag"><b>2 สาขา</b><span>สงขลา · สตูล</span></div></div>'
+def collage(): return f'<div class="collage"><div class="main"><img src="assets/img/work-khlongngae.jpg" width="1200" height="900" loading="lazy" alt="ทีมวิศวกร สิราภิวัฒน์ กรุ๊ป ตรวจหน้างาน สถานีไฟฟ้าคลองแงะ จ.สงขลา"></div><div class="small"><img src="assets/img/work-sungaikolok-card.jpg" width="800" height="600" loading="lazy" alt="ทุ่นลอยน้ำ HDPE โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส"></div><div class="tag"><b>2 สาขา</b><span>สงขลา · สตูล</span></div></div>'
 
 def ldj(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False)+'</script>'
 def url(fn): return BASE+('' if fn=='index.html' else fn)
-ORG={"@context":"https://schema.org","@type":"LocalBusiness","@id":BASE+"#org","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","alternateName":["SIRABHIWAT GROUP CO., LTD.","สิราภิวัฒน์ กรุ๊ป"],"slogan":TAGLINE,"url":BASE,"logo":BASE+"assets/favicon.svg","image":BASE+"assets/favicon.svg","email":EMAIL,"telephone":"+66615585522","foundingDate":"2024-10-29","taxID":"0905567008327",
+ORG={"@context":"https://schema.org","@type":"LocalBusiness","@id":BASE+"#org","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","alternateName":["SIRABHIWAT GROUP CO., LTD.","สิราภิวัฒน์ กรุ๊ป"],"slogan":TAGLINE,"url":BASE,"logo":BASE+"assets/img/logo-full.png","image":[BASE+"assets/img/work-sungaikolok.jpg",BASE+"assets/img/work-khlongngae.jpg",BASE+"assets/img/work-banglang.jpg"],"email":EMAIL,"telephone":"+66615585522","foundingDate":"2024-10-29","taxID":"0905567008327",
  "description":"รับออกแบบและติดตั้งระบบบำบัดน้ำ ระบบน้ำหล่อเย็น ทุ่นลอยน้ำ HDPE เชื่อมท่อ HDPE ระบบปั๊มน้ำ และจัดหาท่อกับอุปกรณ์ระบบน้ำ ในสงขลา สตูล และภาคใต้",
  "address":{"@type":"PostalAddress","streetAddress":"333 หมู่ที่ 11 ต.ท่าช้าง","addressLocality":"อ.บางกล่ำ","addressRegion":"สงขลา","postalCode":"90110","addressCountry":"TH"},
  "department":[{"@type":"LocalBusiness","name":"สิราภิวัฒน์ กรุ๊ป สาขาสตูล","telephone":"+66615585522","address":{"@type":"PostalAddress","streetAddress":"55/5 หมู่ที่ 2 ต.ทุ่งบุหลัง","addressLocality":"อ.ทุ่งหว้า","addressRegion":"สตูล","postalCode":"91120","addressCountry":"TH"}}],
@@ -198,9 +207,9 @@ def page(fn,title,desc,body,extra=''):
 <meta name="description" content="{desc}">
 <meta name="google-site-verification" content="P0jP9rDKfeSVB78UKyDnP5g7VZnKzLb87TCYhjckV-U" />
 <link rel="canonical" href="{url(fn)}">
-<meta property="og:title" content="{title}"><meta property="og:url" content="{url(fn)}"><meta property="og:locale" content="th_TH"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:site_name" content="สิราภิวัฒน์ กรุ๊ป">
+<meta property="og:title" content="{title}"><meta property="og:url" content="{url(fn)}"><meta property="og:locale" content="th_TH"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:site_name" content="สิราภิวัฒน์ กรุ๊ป"><meta property="og:image" content="{BASE}assets/img/work-sungaikolok.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#071f3d">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="assets/img/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
@@ -210,7 +219,7 @@ def page(fn,title,desc,body,extra=''):
 <a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
 <header><div class="wrap">
   <a class="logo" href="index.html" aria-label="สิราภิวัฒน์ กรุ๊ป หน้าแรก">
-    <svg viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="12" fill="#0e63b8"/><path d="M14 30c0 4 4 6 9 6s9-2 9-6-4-5-9-6-9-3-9-7 4-6 9-6 9 2 9 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="34" cy="12" r="3" fill="#5fd3e4"/></svg>
+    <img src="assets/img/logo-mark.png" width="40" height="46" alt="">
     <span><b>SIRABHIWAT</b><small>สิราภิวัฒน์ กรุ๊ป</small></span>
   </a>
   <nav id="nav" aria-label="เมนูหลัก">{nav}</nav>
@@ -259,12 +268,19 @@ def group(cls='alt'): return f'''<section class="{cls}" id="group"><div class="w
   <div class="eye">OUR GROUP</div><h2>เครือเดียวกัน ของพร้อม ช่างพร้อม</h2>
   <p class="sub">ทำงานร่วมกับบริษัทในเครือที่ทำงานท่อและระบบน้ำในภาคใต้ ลูกค้าได้ทั้งสินค้า ทีมช่าง และทีมวิศวกรจากที่เดียว</p>
   <div class="ggrid" style="text-align:start">{''.join(f'<div class="gc"><span class="mono">{m}</span><h3>{h}</h3><p>{p}</p><a href="{u}" target="_blank" rel="noopener">{d} →</a></div>' for m,h,p,u,d in GROUP)}</div></div></section>'''
+def wcat(c): return WCAT.get(c) or SV[c]['short']
+def credit(place): return f'ผลงาน บจก.สิราภิวัฒน์ กรุ๊ป · {place}'
 def works(n=None,filters=False):
     items=WORKS if n is None else WORKS[:n]
     f=''
-    if filters: f='<div class="filters" id="filters" role="group" aria-label="กรองตามบริการ"><button class="on" data-f="all" aria-pressed="true">ทั้งหมด</button>'+''.join(f'<button data-f="{c}" aria-pressed="false">{SV[c]["short"]}</button>' for c,_,_ in WORKS)+'</div>'
-    g=''.join(f'<div class="pc" data-cat="{c}">{scene(s,h,"0 0 240 180")}<span class="chip">{SV[c]["short"]}</span><div class="cap"><h3>{h}</h3><p>ภาพประกอบ · รอรูปและข้อมูลผลงานจริง</p></div></div>' for c,s,h in items)
+    if filters:
+        cats=list(dict.fromkeys(c for c,*_ in WORKS))
+        f='<div class="filters" id="filters" role="group" aria-label="กรองตามประเภทงาน"><button class="on" data-f="all" aria-pressed="true">ทั้งหมด</button>'+''.join(f'<button data-f="{c}" aria-pressed="false">{wcat(c)}</button>' for c in cats)+'</div>'
+    g=''.join(f'<figure class="pc" data-cat="{c}"><a href="assets/img/{im}.jpg" target="_blank" rel="noopener" aria-label="ดูรูปใหญ่: {h} {pl}"><img src="assets/img/{im}-card.jpg" width="800" height="600" loading="lazy" alt="{h} {pl} ผลงานบริษัท สิราภิวัฒน์ กรุ๊ป"></a><span class="chip">{wcat(c)}</span><figcaption class="cap"><h3>{h}</h3><p>{credit(pl)}</p></figcaption></figure>' for c,im,h,pl,_ in items)
     return f+f'<div class="pgrid" id="pgrid" style="text-align:start">{g}</div>'
+def photo(w,cls=''):
+    c,im,h,pl,_=w
+    return f'<figure class="ph {cls}"><img src="assets/img/{im}.jpg" loading="lazy" alt="{h} {pl} ผลงานบริษัท สิราภิวัฒน์ กรุ๊ป"><figcaption>{credit(pl)}</figcaption></figure>'
 def band(h='เล่าปัญหาหน้างานให้เราฟัง',p='บอกเราว่าน้ำของคุณมีปัญหาอะไร ทีมงานจะติดต่อกลับเพื่อสอบถามรายละเอียดและนัดสำรวจหน้างาน',svc=''):
     q=f'?service={svc}' if svc else ''
     return f'''<section class="band"><div class="wrap">
@@ -339,7 +355,7 @@ for s in SVC:
     sld=ldj({"@context":"https://schema.org","@type":"Service","name":s['h'],"serviceType":s['short'],"description":s['d'],"url":url(sfile(s)),"provider":{"@id":BASE+"#org","@type":"LocalBusiness","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","telephone":"+66615585522"},"areaServed":PROV})
     pages[sfile(s)]=(f'{s["kw"]} | สิราภิวัฒน์ กรุ๊ป',f'{s["kw"]} โดยทีมวิศวกรในภาคใต้ {s["p"]} โทร 061-558-5522',
      banner(s['kw'],s['d']+' รับงานในหาดใหญ่ สงขลา สตูล พัทลุง ตรัง และทั่วภาคใต้',trail,s['out'])+f'''
-<section><div class="wrap sd"><div class="sdimg">{scene(s["s"],s["h"],par="xMidYMid meet")}</div><div><div class="eye">SOUND FAMILIAR?</div><h2>อาการที่คุณอาจเจอ</h2><ul class="ticks">{''.join(f"<li>{x}</li>" for x in s["sym"])}</ul><div class="tags" style="margin:0 0 22px">{''.join(f"<span>{x}</span>" for x in s["u"])}</div><a class="pill p-pri" href="contact.html?service={s["id"]}#quote">{svgi("cal")}นัดสำรวจหน้างาน</a></div></div></section>
+<section><div class="wrap sd"><div class="sdimg">{photo(WIMG[s["id"]]) if s["id"] in WIMG else scene(s["s"],s["h"],par="xMidYMid meet")}</div><div><div class="eye">SOUND FAMILIAR?</div><h2>อาการที่คุณอาจเจอ</h2><ul class="ticks">{''.join(f"<li>{x}</li>" for x in s["sym"])}</ul><div class="tags" style="margin:0 0 22px">{''.join(f"<span>{x}</span>" for x in s["u"])}</div><a class="pill p-pri" href="contact.html?service={s["id"]}#quote">{svgi("cal")}นัดสำรวจหน้างาน</a></div></div></section>
 {cause}{HDPE if s['id']=='procurement' else ''}
 <section class="alt"><div class="wrap"><div class="eye">OPTIONS</div><h2>ทางเลือกที่เราพิจารณา</h2><p class="sub">ไม่มีระบบไหนดีที่สุดสำหรับทุกงาน วิศวกรจะเลือกจากน้ำ พื้นที่ งบ และคนที่จะดูแลระบบ</p>{optt}</div></section>
 <section><div class="wrap two-col"><div><div class="eye">WHAT YOU GET</div><h2>สิ่งที่คุณได้รับ</h2><ul class="ticks">{''.join(f"<li>{x}</li>" for x in s["get"])}</ul></div><div><div class="eye">HOW WE WORK</div><h2>ขั้นตอน</h2>{steps3()}</div></div></section>
@@ -361,7 +377,7 @@ for g in SEG:
 
 pages['portfolio.html']=('ผลงานระบบน้ำ | สิราภิวัฒน์ กรุ๊ป','ผลงานระบบบำบัดน้ำ ทุ่นลอยน้ำ HDPE เชื่อมท่อ และระบบปั๊มน้ำ ของ บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด ในภาคใต้',
  banner('ผลงานของเรา','ทุกผลงานจะเล่าตั้งแต่โจทย์ วิธีคิด จนถึงผลลัพธ์ที่วัดได้',[('portfolio.html','ผลงาน')],'ผลงาน')+f'''
-<section><div class="wrap">{works(filters=True)}<p class="center sub" style="margin:26px auto 0">ภาพในหน้านี้เป็นภาพประกอบชั่วคราว จะเปลี่ยนเป็นรูปและข้อมูลผลงานจริงของบริษัท</p></div></section>
+<section><div class="wrap">{works(filters=True)}<p class="center sub" style="margin:26px auto 0">ภาพทั้งหมดเป็นผลงานจริงของบริษัท ลงภาพโดยได้รับอนุญาตจากเจ้าของโครงการ กดที่ภาพเพื่อดูรูปใหญ่ · ผลงานอื่นกำลังทยอยเพิ่ม</p></div></section>
 <section class="alt"><div class="wrap center"><div class="eye">CASE STUDY</div><h2>ทุกผลงาน เราจะเล่าแบบนี้</h2><p class="sub">เพื่อให้คุณเห็นว่าเราคิดอย่างไร ไม่ใช่แค่เห็นว่าเราทำเสร็จ</p><ol class="case" style="text-align:start">{''.join(f'<li><h3>{h}</h3><p>{p}</p></li>' for h,p in CASE)}</ol></div></section>
 {band()}''',crumbs_ld([('portfolio.html','ผลงาน')]))
 
@@ -378,7 +394,7 @@ def job(j):
     lo,hi=j['sal']
     nice=f'<h4>มีแล้วดี</h4><ul>{"".join(f"<li>{x}</li>" for x in j["nice"])}</ul>' if j['nice'] else ''
     return f'''<article class="jc" id="{j["id"]}"><h3>{j["h"]}</h3><div class="meta"><span>{j["n"]}</span><span>{j["area"]}</span><span>{lo:,} ถึง {hi:,} บาท</span></div><p class="story">{j["story"]}</p><h4>หน้าที่</h4><ul>{"".join(f"<li>{x}</li>" for x in j["duty"])}</ul><h4>ต้องมี</h4><ul>{"".join(f"<li>{x}</li>" for x in j["must"])}</ul>{nice}<p style="margin:18px 0 0"><a class="pill p-pri" href="mailto:{EMAIL}?subject={html.escape("สมัครงาน: "+j["h"])}">สมัครตำแหน่งนี้</a></p></article>'''
-jobld=''.join(ldj({"@context":"https://schema.org","@type":"JobPosting","title":j['h'],"description":'<p>'+j['story']+'</p><p>หน้าที่: '+' · '.join(j['duty'])+'</p><p>คุณสมบัติ: '+' · '.join(j['must']+j['nice'])+'</p><p>สวัสดิการ: '+' · '.join(BENEFITS)+'</p>',"datePosted":"2026-12-12","totalJobOpenings":1,"hiringOrganization":{"@type":"Organization","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","sameAs":BASE,"logo":BASE+"assets/favicon.svg"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"333 หมู่ที่ 11 ต.ท่าช้าง","addressLocality":"อ.บางกล่ำ","addressRegion":"สงขลา","postalCode":"90110","addressCountry":"TH"}},"baseSalary":{"@type":"MonetaryAmount","currency":"THB","value":{"@type":"QuantitativeValue","minValue":j['sal'][0],"maxValue":j['sal'][1],"unitText":"MONTH"}},"directApply":False}) for j in JOBS)
+jobld=''.join(ldj({"@context":"https://schema.org","@type":"JobPosting","title":j['h'],"description":'<p>'+j['story']+'</p><p>หน้าที่: '+' · '.join(j['duty'])+'</p><p>คุณสมบัติ: '+' · '.join(j['must']+j['nice'])+'</p><p>สวัสดิการ: '+' · '.join(BENEFITS)+'</p>',"datePosted":"2026-12-12","totalJobOpenings":1,"hiringOrganization":{"@type":"Organization","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","sameAs":BASE,"logo":BASE+"assets/img/logo-full.png"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"333 หมู่ที่ 11 ต.ท่าช้าง","addressLocality":"อ.บางกล่ำ","addressRegion":"สงขลา","postalCode":"90110","addressCountry":"TH"}},"baseSalary":{"@type":"MonetaryAmount","currency":"THB","value":{"@type":"QuantitativeValue","minValue":j['sal'][0],"maxValue":j['sal'][1],"unitText":"MONTH"}},"directApply":False}) for j in JOBS)
 pages['careers.html']=('ร่วมงานกับเรา โฟร์แมน วิศวกรสิ่งแวดล้อม ภาคใต้ | สิราภิวัฒน์ กรุ๊ป','สมัครงาน บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด ตำแหน่งโฟร์แมนควบคุมงาน และวิศวกรสิ่งแวดล้อม โซนภาคใต้ สงขลา สตูล ยินดีรับผู้จบใหม่',
  banner('สร้างระบบน้ำที่คนทั้งชุมชนใช้ทุกวัน','มาเติบโตเป็นวิศวกรและช่างตัวจริงที่ภาคใต้ กับทีมที่ทำงานระบบน้ำครบทุกแบบ',[('careers.html','ร่วมงาน')],'ร่วมงานกับเรา')+f'''
 <section><div class="wrap two-col"><div><div class="eye">WHY JOIN</div><h2>งานที่เห็นผลจริง ทุกวัน</h2><p class="sub">งานของเราไม่จบบนกระดาษ ระบบที่คุณออกแบบหรือคุมงาน จะกลายเป็นน้ำประปาที่หมู่บ้านใช้ น้ำทิ้งที่ผ่านเกณฑ์ หรือท่าเรือที่ชาวบ้านขึ้นลงทุกวัน</p><p class="sub" style="margin:0">เราเป็นบริษัทที่กำลังเติบโต คุณจะได้ลงมือจริงตั้งแต่เริ่ม และได้ทำงานร่วมกับบริษัทในเครืออีก 3 แห่ง</p></div><div><div class="eye">WHAT YOU LEARN</div><h2>สิ่งที่คุณจะได้เรียนรู้</h2><ul class="ticks">{''.join(f"<li>{x}</li>" for x in LEARN)}</ul></div></div></section>
@@ -427,7 +443,7 @@ for a in ART:
     trail=[('knowledge.html','ความรู้'),('articles.html','บทความ'),(a['f'],a['h'])]
     svcs=[SV[i] for i in a['svc']]
     more=[x for x in ART if x['f']!=a['f']][:3]
-    ald=ldj({"@context":"https://schema.org","@type":"Article","headline":a['h'],"description":a['d'],"datePublished":a['date'],"dateModified":a['upd'],"inLanguage":"th","mainEntityOfPage":url(a['f']),"image":BASE+"assets/favicon.svg","author":{"@type":"Organization","name":"ทีมวิศวกร สิราภิวัฒน์ กรุ๊ป","url":BASE+"about.html"},"citation":[t for t,u in a["refs"]],"publisher":{"@type":"Organization","@id":BASE+"#org","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","logo":{"@type":"ImageObject","url":BASE+"assets/favicon.svg"}},"about":[x['h'] for x in svcs]})
+    ald=ldj({"@context":"https://schema.org","@type":"Article","headline":a['h'],"description":a['d'],"datePublished":a['date'],"dateModified":a['upd'],"inLanguage":"th","mainEntityOfPage":url(a['f']),"image":BASE+"assets/img/logo-full.png","author":{"@type":"Organization","name":"ทีมวิศวกร สิราภิวัฒน์ กรุ๊ป","url":BASE+"about.html"},"citation":[t for t,u in a["refs"]],"publisher":{"@type":"Organization","@id":BASE+"#org","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","logo":{"@type":"ImageObject","url":BASE+"assets/img/logo-full.png"}},"about":[x['h'] for x in svcs]})
     side=''.join(f'<a href="{sfile(x)}">{ico(x["i"])}<span><b>{x["short"]}</b><small>{x["out"]}</small></span></a>' for x in svcs)
     pages[a['f']]=(f'{a["kw"]} | สิราภิวัฒน์ กรุ๊ป',a['d'],
      banner(a['h'],f'โดยทีมวิศวกร สิราภิวัฒน์ กรุ๊ป · เผยแพร่ {thdate(a["date"])}'+(f' · ปรับปรุง {thdate(a["upd"])}' if a['upd']!=a['date'] else ''),trail,'บทความ')+f'''
