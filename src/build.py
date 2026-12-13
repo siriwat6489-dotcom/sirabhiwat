@@ -37,6 +37,7 @@ BR='55/5 หมู่ที่ 2 ต.ทุ่งบุหลัง อ.ทุ�
 MAPHQ='https://maps.app.goo.gl/57UQSm4wPDjt6F9x5'
 MAPBR='https://www.google.com/maps/search/?api=1&amp;query=%E0%B8%97%E0%B8%B8%E0%B9%88%E0%B8%87%E0%B8%9A%E0%B8%B8%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87+%E0%B8%97%E0%B8%B8%E0%B9%88%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B9%89%E0%B8%B2+%E0%B8%AA%E0%B8%95%E0%B8%B9%E0%B8%A5'
 TAGLINE='วิศวกรรมระบบน้ำ ที่รับผิดชอบจนน้ำไหล'
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles.py'),encoding='utf-8').read())
 SVC=[
  dict(id='treatment',kw='รับออกแบบและติดตั้งระบบบำบัดน้ำเสีย ระบบประปา สงขลา สตูล ภาคใต้',i='drop',s='treat',h='ระบบบำบัดน้ำและผลิตน้ำประปา',short='ระบบบำบัดน้ำ',
   out='น้ำทิ้งผ่านเกณฑ์ น้ำใช้สะอาด ไม่ต้องกังวลเรื่องการตรวจ',
@@ -165,8 +166,9 @@ LD=ldj(ORG)
 
 MENU=[('services.html','บริการ',[(sfile(s),s['short']) for s in SVC]),
  ('customers.html','สำหรับลูกค้า',[(g['f'],g['h']) for g in SEG]),
- ('portfolio.html','ผลงาน',[]),('knowledge.html','ความรู้',[]),('about.html','เกี่ยวกับเรา',[]),('careers.html','ร่วมงาน',[]),('contact.html','ติดต่อ',[])]
+ ('portfolio.html','ผลงาน',[]),('knowledge.html','ความรู้',[('articles.html','บทความ'),('knowledge.html#glossary','ศัพท์ช่างและคำถามที่พบบ่อย')]),('about.html','เกี่ยวกับเรา',[]),('careers.html','ร่วมงาน',[]),('contact.html','ติดต่อ',[])]
 def section_of(fn):
+    if fn.startswith('article'): return 'knowledge.html'
     for h,t,kids in MENU:
         if fn==h or fn in [k for k,_ in kids]: return h
     return None
@@ -221,7 +223,7 @@ def page(fn,title,desc,body,extra=''):
 <footer><div class="wrap fgrid">
   <div><h3>สิราภิวัฒน์ กรุ๊ป</h3><p class="slogan">{TAGLINE}</p><p>บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด ออกแบบ ติดตั้ง และจัดหาอุปกรณ์งานระบบน้ำ ในเครือเดียวกับหาดใหญ่วอเตอร์ ตะวันไพพ์ และเซาท์เทค</p><div class="tags" style="margin-top:10px">{ftags}</div></div>
   <div><h3>บริการ</h3><ul>{fsvc}</ul></div>
-  <div><h3>สำหรับลูกค้า</h3><ul>{fseg}<li><a href="knowledge.html">ความรู้ระบบน้ำ</a></li><li><a href="careers.html">ร่วมงานกับเรา</a></li></ul></div>
+  <div><h3>สำหรับลูกค้า</h3><ul>{fseg}<li><a href="articles.html">บทความ</a></li><li><a href="knowledge.html">ความรู้ระบบน้ำ</a></li><li><a href="careers.html">ร่วมงานกับเรา</a></li></ul></div>
   <div><h3>ติดต่อ</h3><ul>
     <li><a href="tel:{TEL1}">{PHONE1} (คุณโฟล์ค)</a></li>
     <li><a href="tel:{PHONE2.replace('-','')}">{PHONE2} (คุณเบียร์)</a></li>
@@ -321,6 +323,12 @@ pages['services.html']=('บริการระบบน้ำครบวง�
 
 HDPE_ROWS=[('PN6','SDR 26','งานแรงดันต่ำ ท่อระบายน้ำที่มีแรงดัน'),('PN8','SDR 21','ท่อจ่ายน้ำแรงดันต่ำถึงปานกลาง'),('PN10','SDR 17','ท่อประปาและท่อจ่ายน้ำทั่วไป'),('PN12.5','SDR 13.6','ท่อส่งน้ำที่แรงดันสูงขึ้น'),('PN16','SDR 11','ท่อส่งน้ำจากปั๊ม ท่อแรงดันสูง'),('PN20','SDR 9','งานแรงดันสูงมาก')]
 HDPE=f'''<section id="hdpe"><div class="wrap two-col"><div><div class="eye">HDPE PIPE</div><h2>ซื้อท่อ HDPE เลือกคลาสไหนดี?</h2><p class="sub">ท่อ HDPE เกรด PE100 แบ่งคลาสตามแรงดันใช้งาน (PN เป็นบาร์ ที่ 20 องศาเซลเซียส) ยิ่ง PN สูง ผนังท่อยิ่งหนา ค่า SDR คือขนาดท่อหารด้วยความหนาผนัง ยิ่ง SDR ต่ำ ท่อยิ่งหนา</p><p class="sub">ควรเลือกคลาสจากแรงดันใช้งานจริงรวมแรงกระแทกของน้ำ ไม่ใช่เลือกจากราคาอย่างเดียว ถ้าไม่แน่ใจ ส่งแรงดันและอัตราไหลมา วิศวกรช่วยเลือกให้ได้ ขนาดและคลาสที่จัดหาได้ขึ้นกับสต็อก สอบถามก่อนสั่งได้</p><a class="pill p-pri" href="contact.html?service=procurement#quote">{svgi('doc')}ขอราคาท่อ HDPE</a></div><div class="tbl"><table><thead><tr><th>คลาส (PE100)</th><th>SDR</th><th>งานที่เหมาะ</th></tr></thead><tbody>'''+''.join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{d}</td></tr>' for a,b,d in HDPE_ROWS)+'</tbody></table></div></div></section>'
+def thdate(d):
+    y,m,dd=d.split('-'); return f'{int(dd)} {["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."][int(m)-1]} {int(y)+543}'
+def artcard(a): return f'<a class="art" href="{a["f"]}"><small>{thdate(a["date"])}</small><b>{a["h"]}</b><span>{a["d"]}</span><em>อ่านต่อ →</em></a>'
+def artlist(items,h,alt=''):
+    if not items: return ''
+    return f'<section class="{alt}"><div class="wrap"><div class="eye">ARTICLES</div><h2>{h}</h2><div class="arts">'+''.join(artcard(a) for a in items)+'</div></div></section>'
 for s in SVC:
     trail=[('services.html','บริการ'),(sfile(s),s['short'])]
     optt='<div class="tbl"><table><thead><tr><th>ทางเลือก</th><th>เหมาะกับ</th><th>ข้อดี</th><th>ข้อควรรู้</th></tr></thead><tbody>'+''.join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td><td>{d}</td></tr>' for a,b,c,d in s['opt'])+'</tbody></table></div>'
@@ -336,6 +344,7 @@ for s in SVC:
 <section class="alt"><div class="wrap"><div class="eye">OPTIONS</div><h2>ทางเลือกที่เราพิจารณา</h2><p class="sub">ไม่มีระบบไหนดีที่สุดสำหรับทุกงาน วิศวกรจะเลือกจากน้ำ พื้นที่ งบ และคนที่จะดูแลระบบ</p>{optt}</div></section>
 <section><div class="wrap two-col"><div><div class="eye">WHAT YOU GET</div><h2>สิ่งที่คุณได้รับ</h2><ul class="ticks">{''.join(f"<li>{x}</li>" for x in s["get"])}</ul></div><div><div class="eye">HOW WE WORK</div><h2>ขั้นตอน</h2>{steps3()}</div></div></section>
 <section class="alt"><div class="wrap"><div class="eye">FAQ</div><h2>คำถามที่พบบ่อย</h2>{faqblock(s["faq"])}</div></section>
+{artlist([a for a in ART if s['id'] in a['svc']],'บทความที่เกี่ยวข้อง')}
 <section><div class="wrap"><div class="eye">RELATED</div><h2>บริการที่มักใช้คู่กัน</h2>{cards([x["id"] for x in rel])}</div></section>
 {band(f"ต้องการ{s['short']}?",'ส่งรายละเอียดหน้างานให้เรา วิศวกรจะติดต่อกลับเพื่อนัดสำรวจและออกแบบให้ตรงโจทย์',s['id'])}''',crumbs_ld(trail)+faq_ld(s['faq'])+sld)
 
@@ -360,8 +369,9 @@ gl=''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in GLOSS)
 allfaq=GFAQ+[f for s in SVC for f in s['faq'][:1]]
 pages['knowledge.html']=('ความรู้ระบบน้ำ ศัพท์ช่าง และคำถามที่พบบ่อย | สิราภิวัฒน์ กรุ๊ป','อธิบายศัพท์ระบบน้ำ BOD SS pH BOQ HDPE PE100 PN Butt Fusion Electrofusion และคำถามที่พบบ่อยก่อนทำระบบบำบัดน้ำ ทุ่นลอยน้ำ และงานท่อ',
  banner('ความรู้ระบบน้ำ ที่เจ้าของงานควรรู้','ศัพท์ช่างแบบเข้าใจง่าย สิ่งที่ต้องเตรียมก่อนขอราคา และคำถามที่ลูกค้าถามเราบ่อย',[('knowledge.html','ความรู้')],'ความรู้')+f'''
-<section><div class="wrap two-col"><div><div class="eye">BEFORE YOU ASK</div><h2>เตรียมอะไรก่อนขอใบเสนอราคา</h2><p class="sub">ยิ่งข้อมูลครบ ราคายิ่งแม่น และนัดสำรวจได้เร็ว ไม่ครบก็ส่งมาได้ เราช่วยหาข้อมูลที่ขาดให้</p><ul class="ticks">{''.join(f"<li>{x}</li>" for x in PREP)}</ul><a class="pill p-pri" href="contact.html#quote">{svgi('doc')}ขอใบเสนอราคา</a></div><div><div class="eye">GLOSSARY</div><h2>ศัพท์ระบบน้ำ เข้าใจง่าย</h2><dl class="gloss">{gl}</dl></div></div></section>
-<section class="alt"><div class="wrap"><div class="eye">FAQ</div><h2>คำถามที่พบบ่อย</h2>{faqblock(allfaq)}<p class="sub" style="margin:20px 0 0">อ่านคำถามเฉพาะเรื่องเพิ่มเติมได้ในหน้าบริการแต่ละหน้า</p></div></section>
+<section><div class="wrap two-col"><div><div class="eye">BEFORE YOU ASK</div><h2>เตรียมอะไรก่อนขอใบเสนอราคา</h2><p class="sub">ยิ่งข้อมูลครบ ราคายิ่งแม่น และนัดสำรวจได้เร็ว ไม่ครบก็ส่งมาได้ เราช่วยหาข้อมูลที่ขาดให้</p><ul class="ticks">{''.join(f"<li>{x}</li>" for x in PREP)}</ul><a class="pill p-pri" href="contact.html#quote">{svgi('doc')}ขอใบเสนอราคา</a></div><div><div class="eye" id="glossary">GLOSSARY</div><h2>ศัพท์ระบบน้ำ เข้าใจง่าย</h2><dl class="gloss">{gl}</dl></div></div></section>
+{artlist(ART,'บทความล่าสุด','alt')}
+<section><div class="wrap"><div class="eye">FAQ</div><h2>คำถามที่พบบ่อย</h2>{faqblock(allfaq)}<p class="sub" style="margin:20px 0 0">อ่านคำถามเฉพาะเรื่องเพิ่มเติมได้ในหน้าบริการแต่ละหน้า</p></div></section>
 {band()}''',crumbs_ld([('knowledge.html','ความรู้')])+faq_ld(allfaq))
 
 def job(j):
@@ -406,6 +416,22 @@ pages['contact.html']=('ติดต่อ ขอใบเสนอราคา 
   <div><div class="eye">CONTACT US</div><h2>หรือคุยกับเราโดยตรง</h2><div class="cinfo">{cinfo}</div></div>
 </div></section>''',crumbs_ld([('contact.html','ติดต่อ')]))
 
+pages['articles.html']=('บทความระบบน้ำ ท่อ HDPE เชื่อมท่อ บำบัดน้ำ | สิราภิวัฒน์ กรุ๊ป','บทความตอบคำถามเรื่องท่อ HDPE การเชื่อมท่อ ระบบบำบัดน้ำ ระบบน้ำหล่อเย็น ทุ่นลอยน้ำ และปั๊มน้ำ เขียนโดยทีมวิศวกรระบบน้ำในภาคใต้',
+ banner('บทความระบบน้ำ','ตอบคำถามที่เจ้าของงานถามเราบ่อย เขียนให้อ่านเข้าใจได้โดยไม่ต้องเป็นวิศวกร',[('knowledge.html','ความรู้'),('articles.html','บทความ')],'บทความ')+
+ f'<section><div class="wrap"><div class="arts">{"".join(artcard(a) for a in ART)}</div></div></section>'+band(),
+ crumbs_ld([('knowledge.html','ความรู้'),('articles.html','บทความ')])+ldj({"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":url(a['f']),"name":a['h']} for i,a in enumerate(ART)]}))
+for a in ART:
+    trail=[('knowledge.html','ความรู้'),('articles.html','บทความ'),(a['f'],a['h'])]
+    svcs=[SV[i] for i in a['svc']]
+    more=[x for x in ART if x['f']!=a['f']][:3]
+    ald=ldj({"@context":"https://schema.org","@type":"Article","headline":a['h'],"description":a['d'],"datePublished":a['date'],"dateModified":a['upd'],"inLanguage":"th","mainEntityOfPage":url(a['f']),"image":BASE+"assets/favicon.svg","author":{"@type":"Organization","name":"ทีมวิศวกร สิราภิวัฒน์ กรุ๊ป","url":BASE+"about.html"},"publisher":{"@type":"Organization","@id":BASE+"#org","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","logo":{"@type":"ImageObject","url":BASE+"assets/favicon.svg"}},"about":[x['h'] for x in svcs]})
+    side=''.join(f'<a href="{sfile(x)}">{ico(x["i"])}<span><b>{x["short"]}</b><small>{x["out"]}</small></span></a>' for x in svcs)
+    pages[a['f']]=(f'{a["kw"]} | สิราภิวัฒน์ กรุ๊ป',a['d'],
+     banner(a['h'],f'โดยทีมวิศวกร สิราภิวัฒน์ กรุ๊ป · เผยแพร่ {thdate(a["date"])}'+(f' · ปรับปรุง {thdate(a["upd"])}' if a['upd']!=a['date'] else ''),trail,'บทความ')+f'''
+<section><div class="wrap post"><article class="prose"><p class="lead">{a["lead"]}</p>{a["body"]}<h2>คำถามที่เกี่ยวข้อง</h2>{faqblock(a["faq"])}</article>
+<aside class="pside"><div class="box"><b>ต้องการให้เราช่วยดูหน้างาน?</b><p>ส่งขนาดท่อ ระยะทาง และรูปหน้างานมา ทีมงานจะติดต่อกลับ</p><a class="pill p-pri" href="contact.html?service={a["svc"][0]}#quote">{svgi("doc")}ขอใบเสนอราคา</a><a class="tel" href="tel:{TEL1}">{svgi("phone")} {PHONE1}</a></div><div class="box"><b>บริการที่เกี่ยวข้อง</b><div class="slinks">{side}</div></div></aside></div></section>
+{artlist(more,'อ่านต่อ','alt')}
+{band(svc=a['svc'][0])}''',crumbs_ld(trail)+ald+faq_ld(a['faq']))
 os.makedirs(OUT+'/assets',exist_ok=True)
 for fn,v in pages.items():
     t,d,b=v[:3]; ex=v[3] if len(v)>3 else ''
@@ -426,6 +452,8 @@ open(f'{OUT}/llms.txt','w').write(f'''# บริษัท สิราภิว
 '''+''.join(f'- [{x["h"]}]({url(sfile(x))}): {x["d"]}\n' for x in SVC)+'''
 ## สำหรับลูกค้าแต่ละกลุ่ม
 '''+''.join(f'- [{g["h"]}]({url(g["f"])}): {g["head"]}\n' for g in SEG)+f'''
+## บทความ
+'''+''.join(f'- [{a["h"]}]({url(a["f"])}): {a["d"]}\n' for a in ART)+f'''
 ## หน้าอื่น
 - [ความรู้ระบบน้ำและคำถามที่พบบ่อย]({url('knowledge.html')})
 - [เกี่ยวกับเรา]({url('about.html')})

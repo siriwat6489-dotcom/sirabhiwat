@@ -16,6 +16,11 @@
 - [รีสอร์ท ท่าเรือ และฟาร์ม](https://siriwat6489-dotcom.github.io/sirabhiwat/for-resort-farm.html): ท่าเรือที่ไม่ผุ น้ำเสียที่ไม่ส่งกลิ่นถึงแขก
 - [ผู้รับเหมาและผู้ออกแบบ](https://siriwat6489-dotcom.github.io/sirabhiwat/for-contractor.html): ของครบตามสเปก ทีมเชื่อมพร้อม ผลทดสอบส่งได้
 
+## บทความ
+- [ท่อ HDPE PN10 กับ PN16 ต่างกันอย่างไร เลือกแบบไหนดี](https://siriwat6489-dotcom.github.io/sirabhiwat/article-hdpe-pn10-vs-pn16.html): ท่อ HDPE PN10 กับ PN16 ต่างกันที่แรงดันที่รับได้และความหนาผนังท่อ อธิบาย SDR ตารางความหนา ข้อควรรู้เรื่องอุณหภูมิและแรงกระแทกน้ำ และวิธีเลือกให้คุ้ม
+- [เชื่อมท่อ HDPE ราคาเท่าไหร่ ค่าเชื่อมท่อคิดยังไง](https://siriwat6489-dotcom.github.io/sirabhiwat/article-hdpe-welding-price.html): ค่าเชื่อมท่อ HDPE ขึ้นกับอะไรบ้าง ขนาดท่อ คลาสท่อ วิธีเชื่อม จำนวนจุดเชื่อม และสภาพหน้างาน พร้อมรายการข้อมูลที่ควรส่งเพื่อให้ได้ราคาที่แม่นและเทียบกันได้
+- [Butt Fusion กับ Electrofusion ต่างกันอย่างไร เชื่อมท่อ HDPE แบบไหนดี](https://siriwat6489-dotcom.github.io/sirabhiwat/article-butt-fusion-vs-electrofusion.html): เปรียบเทียบการเชื่อมท่อ HDPE แบบเชื่อมชน Butt Fusion กับแบบข้อต่อไฟฟ้า Electrofusion ข้อดี ข้อจำกัด ค่าใช้จ่าย และงานแบบไหนควรใช้วิธีไหน
+
 ## หน้าอื่น
 - [ความรู้ระบบน้ำและคำถามที่พบบ่อย](https://siriwat6489-dotcom.github.io/sirabhiwat/knowledge.html)
 - [เกี่ยวกับเรา](https://siriwat6489-dotcom.github.io/sirabhiwat/about.html)
