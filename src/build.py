@@ -414,7 +414,10 @@ open(f'{OUT}/assets/favicon.svg','w').write('<svg xmlns="http://www.w3.org/2000/
 INDEXNOW_KEY='358bd514668ebe5b58b85f615e818373'
 open(f'{OUT}/{INDEXNOW_KEY}.txt','w').write(INDEXNOW_KEY)
 open(f'{OUT}/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n')
-open(f'{OUT}/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{url(fn)}</loc><lastmod>2026-12-12</lastmod></url>' for fn in pages)+'</urlset>\n')
+import datetime
+TODAY=datetime.date.today().isoformat()
+SM=('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{url(fn)}</loc><lastmod>{TODAY}</lastmod></url>' for fn in pages)+'</urlset>\n')
+for _n in ('sitemap.xml','sitemap-main.xml'): open(f'{OUT}/{_n}','w').write(SM)
 open(f'{OUT}/llms.txt','w').write(f'''# บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด (SIRABHIWAT GROUP CO., LTD.)
 
 > {TAGLINE} บริษัทวิศวกรรมระบบน้ำในภาคใต้ของประเทศไทย สำนักงานใหญ่ {HQ} สาขา {BR} โทร {PHONE1}, {PHONE2} อีเมล {EMAIL} ให้บริการ {" ".join(PROV)}
