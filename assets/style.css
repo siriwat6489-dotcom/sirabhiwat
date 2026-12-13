@@ -293,3 +293,6 @@ label small{color:var(--mute);font-weight:300}
 .slinks a{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;padding:10px;border-radius:12px;background:var(--light)}
 .slinks small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
 @media(max-width:960px){.post{grid-template-columns:1fr}.pside{position:static}}
+.refs{padding-left:22px;font-size:14px;color:var(--mute);display:grid;gap:8px;word-break:break-word}
+.refs a{white-space:nowrap}
+.refnote{font-size:14px;color:var(--mute)}

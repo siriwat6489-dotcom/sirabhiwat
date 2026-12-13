@@ -420,15 +420,18 @@ pages['articles.html']=('บทความระบบน้ำ ท่อ HDPE 
  banner('บทความระบบน้ำ','ตอบคำถามที่เจ้าของงานถามเราบ่อย เขียนให้อ่านเข้าใจได้โดยไม่ต้องเป็นวิศวกร',[('knowledge.html','ความรู้'),('articles.html','บทความ')],'บทความ')+
  f'<section><div class="wrap"><div class="arts">{"".join(artcard(a) for a in ART)}</div></div></section>'+band(),
  crumbs_ld([('knowledge.html','ความรู้'),('articles.html','บทความ')])+ldj({"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":url(a['f']),"name":a['h']} for i,a in enumerate(ART)]}))
+def refsblock(r):
+    if not r: return ''
+    return '<h2>แหล่งอ้างอิง</h2><ol class="refs">'+''.join(f'<li>{html.escape(t)}'+(f' <a href="{html.escape(u)}" target="_blank" rel="noopener">เปิดแหล่งที่มา</a>' if u else '')+'</li>' for t,u in r)+'</ol><p class="refnote">บทความนี้เรียบเรียงและสรุปใหม่เป็นภาษาไทยโดยทีมงาน จากแหล่งข้อมูลด้านบน ตัวเลขจากงานทดลองใช้สภาวะเร่งในห้องปฏิบัติการ การออกแบบงานจริงควรให้วิศวกรประเมินตามหน้างาน</p>'
 for a in ART:
     trail=[('knowledge.html','ความรู้'),('articles.html','บทความ'),(a['f'],a['h'])]
     svcs=[SV[i] for i in a['svc']]
     more=[x for x in ART if x['f']!=a['f']][:3]
-    ald=ldj({"@context":"https://schema.org","@type":"Article","headline":a['h'],"description":a['d'],"datePublished":a['date'],"dateModified":a['upd'],"inLanguage":"th","mainEntityOfPage":url(a['f']),"image":BASE+"assets/favicon.svg","author":{"@type":"Organization","name":"ทีมวิศวกร สิราภิวัฒน์ กรุ๊ป","url":BASE+"about.html"},"publisher":{"@type":"Organization","@id":BASE+"#org","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","logo":{"@type":"ImageObject","url":BASE+"assets/favicon.svg"}},"about":[x['h'] for x in svcs]})
+    ald=ldj({"@context":"https://schema.org","@type":"Article","headline":a['h'],"description":a['d'],"datePublished":a['date'],"dateModified":a['upd'],"inLanguage":"th","mainEntityOfPage":url(a['f']),"image":BASE+"assets/favicon.svg","author":{"@type":"Organization","name":"ทีมวิศวกร สิราภิวัฒน์ กรุ๊ป","url":BASE+"about.html"},"citation":[t for t,u in a["refs"]],"publisher":{"@type":"Organization","@id":BASE+"#org","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","logo":{"@type":"ImageObject","url":BASE+"assets/favicon.svg"}},"about":[x['h'] for x in svcs]})
     side=''.join(f'<a href="{sfile(x)}">{ico(x["i"])}<span><b>{x["short"]}</b><small>{x["out"]}</small></span></a>' for x in svcs)
     pages[a['f']]=(f'{a["kw"]} | สิราภิวัฒน์ กรุ๊ป',a['d'],
      banner(a['h'],f'โดยทีมวิศวกร สิราภิวัฒน์ กรุ๊ป · เผยแพร่ {thdate(a["date"])}'+(f' · ปรับปรุง {thdate(a["upd"])}' if a['upd']!=a['date'] else ''),trail,'บทความ')+f'''
-<section><div class="wrap post"><article class="prose"><p class="lead">{a["lead"]}</p>{a["body"]}<h2>คำถามที่เกี่ยวข้อง</h2>{faqblock(a["faq"])}</article>
+<section><div class="wrap post"><article class="prose"><p class="lead">{a["lead"]}</p>{a["body"]}<h2>คำถามที่เกี่ยวข้อง</h2>{faqblock(a["faq"])}{refsblock(a["refs"])}</article>
 <aside class="pside"><div class="box"><b>ต้องการให้เราช่วยดูหน้างาน?</b><p>ส่งขนาดท่อ ระยะทาง และรูปหน้างานมา ทีมงานจะติดต่อกลับ</p><a class="pill p-pri" href="contact.html?service={a["svc"][0]}#quote">{svgi("doc")}ขอใบเสนอราคา</a><a class="tel" href="tel:{TEL1}">{svgi("phone")} {PHONE1}</a></div><div class="box"><b>บริการที่เกี่ยวข้อง</b><div class="slinks">{side}</div></div></aside></div></section>
 {artlist(more,'อ่านต่อ','alt')}
 {band(svc=a['svc'][0])}''',crumbs_ld(trail)+ald+faq_ld(a['faq']))
