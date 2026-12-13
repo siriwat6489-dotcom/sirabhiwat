@@ -209,7 +209,7 @@ section.tight{padding:64px 0}
 .tbl td a{color:var(--pri);font-weight:500}
 .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
 @media(max-width:860px){.two-col{grid-template-columns:1fr;gap:40px}}
-.wrap.sd{border:0;padding-top:0;padding-bottom:0}
+.wrap.sd{border:0;padding:0 20px}
 .causes,.worry{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 .causes div,.worry div{background:var(--card);border-radius:16px;padding:22px;border-top:4px solid var(--pri);box-shadow:0 8px 26px #0a2d5714}
 .causes p,.worry p{margin:0;color:var(--mute)}
