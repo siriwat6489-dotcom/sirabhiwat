@@ -228,7 +228,7 @@ LD=ldj(ORG)
 
 MENU=[('services.html','บริการ',[(sfile(s),s['short']) for s in SVC]),
  ('customers.html','สำหรับลูกค้า',[(g['f'],g['h']) for g in SEG]),
- ('portfolio.html','ผลงาน',[]),('knowledge.html','ความรู้',[('articles.html','บทความ'),('knowledge.html#glossary','ศัพท์ช่างและคำถามที่พบบ่อย')]),('about.html','เกี่ยวกับเรา',[]),('careers.html','ร่วมงาน',[]),('contact.html','ติดต่อ',[])]
+ ('portfolio.html','ผลงาน',[]),('knowledge.html','ความรู้',[('articles.html','บทความ'),('knowledge.html#glossary','ศัพท์ช่างและคำถามที่พบบ่อย')]),('about.html','เกี่ยวกับเรา',[('about.html','เรื่องราวของเรา'),('about.html#board','ทำเนียบผู้บริหาร'),('profile.html','ข้อมูลบริษัท (Company Profile)')]),('careers.html','ร่วมงาน',[]),('contact.html','ติดต่อ',[])]
 def section_of(fn):
     if fn.startswith('article'): return 'knowledge.html'
     for h,t,kids in MENU:
@@ -403,6 +403,8 @@ SUPPLY=[('ท่อและข้อต่อ','ท่อ HDPE ท่อ PVC �
 RENT=['เครื่องเชื่อมท่อ HDPE แบบชน (Butt Fusion)','เครื่องเชื่อมท่อแบบข้อต่อไฟฟ้า (Electrofusion)','ปั๊มสูบน้ำชั่วคราว','เครื่องทดสอบแรงดันท่อ','เครื่องปั่นไฟ','เครื่องมือตัดและเตรียมท่อ']
 SUPPLY_HTML=f'''<section id="supply"><div class="wrap"><div class="eye">PRODUCTS</div><h2>สินค้าที่เราจำหน่าย</h2><p class="sub">ท่อน้ำ ท่อ HDPE ท่อ PVC ท่อร้อยสายไฟ และระบบปั๊มน้ำ ครบในใบเสนอราคาเดียว คัดจากผู้ผลิตและผู้จำหน่ายที่มีมาตรฐาน</p><div class="cats">{''.join(f'<div><b>{a}</b><p>{b}</p></div>' for a,b in SUPPLY)}</div></div></section>
 <section class="alt" id="rent"><div class="wrap two-col"><div><div class="eye">RENTAL</div><h2>เช่าเครื่องมือช่างและเครื่องจักร</h2><p class="sub">สำหรับผู้รับเหมาและเจ้าของงานที่ต้องการเครื่องมือเฉพาะงาน เช่าเป็นรายวันหรือรายโครงการ พร้อมแนะนำการใช้งาน โทรถามรายการที่พร้อมให้เช่าได้เลย</p><a class="pill p-pri" href="contact.html?service=procurement#quote">{svgi('doc')}สอบถามการเช่า</a></div><div><ul class="ticks">{''.join(f'<li>{x}</li>' for x in RENT)}</ul></div></div></section>'''
+import datetime as _dt
+TODAY_ISO=_dt.date.today().isoformat()
 def thdate(d):
     y,m,dd=d.split('-'); return f'{int(dd)} {["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."][int(m)-1]} {int(y)+543}'
 def artcard(a): return f'<a class="art" href="{a["f"]}"><small>{thdate(a["date"])}</small><b>{a["h"]}</b><span>{a["d"]}</span><em>อ่านต่อ →</em></a>'
@@ -439,6 +441,29 @@ for g in SEG:
 <section><div class="wrap center"><div class="eye">HOW WE WORK</div><h2>3 ขั้นตอน จบในทีมเดียว</h2>{steps3()}</div></section>
 {band()}''',crumbs_ld(trail))
 
+
+# ---------- Company Profile (disclosure style)
+FACTS=[('ชื่อบริษัท','บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด'),('ชื่อภาษาอังกฤษ','SIRABHIWAT GROUP CO., LTD.'),('เลขทะเบียนนิติบุคคล','0905567008327'),('วันที่จดทะเบียน','29 ตุลาคม 2567'),('ประเภทกิจการ','วิศวกรรมระบบท่อ ระบบน้ำ ระบบดับเพลิง งานระบบเครื่องกลไฟฟ้า และจำหน่ายสินค้างานระบบ'),('สำนักงานใหญ่',HQ),('สาขา',BR),('โทรศัพท์',f'{PHONE1} (คุณโฟล์ค) · {PHONE2} (คุณเบียร์)'),('อีเมล',EMAIL),('เว็บไซต์',BASE)]
+def factrows(): return ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a,b in FACTS)
+def orgchart(): return f'''<div class="orgc"><div class="o top"><small>บริษัทแม่และพันธมิตร</small><b>{GROUP[0][1]}</b><span>{GROUP[0][2]}</span></div><div class="olines" aria-hidden="true"></div><div class="orow">{''.join(f'<div class="o"><b>{h}</b><span>{d}</span></div>' for m,h,d in GROUP[1:])}</div></div>'''
+worktbl='<div class="tbl"><table><thead><tr><th>โครงการ / สถานที่</th><th>ลักษณะงาน</th><th>ประเภท</th></tr></thead><tbody>'+''.join(f'<tr><td>{pl}</td><td>{h}</td><td>{wcat(c)}</td></tr>' for c,im,h,pl,_ in WORKS)+'</tbody></table></div>'
+svctbl='<div class="tbl"><table><thead><tr><th>บริการ</th><th>รายละเอียด</th></tr></thead><tbody>'+''.join(f'<tr><td><a href="{sfile(s)}"><b>{s["h"]}</b></a></td><td>{s["p"]}</td></tr>' for s in SVC)+'</tbody></table></div>'
+pages['profile.html']=('ข้อมูลบริษัท Company Profile | บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด','ข้อมูลบริษัท สิราภิวัฒน์ กรุ๊ป จำกัด เลขทะเบียนนิติบุคคล 0905567008327 ลักษณะธุรกิจ โครงสร้างกลุ่มบริษัท ผู้บริหาร ทีมวิศวกร และผลงาน',
+ banner('ข้อมูลบริษัท (Company Profile)','ข้อมูลสำคัญของบริษัท สำหรับลูกค้า หน่วยงาน และคู่ค้า ที่ต้องการตรวจสอบก่อนเริ่มงาน',[('about.html','เกี่ยวกับเรา'),('profile.html','ข้อมูลบริษัท')],'COMPANY PROFILE')+f'''
+<section class="prof"><div class="wrap">
+<div class="ptools"><button class="pill p-pri" type="button" onclick="window.print()">{svgi('doc')}พิมพ์ หรือบันทึกเป็น PDF</button><span>ข้อมูล ณ วันที่ {thdate(TODAY_ISO)}</span></div>
+<h2 id="p1">1. ข้อมูลทั่วไป</h2><div class="tbl"><table class="facts"><tbody>{factrows()}</tbody></table></div>
+<h2 id="p2">2. วิสัยทัศน์และจุดยืน</h2><p class="lead2"><b>{TAGLINE}</b></p><p>{STANCE} เราเริ่มทุกงานจากการรับฟังปัญหาหน้างาน วัดและวิเคราะห์ก่อนออกแบบ และส่งมอบเมื่อระบบผ่านการทดสอบแล้วเท่านั้น</p>
+<h2 id="p3">3. ลักษณะการประกอบธุรกิจ</h2><p>{ABOUT_TXT}</p>{svctbl}
+<h2 id="p4">4. โครงสร้างกลุ่มบริษัท</h2>{orgchart()}
+<h2 id="p5">5. คณะผู้บริหาร</h2>{execs()}
+<h2 id="p6">6. ทีมวิศวกร</h2>{engs()}
+<h2 id="p7">7. ผลงานที่ผ่านมา (ตัวอย่าง)</h2><p>ภาพผลงานทั้งหมดดูได้ที่ <a href="portfolio.html">หน้าผลงาน</a> ลงภาพโดยได้รับอนุญาตจากเจ้าของโครงการ</p>{worktbl}
+<h2 id="p8">8. หน่วยงานที่เคยร่วมงาน</h2><div class="clients" style="justify-content:flex-start">{''.join(f'<span>{c}</span>' for c in CLIENTS)}</div>
+<h2 id="p9">9. พื้นที่ให้บริการ</h2><div class="tags">{''.join(f'<span>{x}</span>' for x in PROV)}</div>
+<h2 id="p10">10. ติดต่อ</h2><p>{HQ} · โทร <a href="tel:{TEL1}">{PHONE1}</a> · อีเมล <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+</div></section>
+{band()}''',crumbs_ld([('about.html','เกี่ยวกับเรา'),('profile.html','ข้อมูลบริษัท')]))
 pages['portfolio.html']=('ผลงานระบบน้ำ | สิราภิวัฒน์ กรุ๊ป','ผลงานระบบบำบัดน้ำ ทุ่นลอยน้ำ HDPE เชื่อมท่อ และระบบปั๊มน้ำ ของ บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด ในภาคใต้',
  banner('ผลงานของเรา','ทุกผลงานจะเล่าตั้งแต่โจทย์ วิธีคิด จนถึงผลลัพธ์ที่วัดได้',[('portfolio.html','ผลงาน')],'ผลงาน')+f'''
 <section><div class="wrap">{works(filters=True)}<p class="center sub" style="margin:26px auto 0">ภาพทั้งหมดเป็นผลงานจริงของบริษัท ลงภาพโดยได้รับอนุญาตจากเจ้าของโครงการ กดที่ภาพเพื่อดูรูปใหญ่ · ผลงานอื่นกำลังทยอยเพิ่ม</p></div></section>
