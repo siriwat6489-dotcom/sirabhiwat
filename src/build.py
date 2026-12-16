@@ -44,6 +44,7 @@ MAPBR='https://www.google.com/maps/search/?api=1&amp;query=%E0%B8%97%E0%B8%B8%E0
 TAGLINE='น้ำคือชีวิต เราดูแลให้ไหลถึง'
 STANCE='เราไม่ใช่แค่ผู้รับเหมา แต่เราเป็นผู้มอบระบบน้ำที่ใช้งานได้จริง และดูแลต่อเนื่อง'
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles.py'),encoding='utf-8').read())
+ART.sort(key=lambda a:a['date'],reverse=True)
 SVC=[
  dict(id='treatment',kw='รับออกแบบและติดตั้งระบบบำบัดน้ำเสีย ระบบประปา สงขลา สตูล ภาคใต้',i='drop',s='treat',h='ระบบบำบัดน้ำเสียและผลิตน้ำประปา',short='บำบัดน้ำเสีย',
   out='น้ำทิ้งผ่านเกณฑ์ น้ำใช้สะอาด ไม่ต้องกังวลเรื่องการตรวจ',
