@@ -456,6 +456,13 @@ for s in SVC:
 
 pages['customers.html']=('ระบบน้ำสำหรับโรงงาน หน่วยงานรัฐ รีสอร์ท และผู้รับเหมา | สิราภิวัฒน์ กรุ๊ป','เลือกบริการระบบน้ำตามกลุ่มลูกค้า โรงงานอุตสาหกรรม หน่วยงานรัฐและท้องถิ่น รีสอร์ทและฟาร์ม ผู้รับเหมาและผู้ออกแบบ',
  banner('แต่ละกิจการ กังวลคนละเรื่อง','เลือกกลุ่มที่ตรงกับคุณ แล้วดูว่าเราช่วยอะไรได้บ้าง',[('customers.html','สำหรับลูกค้า')],'สำหรับลูกค้า')+f'<section><div class="wrap">{segcards()}</div></section>{band()}',crumbs_ld([('customers.html','สำหรับลูกค้า')]))
+SEGART={'restricted':['article-hot-work-permit.html','article-butt-fusion-vs-electrofusion.html','article-hdpe-pipe-lifespan-research.html'],
+ 'hospital':['article-building-effluent-standard.html','article-fire-pump-testing.html','article-ppr-vs-pvc.html'],
+ 'factory':['article-hot-work-permit.html','article-building-effluent-standard.html','article-hdpe-pn10-vs-pn16.html'],
+ 'government':['article-hdpe-pipe-lifespan-research.html','article-hdpe-pn10-vs-pn16.html','article-butt-fusion-vs-electrofusion.html'],
+ 'resort-farm':['article-building-effluent-standard.html','article-hdpe-welding-price.html','article-hdpe-pipe-lifespan-research.html'],
+ 'contractor':['article-butt-fusion-vs-electrofusion.html','article-hdpe-pn10-vs-pn16.html','article-ppr-vs-pvc.html']}
+AF={a['f']:a for a in ART}
 for g in SEG:
     trail=[('customers.html','สำหรับลูกค้า'),(g['f'],g['h'])]
     pages[g['f']]=(f'ระบบน้ำสำหรับ{g["h"]} ภาคใต้ | สิราภิวัฒน์ กรุ๊ป',f'{g["head"]} {g["sub"]}',
@@ -464,6 +471,7 @@ for g in SEG:
 {'<section><div class="wrap"><div class="eye">OUR WORK</div><h2>ผลงานที่เกี่ยวข้อง</h2>'+works(only=g['works'])+'</div></section>' if g.get('works') else ''}
 <section class="alt"><div class="wrap"><div class="eye">SERVICES FOR YOU</div><h2>บริการที่ตรงกับ{g["h"]}</h2>{cards(g["svc"])}</div></section>
 <section><div class="wrap center"><div class="eye">HOW WE WORK</div><h2>3 ขั้นตอน จบในทีมเดียว</h2>{steps3()}</div></section>
+{artlist([AF[x] for x in SEGART.get(g['id'],[]) if x in AF],'บทความที่น่าอ่าน','alt')}
 {band()}''',crumbs_ld(trail))
 
 
