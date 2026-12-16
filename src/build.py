@@ -173,7 +173,17 @@ SEG=[
   head='ของครบตามสเปก ทีมเชื่อมพร้อม ผลทดสอบส่งได้',
   sub='สำหรับผู้รับเหมาหลักและผู้ออกแบบ ที่ต้องการวัสดุระบบน้ำและทีมงานเฉพาะทาง',
   worry=[('ของต้องตรงสเปกและตรงเวลา','จัดหาตามสเปกและ BOQ ส่งถึงหน้างาน'),('ต้องการทีมเชื่อม HDPE','ทีมช่างพร้อมเครื่องเชื่อม Butt Fusion และ Electrofusion'),('ต้องส่งผลทดสอบให้เจ้าของงาน','ทดสอบแรงดันก่อนส่งมอบ พร้อมแบบหลังติดตั้ง'),('ต้องการคนช่วยดูแบบ','วิศวกรช่วยตรวจสเปกท่อและอุปกรณ์ก่อนสั่งซื้อ')],
-  svc=['procurement','welding','pipe','pump','fire'])]
+  svc=['procurement','welding','pipe','pump','fire']),
+ dict(id='restricted',f='for-restricted-site.html',i='bolt',h='โรงไฟฟ้า นิคมอุตสาหกรรม และพื้นที่ควบคุม',tag='สำหรับพื้นที่ควบคุม',
+  head='ทีมที่ทำงานในพื้นที่ควบคุมได้ และส่งเอกสารครบ',
+  sub='สำหรับโรงไฟฟ้า สถานีไฟฟ้า นิคมอุตสาหกรรม และโรงงานที่มีขั้นตอนความปลอดภัยเข้มงวด ทีมของเราเคยทำงานในโรงไฟฟ้าและสถานีไฟฟ้าในภาคใต้มาแล้ว',
+  worry=[('ต้องผ่านขั้นตอนความปลอดภัยของพื้นที่','เราเตรียมรายชื่อช่าง แผนงาน และเอกสารประเมินความเสี่ยงตามที่หน่วยงานกำหนดก่อนเข้าพื้นที่'),('ต้องการหลักฐานคุณภาพงานเชื่อม','งานเชื่อมท่อ HDPE บันทึกค่าการเชื่อมด้วยเครื่องบันทึกข้อมูล ตรวจย้อนหลังได้ทุกรอยต่อ'),('มีช่วงเวลาทำงานจำกัด','วางแผนงานให้จบในช่วงหยุดเครื่องหรือช่วงที่พื้นที่อนุญาต เตรียมของและทีมให้พร้อมก่อนวันเข้างาน'),('ต้องการเอกสารส่งมอบครบ','ผลทดสอบแรงดัน แบบหลังติดตั้ง และรายงานรูปถ่ายแต่ละขั้น')],
+  svc=['welding','pump','mep','fire','pontoon'],works=['work-sungaikolok','work-banglang','work-khlongngae']),
+ dict(id='hospital',f='for-hospital-building.html',i='home',h='โรงพยาบาล โรงแรม และอาคาร',tag='สำหรับโรงพยาบาลและอาคาร',
+  head='งานระบบที่ทำเสร็จ โดยไม่รบกวนคนในอาคาร',
+  sub='สำหรับโรงพยาบาล โรงแรม และอาคารที่เปิดใช้งานตลอดเวลา ที่ต้องการระบบน้ำดี น้ำร้อน ดับเพลิง และบำบัดน้ำเสียที่ไว้ใจได้',
+  worry=[('อาคารต้องเปิดใช้งานระหว่างทำงาน','วางแผนจุดปิดน้ำ ช่วงเวลาทำงาน และการกั้นพื้นที่ร่วมกับเจ้าของอาคาร'),('ท่อน้ำร้อนรั่วซึมบ่อย','เลือกท่อที่ออกแบบสำหรับน้ำร้อน และเผื่อการยืดตัวของท่อ'),('ระบบดับเพลิงต้องผ่านการตรวจ','ทดสอบแรงดันและเดินปั๊มดับเพลิงต่อหน้าผู้ตรวจรับ พร้อมคู่มือการทดสอบตามรอบ'),('น้ำเสียต้องผ่านเกณฑ์','ออกแบบระบบบำบัดจากผลวิเคราะห์น้ำจริงโดยวิศวกรสิ่งแวดล้อม')],
+  svc=['pipe','fire','pump','treatment','mep'],works=['work-centara'])]
 
 WHY=[('search','วัดก่อน แล้วค่อยออกแบบ','ลงสำรวจหน้างาน วัดปริมาณน้ำ และวิเคราะห์คุณภาพน้ำ ก่อนเลือกระบบ ไม่เดาจากแบบสำเร็จรูป'),('layers','คิดค่าใช้จ่ายตลอดอายุระบบ','ระบบที่ถูกตอนซื้อแต่กินไฟทุกเดือนไม่ใช่ระบบที่ถูก เราเทียบทางเลือกให้เห็นทั้งสองด้าน'),('check','ทดสอบก่อนส่งมอบ','ทดสอบแรงดันและเดินระบบจริง ก่อนส่งมอบพร้อมแบบและคู่มือ'),('team','จบในทีมเดียว','วิศวกร 4 สาขา ช่าง และการจัดหาอุปกรณ์ อยู่ในทีมเดียวกัน ไม่ต้องประสานหลายเจ้า')]
 FEAT=[('team','ทีมวิศวกรและช่างของเราเอง','ออกแบบ เขียนแบบ ทำ BOQ และคุมงานหน้างาน'),('pen','ออกแบบตามการใช้งานจริง','วิเคราะห์น้ำและความต้องการก่อนเลือกระบบ'),('check','ทดสอบทุกงานก่อนส่งมอบ','ทดสอบแรงดันและเดินระบบจริง'),('layers','สำรวจถึงดูแล','ตั้งแต่สำรวจ ออกแบบ จัดหา ติดตั้ง ถึงดูแลต่อ')]
@@ -312,7 +322,7 @@ def banner(title,sub,trail,eye=''):
 def card(s): return f'<article class="sc"><a href="{sfile(s)}" class="cover" aria-label="{s["h"]}"></a><div class="im">{scene(s["s"],s["h"])}{ico(s["i"])}</div><div class="tx"><span class="kick">{s["short"]}</span><h3>{s["out"]}</h3><p>{s["p"]}</p><span class="more-l">ดูรายละเอียด →</span></div></article>'
 def cards(ids=None): return '<div class="cards">'+''.join(card(SV[i]) for i in (ids or [s['id'] for s in SVC]))+'</div>'
 def segcards(): return '<div class="segs">'+''.join(f'<a class="seg" href="{g["f"]}">{ico(g["i"])}<span><b>{g["h"]}</b><small>{g["head"]}</small></span><span class="go" aria-hidden="true">→</span></a>' for g in SEG)+'</div>'
-def symptoms(): return '<div class="symp">'+''.join(f'<a href="{sfile(s)}"><span>{s["sym"][0]}</span><small>{s["short"]} →</small></a>' for s in SVC)+'</div>'
+def symptoms(ids=None): return '<div class="symp">'+''.join(f'<a href="{sfile(s)}"><span>{s["sym"][0]}</span><small>{s["short"]} →</small></a>' for s in ([SV[i] for i in ids] if ids else SVC))+'</div>'
 def steps3(): return '<ol class="steps3">'+''.join(f'<li><h3>{h}</h3><p>{p}</p></li>' for h,p in STEPS3)+'</ol>'
 def why(): return f'''<section class="why"><div class="wrap center">
   <div class="eye" style="color:#5aa8ee">WHY US</div><h2>ทำไมลูกค้าไว้ใจให้เราดูแลน้ำ</h2>
@@ -327,8 +337,8 @@ def engs(): return '<div class="engs">'+''.join(f'<div><b>วิศวกร{a}<
 def execs(): return '<div class="execs">'+''.join(f'''<article class="ex"><div class="av" aria-hidden="true">{e["n"].split()[0][3:4]}</div><div><h3>{e["n"]}</h3><p class="pos">{e["pos"]}</p><h4>การศึกษา</h4><ul>{"".join(f"<li>{x}</li>" for x in e["ed"])}</ul></div></article>''' for e in EXECS)+'</div>'
 def wcat(c): return WCAT.get(c) or SV[c]['short']
 def credit(place): return f'ผลงาน บจก.สิราภิวัฒน์ กรุ๊ป · {place}'
-def works(n=None,filters=False):
-    items=WORKS if n is None else WORKS[:n]
+def works(n=None,filters=False,only=None):
+    items=[w for w in WORKS if w[1] in only] if only else (WORKS if n is None else WORKS[:n])
     f=''
     if filters:
         cats=list(dict.fromkeys(c for c,*_ in WORKS))
@@ -366,7 +376,7 @@ pages['index.html']=('สิราภิวัฒน์ กรุ๊ป | ระ
   <svg class="wave" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C240 0 480 0 720 22S1200 50 1440 18V50H0z" fill="var(--bg)"/></svg>
 </section>
 <section class="tight"><div class="wrap center"><div class="eye">START HERE</div><h2>คุณดูแลกิจการ เราดูแลน้ำให้คุณ</h2><p class="sub">แต่ละกิจการกังวลคนละเรื่อง เลือกกลุ่มที่ตรงกับคุณ แล้วดูว่าเราช่วยอะไรได้บ้าง</p>{segcards()}</div></section>
-<section class="alt"><div class="wrap"><div class="eye">WHAT YOU SEE</div><h2>เจออาการแบบนี้อยู่หรือเปล่า?</h2><p class="sub">ปัญหาน้ำมักเริ่มจากอาการเล็ก ๆ ที่มองเห็นได้ กดที่อาการที่คุณเจอ เพื่อดูสาเหตุทางวิศวกรรมและทางแก้</p>{symptoms()}</div></section>
+<section class="alt"><div class="wrap"><div class="eye">WHAT YOU SEE</div><h2>เจออาการแบบนี้อยู่หรือเปล่า?</h2><p class="sub">ปัญหาน้ำมักเริ่มจากอาการเล็ก ๆ ที่มองเห็นได้ กดที่อาการที่คุณเจอ เพื่อดูสาเหตุทางวิศวกรรมและทางแก้</p>{symptoms(CORE)}</div></section>
 <section><div class="wrap"><div class="head-row"><div><div class="eye">OUR SERVICES</div><h2>สิ่งที่คุณได้ ไม่ใช่แค่สิ่งที่เราขาย</h2><p class="sub" style="margin-bottom:0">{STANCE}</p></div><a class="pill p-ghost" href="services.html">ดูบริการทั้งหมด →</a></div><div style="height:30px"></div>{cards(CORE)}</div></section>
 <section class="alt"><div class="wrap center"><div class="eye">HOW WE WORK</div><h2>3 ขั้นตอน จบในทีมเดียว</h2><p class="sub">คุณรู้ว่าจะได้อะไรในทุกขั้น และคุยกับทีมเดียวตั้งแต่ต้นจนจบ</p>{steps3()}<div class="more"><a class="pill p-pri" href="contact.html#quote">{svgi('cal')}เริ่มขั้นที่ 1: นัดสำรวจหน้างาน</a></div></div></section>
 {why()}
@@ -438,6 +448,7 @@ for g in SEG:
     pages[g['f']]=(f'ระบบน้ำสำหรับ{g["h"]} ภาคใต้ | สิราภิวัฒน์ กรุ๊ป',f'{g["head"]} {g["sub"]}',
      banner(g['head'],g['sub'],trail,g['tag'])+f'''
 <section><div class="wrap"><div class="eye">YOUR CONCERNS</div><h2>สิ่งที่คุณกังวล และสิ่งที่เราทำ</h2><div class="worry">{''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a,b in g['worry'])}</div></div></section>
+{'<section><div class="wrap"><div class="eye">OUR WORK</div><h2>ผลงานที่เกี่ยวข้อง</h2>'+works(only=g['works'])+'</div></section>' if g.get('works') else ''}
 <section class="alt"><div class="wrap"><div class="eye">SERVICES FOR YOU</div><h2>บริการที่ตรงกับ{g["h"]}</h2>{cards(g["svc"])}</div></section>
 <section><div class="wrap center"><div class="eye">HOW WE WORK</div><h2>3 ขั้นตอน จบในทีมเดียว</h2>{steps3()}</div></section>
 {band()}''',crumbs_ld(trail))

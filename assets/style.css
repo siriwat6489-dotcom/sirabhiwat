@@ -345,3 +345,5 @@ figure.pc{margin:0}
 .fig{margin:22px 0;padding:16px;background:var(--light);border-radius:14px}
 .fig svg{display:block;width:100%;height:auto;color:var(--ink)}.fig img{display:block;width:100%;height:auto;border-radius:10px}
 .fig figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
+.tbl table.facts{min-width:0}.facts td{overflow-wrap:anywhere}
+@media(max-width:600px){.facts tr{display:grid}.facts th{width:auto;padding-bottom:4px}.facts td{padding-top:4px}}
