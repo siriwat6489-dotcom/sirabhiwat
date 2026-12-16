@@ -390,6 +390,47 @@ refs=[('OSHA 29 CFR 1910.252 Welding, Cutting and Brazing: General requirements 
       ('NFPA 51B: Standard for Fire Prevention During Welding, Cutting, and Other Hot Work.','https://docinfofiles.nfpa.org/files/AboutTheCodes/51B/51B_A2023_HWO_AAA_FD_FRStatements.pdf'),
       ('Massachusetts Department of Fire Services. Welding, Cutting and Other Hot Works: Fire Safety Requirements in MA (ตัวอย่างข้อกำหนดใบอนุญาตไม่เกิน 24 ชั่วโมง และเฝ้าระวังไฟ 1 ชั่วโมง)','https://www.mass.gov/doc/welding-cutting-other-hotworks-fire-safety-requirements-in-ma/download')]))
 
+ART.append(dict(
+f='article-hdpe-pressure-test.html',
+kw='ทดสอบแรงดันท่อ HDPE Hydrostatic Test ทำอย่างไร',
+h='ทดสอบแรงดันท่อ HDPE ก่อนส่งมอบ ทำอย่างไร และทำไมเข็มเกจถึงตกในชั่วโมงแรก',
+d='อธิบายการทดสอบแรงดันน้ำของท่อ HDPE แบบเข้าใจง่าย แรงดันทดสอบสูงสุดเท่าไร ทำไมต้องเติมน้ำช่วง 4 ชั่วโมงแรก เกณฑ์ผ่านคืออะไร และเรื่องความปลอดภัยที่ต้องระวัง',
+date='2026-12-17',upd='2026-12-17',svc=['welding','pipe'],scene='weld',
+lead='สรุปสั้น ๆ: ท่อ HDPE ยืดตัวเมื่อโดนแรงดัน เกจจึงตกเองในช่วงแรกแม้ไม่มีรอยรั่ว ขั้นตอนตามเอกสารเทคนิคของผู้ผลิตท่อ PE คือ อัดน้ำถึงแรงดันทดสอบ (ไม่เกิน 1.5 เท่าของแรงดันออกแบบ) เติมน้ำประคองไว้ 4 ชั่วโมง แล้วลดแรงดันลงราว 10 psi (ประมาณ 0.7 บาร์) หยุดเติมน้ำ และเฝ้าดู 1 ชั่วโมง ถ้าไม่มีรอยรั่วและแรงดันนิ่งภายใน 5% ถือว่าผ่าน',
+body='''
+<h2>ทำไมท่อ HDPE ทดสอบไม่เหมือนท่อเหล็ก</h2>
+<p>ท่อเหล็กแทบไม่ยืดตัว อัดน้ำแล้วถ้าเกจตกก็แปลว่ารั่ว แต่ท่อ HDPE เป็นพลาสติกที่ยืดตัวช้า ๆ เมื่อโดนแรงดัน ปริมาตรในท่อจึงเพิ่มขึ้นเรื่อย ๆ ในชั่วโมงแรก ๆ ทำให้เกจตกเองทั้งที่ไม่มีรอยรั่ว ถ้าใช้วิธีดูเกจแบบท่อเหล็ก อาจสรุปผิดว่ารั่ว หรือแย่กว่านั้นคืออัดแรงดันเพิ่มจนท่อเสียหาย</p>
+<p class="callout">สำหรับท่อ PE ที่ต่อด้วยการเชื่อมความร้อน มาตรฐาน ASTM F2164 ระบุว่าไม่มีค่ารั่วที่ยอมรับได้ รอยเชื่อมต้องไม่รั่วเลย</p>
+
+<h2>ขั้นตอนทดสอบ</h2>
+<figure class="fig"><svg viewBox="0 0 620 300" role="img" aria-label="กราฟแรงดันกับเวลาของการทดสอบแรงดันท่อ HDPE ช่วงเติมน้ำ 4 ชั่วโมง และช่วงทดสอบ 1 ชั่วโมง" font-family="Prompt,sans-serif"><path d="M70 30v220h520" stroke="currentColor" stroke-width="2" fill="none"/><text x="22" y="140" font-size="14" fill="currentColor" transform="rotate(-90 22 140)" text-anchor="middle">แรงดัน</text><text x="330" y="285" font-size="14" fill="currentColor" text-anchor="middle">เวลา (ชั่วโมง)</text><rect x="110" y="40" width="320" height="210" fill="#0e63b80f"/><rect x="430" y="40" width="80" height="210" fill="#2aa64a14"/><path d="M70 250L110 70" stroke="#0e63b8" stroke-width="4" fill="none"/><path d="M110 70l20 6 4-6 20 6 4-6 20 6 4-6 20 6 4-6 20 6 4-6 20 6 4-6 20 6 4-6 20 6 4-6 20 6 4-6 20 6 4-6 20 6 4-6 20 6 4-6 20 6 4-6 20 6 4-6 20 6 4-6" stroke="#0e63b8" stroke-width="3" fill="none"/><path d="M430 70v20h80" stroke="#2aa64a" stroke-width="4" fill="none"/><path d="M510 90l30 160" stroke="#0e63b8" stroke-width="3" stroke-dasharray="6 5" fill="none"/><g font-size="13" fill="currentColor"><text x="74" y="60">อัดน้ำ</text><text x="270" y="120" text-anchor="middle">ช่วงยืดตัว 4 ชม.</text><text x="270" y="140" text-anchor="middle">เติมน้ำประคองแรงดันไว้</text><text x="470" y="120" text-anchor="middle">ทดสอบ 1 ชม.</text><text x="470" y="140" text-anchor="middle">ไม่เติมน้ำ</text><text x="470" y="160" text-anchor="middle">นิ่งภายใน 5%</text><text x="430" y="64" text-anchor="middle">ลด ~10 psi</text><text x="110" y="268" text-anchor="middle">0</text><text x="430" y="268" text-anchor="middle">4</text><text x="510" y="268" text-anchor="middle">5</text></g></svg><figcaption>ภาพอธิบายแนวคิดตามเอกสารเทคนิค Performance Pipe PP802 ไม่ใช่ข้อมูลจากงานจริง (ภาพวาดโดยทีมงาน สิราภิวัฒน์ กรุ๊ป)</figcaption></figure>
+<div class="tbl"><table><thead><tr><th>ขั้น</th><th>ทำอะไร</th><th>ตัวเลขที่ใช้</th></tr></thead><tbody>
+<tr><td>1. เตรียม</td><td>ปิดปลายท่อด้วยอุปกรณ์ที่รับแรงดันได้ ติดวาล์วระบายอากาศที่จุดสูง ติดเกจที่จุดต่ำสุดของช่วงทดสอบ</td><td>เกจควรแม่นยำภายใน 2% ของเต็มสเกล</td></tr>
+<tr><td>2. เติมน้ำ</td><td>เติมน้ำช้า ๆ ไล่อากาศออกให้หมด</td><td>โดยทั่วไปน้อยกว่า 10 ฟุตต่อนาที</td></tr>
+<tr><td>3. ช่วงยืดตัว</td><td>อัดถึงแรงดันทดสอบ แล้วเติมน้ำประคองไว้</td><td>4 ชั่วโมง ไม่ต้องจดปริมาณน้ำที่เติม</td></tr>
+<tr><td>4. ช่วงทดสอบ</td><td>ลดแรงดันลงเล็กน้อย หยุดเติมน้ำ แล้วเฝ้าดู</td><td>ลดราว 10 psi แล้วดู 1 ชั่วโมง</td></tr>
+<tr><td>5. ตัดสินผล</td><td>ไม่มีรอยรั่วที่มองเห็น และแรงดันนิ่ง</td><td>อยู่ภายใน 5% ของค่าเป้าหมาย</td></tr>
+</tbody></table></div>
+
+<h2>แรงดันทดสอบสูงได้แค่ไหน</h2>
+<p>ใช้ค่าที่ต่ำกว่าระหว่าง 1.5 เท่าของแรงดันออกแบบระบบ กับพิกัดแรงดันของอุปกรณ์ที่ต่ำที่สุดในช่วงทดสอบ เช่น วาล์วหรือหน้าแปลน ถ้าอุปกรณ์บางตัวพิกัดต่ำกว่า ให้แยกออกจากช่วงทดสอบ ถ้าทดสอบเกินแรงดันออกแบบ เวลารวมทั้งหมดไม่ควรเกิน 8 ชั่วโมง ตั้งแต่เริ่มอัดจนปล่อยแรงดัน</p>
+<p>อีกเรื่องที่มักลืมคืออุณหภูมิ ท่อที่ตากแดดจนร้อนรับแรงดันได้น้อยลง เอกสารของผู้ผลิตจึงให้ลดแรงดันทดสอบตามอุณหภูมิ เช่น ที่ต่ำกว่า 32°C ใช้ 0.9 เท่า และที่ต่ำกว่า 38°C ใช้ 0.8 เท่า ภาคใต้ของเราแดดแรง ท่อที่วางบนดินตอนบ่ายจึงควรได้รับการพิจารณาเรื่องนี้</p>
+
+<h2>เรื่องความปลอดภัยที่ห้ามข้าม</h2>
+<ul class="ticks">
+<li><b>ห้ามทดสอบด้วยลม</b> อากาศอัดเก็บพลังงานไว้มาก ถ้าท่อแตกจะระเบิดรุนแรง เอกสารนี้ครอบคลุมเฉพาะการทดสอบด้วยน้ำ</li>
+<li><b>ไล่อากาศให้หมด</b> อากาศค้างในท่อทำให้อ่านผลผิดและเพิ่มอันตราย</li>
+<li><b>ห้ามเข้าใกล้หรือซ่อมจุดรั่วขณะท่อยังมีแรงดัน</b></li>
+<li><b>ถ้าต้องทดสอบซ้ำ</b> ปล่อยแรงดันจนหมด แล้วพักท่ออย่างน้อย 8 ชั่วโมงก่อนอัดใหม่</li>
+</ul>
+<p>ก่อนรับมอบงานท่อ HDPE ขอดูบันทึกผลทดสอบแรงดัน ทั้งค่าแรงดัน เวลา และผู้ทดสอบ ถ้าคุณมีงานท่อที่ต้องทดสอบหรือผลทดสอบที่ไม่แน่ใจ เล่าปัญหาหน้างานให้เราฟังได้ครับ</p>
+''',
+faq=[('ทำไมทดสอบท่อ HDPE แล้วเกจตกทั้งที่ไม่รั่ว?','เพราะท่อ HDPE ยืดตัวเมื่อโดนแรงดัน ปริมาตรในท่อเพิ่มขึ้น แรงดันจึงลดลงเองในช่วงแรก จึงต้องมีช่วงเติมน้ำประคองแรงดันก่อนเริ่มจับเวลาทดสอบจริง'),
+     ('แรงดันทดสอบท่อ HDPE ควรเป็นเท่าไร?','ไม่เกิน 1.5 เท่าของแรงดันออกแบบระบบ และไม่เกินพิกัดของอุปกรณ์ที่ต่ำที่สุดในช่วงทดสอบ และควรลดลงเมื่อท่อร้อน'),
+     ('ทดสอบท่อ HDPE ด้วยลมได้ไหม?','ไม่แนะนำ การทดสอบด้วยลมอันตรายกว่ามาก เพราะถ้าท่อแตก อากาศอัดจะระเบิดรุนแรง ควรทดสอบด้วยน้ำ')],
+refs=[('Performance Pipe (Chevron Phillips Chemical). Technical Note PP802: Leak Testing PE Piping Systems.','https://www.cpchem.com/sites/default/files/2020-04/PP802-TN%20Leak%20Test.pdf'),
+      ('ASTM F2164: Standard Practice for Field Leak Testing of Polyethylene (PE) and Crosslinked Polyethylene (PEX) Pressure Piping Systems Using Hydrostatic Pressure.','https://store.astm.org/f2164-21.html')]))
+
 _R={'article-hdpe-pn10-vs-pn16.html':[
       ('ISO 4427-2: Plastics piping systems for water supply and for drainage and sewerage under pressure — Polyethylene (PE) — Part 2: Pipes. (ตารางขนาดและความหนาผนัง)',''),
       ('ISO 13761: Plastics pressure pipes and fittings — Pressure reduction factors for polyethylene pipeline systems for use at temperatures above 20 °C.',''),
