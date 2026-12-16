@@ -422,7 +422,16 @@ import datetime as _dt
 TODAY_ISO=_dt.date.today().isoformat()
 def thdate(d):
     y,m,dd=d.split('-'); return f'{int(dd)} {["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."][int(m)-1]} {int(y)+543}'
-def artcard(a): return f'<a class="art" href="{a["f"]}"><small>{thdate(a["date"])}</small><b>{a["h"]}</b><span>{a["d"]}</span><em>อ่านต่อ →</em></a>'
+ACOV={'article-hdpe-welding-price.html':'work-sungaikolok-weld','article-butt-fusion-vs-electrofusion.html':'work-khlongngae','article-hdpe-pn10-vs-pn16.html':'work-sungaikolok-valve','article-hdpe-pipe-lifespan-research.html':'work-sungaikolok'}
+SCOV={'treatment':'treat','fire':'pump','pump':'pump','pipe':'supply','welding':'weld','cooling':'cool','pontoon':'float','construction':'build','procurement':'supply','mep':'pump'}
+def artcover(a):
+    w=ACOV.get(a['f'])
+    if w:
+        t=next(x for x in WORKS if x[1]==w)
+        return f'<span class="cov"><img src="assets/img/{w}-card.jpg" width="800" height="600" loading="lazy" alt="ผลงาน บจก.สิราภิวัฒน์ กรุ๊ป · {html.escape(t[2])} {html.escape(t[3])}"></span>'
+    k=a.get('scene') or SCOV.get(a['svc'][0],'treat')
+    return f'<span class="cov">{scene(k,a["h"])}</span>'
+def artcard(a): return f'<a class="art" href="{a["f"]}">{artcover(a)}<small>{thdate(a["date"])}</small><b>{a["h"]}</b><span>{a["d"]}</span><em>อ่านต่อ →</em></a>'
 def artlist(items,h,alt=''):
     if not items: return ''
     return f'<section class="{alt}"><div class="wrap"><div class="eye">ARTICLES</div><h2>{h}</h2><div class="arts">'+''.join(artcard(a) for a in items)+'</div></div></section>'
@@ -564,7 +573,7 @@ for a in ART:
     trail=[('knowledge.html','ความรู้'),('articles.html','บทความ'),(a['f'],a['h'])]
     svcs=[SV[i] for i in a['svc']]
     more=[x for x in ART if x['f']!=a['f']][:3]
-    ald=ldj({"@context":"https://schema.org","@type":"Article","headline":a['h'],"description":a['d'],"datePublished":a['date'],"dateModified":a['upd'],"inLanguage":"th","mainEntityOfPage":url(a['f']),"image":BASE+"assets/img/logo-full.png","author":{"@type":"Organization","name":"ทีมวิศวกร สิราภิวัฒน์ กรุ๊ป","url":BASE+"about.html"},"citation":[t for t,u in a["refs"]],"publisher":{"@type":"Organization","@id":BASE+"#org","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","logo":{"@type":"ImageObject","url":BASE+"assets/img/logo-full.png"}},"about":[x['h'] for x in svcs]})
+    ald=ldj({"@context":"https://schema.org","@type":"Article","headline":a['h'],"description":a['d'],"datePublished":a['date'],"dateModified":a['upd'],"inLanguage":"th","mainEntityOfPage":url(a['f']),"image":BASE+(f"assets/img/{ACOV[a['f']]}.jpg" if a['f'] in ACOV else "assets/img/logo-full.png"),"author":{"@type":"Organization","name":"ทีมวิศวกร สิราภิวัฒน์ กรุ๊ป","url":BASE+"about.html"},"citation":[t for t,u in a["refs"]],"publisher":{"@type":"Organization","@id":BASE+"#org","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","logo":{"@type":"ImageObject","url":BASE+"assets/img/logo-full.png"}},"about":[x['h'] for x in svcs]})
     side=''.join(f'<a href="{sfile(x)}">{ico(x["i"])}<span><b>{x["short"]}</b><small>{x["out"]}</small></span></a>' for x in svcs)
     pages[a['f']]=(f'{a["kw"]} | สิราภิวัฒน์ กรุ๊ป',a['d'],
      banner(a['h'],f'โดยทีมวิศวกร สิราภิวัฒน์ กรุ๊ป · เผยแพร่ {thdate(a["date"])}'+(f' · ปรับปรุง {thdate(a["upd"])}' if a['upd']!=a['date'] else ''),trail,'บทความ')+f'''
