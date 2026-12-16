@@ -351,3 +351,4 @@ figure.pc{margin:0}
 @media (max-width:600px){.prose .tbl table{min-width:560px}.prose .tbl th,.prose .tbl td{padding:10px 12px;font-size:14px}.prose .tbl{position:relative}}
 .art{padding-top:0;overflow:hidden}.art .cov{display:block;margin:0 -24px 6px;aspect-ratio:16/9;overflow:hidden;background:var(--navy2)}
 .art .cov img,.art .cov svg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.art:hover .cov img,.art:hover .cov svg{transform:scale(1.04)}
+.ex .sig{margin:-6px 0 10px;color:var(--mute);font-size:14px}
