@@ -347,3 +347,5 @@ figure.pc{margin:0}
 .fig figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
 .tbl table.facts{min-width:0}.facts td{overflow-wrap:anywhere}
 @media(max-width:600px){.facts tr{display:grid}.facts th{width:auto;padding-bottom:4px}.facts td{padding-top:4px}}
+/* prose tables: scroll sideways on phones instead of squeezing words */
+@media (max-width:600px){.prose .tbl table{min-width:560px}.prose .tbl th,.prose .tbl td{padding:10px 12px;font-size:14px}.prose .tbl{position:relative}}
