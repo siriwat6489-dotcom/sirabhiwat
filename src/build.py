@@ -422,7 +422,7 @@ import datetime as _dt
 TODAY_ISO=_dt.date.today().isoformat()
 def thdate(d):
     y,m,dd=d.split('-'); return f'{int(dd)} {["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."][int(m)-1]} {int(y)+543}'
-ACOV={'article-hdpe-welding-price.html':'work-sungaikolok-weld','article-butt-fusion-vs-electrofusion.html':'work-khlongngae','article-hdpe-pn10-vs-pn16.html':'work-sungaikolok-valve','article-hdpe-pipe-lifespan-research.html':'work-sungaikolok'}
+ACOV={'article-hdpe-welding-price.html':'work-sungaikolok-weld','article-butt-fusion-vs-electrofusion.html':'work-sungaikolok-tie','article-hot-work-permit.html':'work-khlongngae','article-hdpe-pn10-vs-pn16.html':'work-sungaikolok-valve','article-hdpe-pipe-lifespan-research.html':'work-sungaikolok'}
 SCOV={'treatment':'treat','fire':'pump','pump':'pump','pipe':'supply','welding':'weld','cooling':'cool','pontoon':'float','construction':'build','procurement':'supply','mep':'pump'}
 def artcover(a):
     w=ACOV.get(a['f'])
