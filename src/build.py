@@ -460,9 +460,9 @@ pages['customers.html']=('ระบบน้ำสำหรับโรงงา
 SEGART={'restricted':['article-hot-work-permit.html','article-butt-fusion-vs-electrofusion.html','article-hdpe-pipe-lifespan-research.html'],
  'hospital':['article-building-effluent-standard.html','article-fire-pump-testing.html','article-ppr-vs-pvc.html'],
  'factory':['article-hot-work-permit.html','article-building-effluent-standard.html','article-hdpe-pn10-vs-pn16.html'],
- 'government':['article-hdpe-pipe-lifespan-research.html','article-hdpe-pn10-vs-pn16.html','article-butt-fusion-vs-electrofusion.html'],
+ 'government':['article-hdpe-pressure-test.html','article-hdpe-pipe-lifespan-research.html','article-hdpe-pn10-vs-pn16.html'],
  'resort-farm':['article-building-effluent-standard.html','article-hdpe-welding-price.html','article-hdpe-pipe-lifespan-research.html'],
- 'contractor':['article-butt-fusion-vs-electrofusion.html','article-hdpe-pn10-vs-pn16.html','article-ppr-vs-pvc.html']}
+ 'contractor':['article-hdpe-pressure-test.html','article-butt-fusion-vs-electrofusion.html','article-ppr-vs-pvc.html']}
 AF={a['f']:a for a in ART}
 for g in SEG:
     trail=[('customers.html','สำหรับลูกค้า'),(g['f'],g['h'])]
