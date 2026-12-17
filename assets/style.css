@@ -439,3 +439,10 @@ p.sub,p.lead,.slide p{text-wrap:pretty}
 .safe svg{flex:none;margin-top:3px;color:var(--pri)}.safe b{display:block}
 @media print{.pq{box-shadow:none!important;break-inside:avoid}}
 .gc .gtag,.o small .gtag{align-self:flex-start;width:auto;margin:0 0 6px}.gc .gtag{display:inline-block}
+.slide .rq{margin:0 0 22px;padding:4px 0 4px 20px;border-left:4px solid #e0b64a;max-width:36em}
+.slide .rq p{font-size:clamp(21px,2.5vw,30px);line-height:1.55;color:#fff;font-weight:600;max-width:none;margin:0}
+.slide .rq cite{display:block;margin-top:10px;font-size:13px;font-style:normal;color:#f3dfa6}
+.slide h1,.slide .h1{font-size:clamp(24px,3vw,36px);max-width:22em}
+.slide .wrap>p{font-size:16px}
+.jnote{display:inline-block;margin:2px 0 4px;font-size:12px;color:var(--mute);border:1px dashed var(--line);border-radius:6px;padding:1px 8px}
+@media(max-width:600px){.slide .rq{padding-left:14px}.slide{min-height:640px}}
