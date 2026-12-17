@@ -248,7 +248,8 @@ ABOUTIMG=f'<svg viewBox="0 0 520 400" role="img" aria-label="ภาพวาด�
 def collage(): return f'<div class="collage"><div class="main"><img src="assets/img/work-sungaikolok-pond.jpg" width="1600" height="1200" loading="lazy" alt="ทีมงาน สิราภิวัฒน์ กรุ๊ป ติดตั้งทุ่นลอยน้ำ HDPE กลางบ่อน้ำดิบ โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส"><span class="cr">ผลงานจริง · โรงไฟฟ้าสุไหงโก-ลก</span></div><div class="small"><img src="assets/img/work-sungaikolok-team-card.jpg" width="800" height="600" loading="lazy" alt="ทีมช่าง สิราภิวัฒน์ กรุ๊ป เตรียมเชื่อมท่อ HDPE โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส"></div><div class="tag"><b>2 สาขา</b><span>สงขลา · สตูล</span></div></div>'
 
 def ldj(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False)+'</script>'
-def url(fn): return BASE+('' if fn=='index.html' else fn)
+def url(fn): return BASE+('' if fn=='index.html' else (fn[:-5] if fn.endswith('.html') else fn))
+def cleanlinks(h): return re.sub(r'(href|action)="(?![a-z]+:|/|#)([\w\-]+)\.html([?#][^"]*)?"',lambda m:f'{m.group(1)}="'+('./' if m.group(2)=='index' else m.group(2))+(m.group(3) or '')+'"',h)
 ORG={"@context":"https://schema.org","@type":"LocalBusiness","@id":BASE+"#org","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","alternateName":["SIRABHIWAT GROUP CO., LTD.","สิราภิวัฒน์ กรุ๊ป"],"slogan":TAGLINE,"url":BASE,"logo":BASE+"assets/img/logo-full.png","image":[BASE+"assets/img/work-sungaikolok.jpg",BASE+"assets/img/work-khlongngae.jpg",BASE+"assets/img/work-banglang.jpg"],"email":EMAIL,"telephone":"+66615585522","foundingDate":"2024-10-29","taxID":"0905567008327",
  "description":"รับออกแบบและติดตั้งระบบบำบัดน้ำ ระบบน้ำหล่อเย็น ทุ่นลอยน้ำ HDPE เชื่อมท่อ HDPE ระบบปั๊มน้ำ และจัดหาท่อกับอุปกรณ์ระบบน้ำ ในสงขลา สตูล และภาคใต้",
  "address":{"@type":"PostalAddress","streetAddress":"333 หมู่ที่ 11 ต.ท่าช้าง","addressLocality":"อ.บางกล่ำ","addressRegion":"สงขลา","postalCode":"90110","addressCountry":"TH"},
@@ -673,10 +674,13 @@ def phrases(h):
 os.makedirs(OUT+'/assets',exist_ok=True)
 for fn,v in pages.items():
     t,d,b=v[:3]; ex=v[3] if len(v)>3 else ''
-    open(f'{OUT}/{fn}','w').write(phrases(page(fn,t,d,b,ex)))
+    open(f'{OUT}/{fn}','w').write(cleanlinks(phrases(page(fn,t,d,b,ex))))
 open(f'{OUT}/assets/favicon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 46"><rect width="46" height="46" rx="12" fill="#0e63b8"/><path d="M14 30c0 4 4 6 9 6s9-2 9-6-4-5-9-6-9-3-9-7 4-6 9-6 9 2 9 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>')
 INDEXNOW_KEY='358bd514668ebe5b58b85f615e818373'
 open(f'{OUT}/{INDEXNOW_KEY}.txt','w').write(INDEXNOW_KEY)
+_nf=cleanlinks(page('404.html','ไม่พบหน้านี้ | สิราภิวัฒน์ กรุ๊ป','ไม่พบหน้าที่คุณค้นหา','<section class="sec"><div class="wrap" style="text-align:center;padding:60px 0"><p class="lead"><b>404</b></p><h1>ไม่พบหน้าที่คุณค้นหา</h1><p class="lead">ลิงก์อาจถูกย้ายหรือพิมพ์ผิด ลองเริ่มจากหน้าแรก หรือติดต่อเราโดยตรง</p><p><a class="pill p-pri" href="index.html">กลับหน้าแรก</a> <a class="pill p-ghost" href="contact.html">ติดต่อเรา</a></p></div></section>'))
+_nf=_nf.replace('<head>','<head><base href="/"><meta name="robots" content="noindex">',1)
+if not PREVIEW: open(f'{OUT}/404.html','w').write(_nf)
 if not PREVIEW: open(f'{OUT}/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n')
 import datetime
 TODAY=datetime.date.today().isoformat()
