@@ -4,7 +4,7 @@ const post=(u,d)=>fetch(u,{method:'POST',mode:'no-cors',body:new URLSearchParams
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // mobile menu
 const bg=$('burger'),nav=$('nav');
-if(bg){bg.addEventListener('click',()=>{const o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)})}
+if(bg){bg.addEventListener('click',()=>{const o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o);document.documentElement.classList.toggle('navopen',o)})}
 document.querySelectorAll('.dd .car').forEach(c=>{const d=c.parentElement;if(c.getAttribute('aria-expanded')==='true')d.classList.add('open');c.addEventListener('click',()=>{const o=d.classList.toggle('open');c.setAttribute('aria-expanded',o)})});
 // hero slider
 const sl=$('slides');
@@ -52,7 +52,17 @@ if(ap&&ap.dataset.api){ap.addEventListener('submit',e=>{e.preventDefault();if(!a
  const d=Object.fromEntries(new FormData(ap));d.form='apply';d.page=location.pathname;const b=ap.querySelector('button[type=submit]');b.disabled=true;b.textContent='กำลังส่ง...';
  post(ap.dataset.api,d).then(()=>{[...ap.children].forEach(c=>{if(c.id!=='apsent')c.hidden=true});$('apsent').hidden=false;$('apsent').focus()}).catch(()=>{b.disabled=false;b.textContent='ส่งใบสมัคร';ap.removeAttribute('data-api');ap.submit()})})}
 // mobile menu: close after choosing a link
-if(nav){nav.addEventListener('click',e=>{if(e.target.closest('a')&&nav.classList.contains('open')){nav.classList.remove('open');bg.setAttribute('aria-expanded','false')}})}
+if(nav){nav.addEventListener('click',e=>{if(e.target.closest('a')&&nav.classList.contains('open')){nav.classList.remove('open');bg.setAttribute('aria-expanded','false');document.documentElement.classList.remove('navopen')}})}
 }
 // back-to-top button: show only after scrolling down
 {const t=document.querySelector('.totop');if(t){const u=()=>t.classList.toggle('hide',scrollY<500);addEventListener('scroll',u,{passive:true});u()}}
+
+// phone: fold long lists under their heading (content stays in the page for Google and AI)
+document.querySelectorAll('.secs .sec,.symc .sg,.ccols .ccol').forEach(el=>{
+ const items=el.querySelectorAll(':scope>ul>li,:scope>a');if(items.length<2)return;
+ el.classList.add('fold');const b=document.createElement('button');b.type='button';b.className='ftog';
+ const lab=o=>b.firstChild.textContent=o?'ซ่อน':(el.matches('.sg')?`ดูอาการ (${items.length})`:`ดูรายการ (${items.length})`);
+ b.append(document.createTextNode(''));lab(false);b.setAttribute('aria-expanded','false');
+ const ul=el.querySelector(':scope>ul');(ul||items[items.length-1]).after(b);
+ b.addEventListener('click',()=>{const o=el.classList.toggle('open');b.setAttribute('aria-expanded',o);lab(o)});
+});

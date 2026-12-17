@@ -494,3 +494,59 @@ p.sub,p.lead,.slide p{text-wrap:pretty}
 }
 .totop{transition:opacity .25s,transform .25s}
 .totop.hide{opacity:0;pointer-events:none;transform:translateY(10px)}
+/* phone layout (17 Dec, Win): headlines first, details on tap; desktop keeps everything open */
+html.navopen{overflow:hidden}
+html.navopen .mbar,html.navopen .totop{display:none}
+.ftog{display:none}
+@media(max-width:760px){
+ #nav{max-height:calc(100dvh - 64px);padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+ /* fold groups: show heading, hide the list until tapped */
+ .fold:not(.open)>ul,.fold:not(.open)>a,.fold:not(.open)>.ftl{display:none!important}
+ .ftog{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;padding:12px 14px;border:0;border-radius:12px;background:var(--light);color:var(--pri);font:500 15px Prompt,sans-serif;cursor:pointer}
+ .why .ftog{background:#ffffff14;color:#cfe2f6}
+ .ftog::after{content:"▾";transition:transform .2s}
+ .fold.open .ftog::after{transform:rotate(180deg)}
+ /* service cards become compact rows */
+ .cards{grid-template-columns:1fr;gap:12px}
+ .sc{flex-direction:row;align-items:stretch;min-height:104px}
+ .sc .im{flex:0 0 110px}
+ .sc .im img{width:110px;height:100%;object-fit:cover}
+ .sc .im .cr,.sc .im .ico,.sc .tx p,.sc .tx ul,.sc .more-l{display:none}
+ .sc .tx{padding:14px 16px;justify-content:center}
+ .sc h3{font-size:16px;margin:0}
+ .sc .kick{font-size:13px}
+ /* short cards: title only */
+ .wgrid{grid-template-columns:1fr 1fr;gap:10px}
+ .wgrid div{padding:16px 14px}
+ .wgrid p,.ggrid .gc p{display:none}
+ .wgrid .ico{margin-bottom:8px}
+ .wgrid h3{font-size:15px;margin:0}
+ .ggrid{gap:12px}
+ /* works: 2-up thumbnails */
+ .pgrid{grid-template-columns:1fr 1fr;gap:10px}
+ .pc .chip{display:none}
+ .pc .cap{padding:24px 10px 8px}.pc .cap h3{font-size:13px}.pc .cap p{display:none}
+ /* quotes lighter */
+ .pq{padding:14px 16px;margin-top:22px}
+ .pq blockquote p{font-size:15px}.pq blockquote p.th,.pq .ours{font-size:13px}
+ .sub{font-size:15px}
+ .collage{display:none}
+ .sc .im>svg{width:110px;height:100%}
+ .symc{grid-template-columns:1fr 1fr;gap:10px}
+ .symc .sg{padding:12px;gap:8px}
+ .symc .sg.open{grid-column:1/-1}
+ .symc h3{font-size:15px;gap:8px;flex-direction:column;align-items:flex-start}
+ .symc h3 .ico{width:34px;height:34px}
+ .symc .ftog{margin-top:auto;padding:9px 10px;font-size:13px}
+ .steps3{gap:10px}
+ .steps3 li{display:grid;grid-template-columns:42px 1fr;gap:4px 12px;align-items:center;padding:14px 16px}
+ .steps3 li::before{margin:0;grid-row:span 2}
+ .steps3 h3{margin:0;font-size:16px}.steps3 p{font-size:14px}
+ /* home: trust first */
+ .pg-index main{display:flex;flex-direction:column}
+ .pg-index main>section{order:5}
+ .pg-index main>section.hero{order:0}
+ .pg-index main>#clients{order:1}
+ .pg-index main>section:has(#pgrid){order:2}
+ .pg-index main>section.why{order:3}
+}

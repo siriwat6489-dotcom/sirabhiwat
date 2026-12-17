@@ -302,7 +302,7 @@ def page(fn,title,desc,body,extra=''):
 <link rel="stylesheet" href="assets/style.css">
 {LD if fn in ("index.html","contact.html","about.html") else ""}{extra}
 </head>
-<body>
+<body class="pg-{fn[:-5]}">
 <a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
 <header><div class="wrap">
   <a class="logo" href="index.html" aria-label="สิราภิวัฒน์ กรุ๊ป หน้าแรก">
