@@ -363,6 +363,9 @@ def group(cls='alt'): return f'''<section class="{cls}" id="group"><div class="w
   <p class="sub">เราเริ่มจากงานระบบประปาให้หน่วยงานรัฐในภาคใต้ แล้วพบว่าโรงงาน โรงพยาบาล และโรงไฟฟ้าเอกชนก็เจอปัญหาน้ำแบบเดียวกัน จึงตั้งบริษัทใหม่เพื่อดูแลงานเอกชนโดยตรง และวันนี้กำลังก้าวต่อไปสู่ระบบน้ำเพื่อการเกษตร</p>
   <div class="ggrid" style="text-align:start">{''.join(f'<div class="gc"><span class="mono">{m}</span>{gtag(t)}<h3>{h}</h3><p>{p}</p></div>' for m,h,p,t in GROUP)}</div></div></section>'''
 def clientcols(): return '<div class="ccols">'+''.join(f'<div class="ccol"><h3>{k} <small>{len(v)} รายการ</small></h3><ul>{"".join(f"<li>{c}</li>" for c in v)}</ul></div>' for k,v in CLIENTS.items())+'</div>'
+LOGOS=[('pwa','webp','การประปาส่วนภูมิภาค'),('egat','svg','การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย'),('pea','webp','การไฟฟ้าส่วนภูมิภาค'),('bot','webp','ธนาคารแห่งประเทศไทย'),('rid','webp','กรมชลประทาน'),('moph','webp','กระทรวงสาธารณสุข (โรงพยาบาลรัฐ)'),('skru','webp','มหาวิทยาลัยราชภัฏสงขลา')]
+LOGONOTE='ตราสัญลักษณ์เป็นของแต่ละหน่วยงาน แสดงเพื่อบอกว่าบริษัทในกลุ่มเคยรับงานของหน่วยงานนั้น ไม่ได้หมายความว่าหน่วยงานรับรองหรือสนับสนุนบริษัท ภาพตราจาก Wikimedia Commons'
+def logowall(): return f'''<section class="alt" id="clients"><div class="wrap center"><div class="eye">TRUSTED BY</div><h2>หน่วยงานที่เคยไว้วางใจให้เราทำงาน</h2><p class="sub">ทั้งภาครัฐ รัฐวิสาหกิจ และเอกชน ในภาคใต้</p><ul class="logos">{''.join(f'<li><img src="assets/img/logo-{k}.{x}" alt="ตราสัญลักษณ์ {n}" width="160" height="160" loading="lazy"><span>{n}</span></li>' for k,x,n in LOGOS)}</ul>{clientcols()}<p class="cnote">{CLIENTNOTE}</p><p class="cnote">{LOGONOTE}</p></div></section>'''
 def clients(cls=''): return f'''<section class="{cls}" id="clients"><div class="wrap center"><div class="eye">TRUSTED BY</div><h2>หน่วยงานที่เคยไว้ใจให้เราทำงาน</h2><p class="sub">แบ่งตามประเภทหน่วยงาน เพื่อให้หน่วยงานลักษณะเดียวกันเห็นว่าเราเคยทำงานแบบไหนมาแล้ว</p>{clientcols()}<p class="cnote">{CLIENTNOTE}</p></div></section>'''
 def sectors(): return '<div class="secs">'+''.join(f'''<div class="sec">{ico(i)}<div class="sh"><small>{e}</small><h3>{n}</h3><p>{d}</p></div><ul>{"".join(f'<li><a href="{f}">{t} <span aria-hidden="true">→</span></a></li>' for t,f in subs)}</ul><div class="sx"><b>เคยทำงานให้</b>{"".join(f'<span class="nm">{c}</span>' for c in CLIENTS[n][:3])}</div></div>''' for n,e,i,d,subs in SECTORS)+'</div>'
 def engs(): return '<div class="engs">'+''.join(f'<div><b>วิศวกร{a}</b><p>{b}</p></div>' for a,b in ENGS)+'</div>'
@@ -434,8 +437,8 @@ pages['index.html']=('สิราภิวัฒน์ กรุ๊ป | ระ
 {why()}
 <section><div class="wrap about">{collage()}<div><div class="eye">ABOUT US</div><h2>ทีมวิศวกรระบบน้ำ ที่อยู่ในพื้นที่</h2><p class="sub" style="margin-bottom:0">{ABOUT_TXT}</p>{feat()}<p style="margin-top:26px"><a class="pill p-pri" href="about.html">รู้จักเรามากขึ้น →</a></p></div></div></section>
 {group()}
-{clients()}
 <section class="alt"><div class="wrap center"><div class="eye">OUR PROJECTS</div><h2>ผลงานของเรา</h2><p class="sub">ทุกผลงานจะเล่าตั้งแต่โจทย์ วิธีคิด จนถึงผลลัพธ์ที่วัดได้</p>{works(3)}<div class="more"><a class="pill p-pri" href="portfolio.html">ดูผลงานทั้งหมด →</a></div></div></section>
+{logowall()}
 {band()}''')
 
 pages['about.html']=('เกี่ยวกับเรา | สิราภิวัฒน์ กรุ๊ป ทีมวิศวกรระบบน้ำภาคใต้','รู้จัก บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด ทีมวิศวกรหลายสาขา ผู้บริหาร กลุ่มบริษัท สำนักงานใหญ่สงขลา และสาขาสตูล',

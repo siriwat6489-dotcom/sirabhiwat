@@ -449,3 +449,8 @@ p.sub,p.lead,.slide p{text-wrap:pretty}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin:14px 0 6px;cursor:pointer}
 .consent input{width:18px;height:18px;margin-top:3px;flex:0 0 auto;accent-color:var(--pri)}
+.logos{list-style:none;padding:0;margin:8px auto 34px;display:flex;flex-wrap:wrap;justify-content:center;gap:18px;max-width:1100px}
+.logos li{flex:0 0 140px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 12px 16px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.logos img{height:96px;width:auto;max-width:100%;object-fit:contain}
+.logos span{font-size:13px;line-height:1.4;color:var(--mute)}
+@media(max-width:600px){.logos{gap:12px}.logos li{flex-basis:calc(50% - 6px)}.logos img{height:76px}}
