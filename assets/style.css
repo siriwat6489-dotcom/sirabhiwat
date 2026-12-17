@@ -446,3 +446,6 @@ p.sub,p.lead,.slide p{text-wrap:pretty}
 .slide .wrap>p{font-size:16px}
 .jnote{display:inline-block;margin:2px 0 4px;font-size:12px;color:var(--mute);border:1px dashed var(--line);border-radius:6px;padding:1px 8px}
 @media(max-width:600px){.slide .rq{padding-left:14px}.slide{min-height:640px}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin:14px 0 6px;cursor:pointer}
+.consent input{width:18px;height:18px;margin-top:3px;flex:0 0 auto;accent-color:var(--pri)}

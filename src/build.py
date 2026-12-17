@@ -43,6 +43,9 @@ BR='55/5 หมู่ที่ 2 ต.ทุ่งบุหลัง อ.ทุ�
 MAPHQ='https://maps.app.goo.gl/57UQSm4wPDjt6F9x5'
 MAPBR='https://www.google.com/maps/search/?api=1&amp;query=%E0%B8%97%E0%B8%B8%E0%B9%88%E0%B8%87%E0%B8%9A%E0%B8%B8%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87+%E0%B8%97%E0%B8%B8%E0%B9%88%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B9%89%E0%B8%B2+%E0%B8%AA%E0%B8%95%E0%B8%B9%E0%B8%A5'
 TAGLINE='พัฒนาระบบน้ำ เพื่อการบริโภค การใช้ชีวิต และการเกษตร'
+# ตัวรับข้อมูลฟอร์ม (Google Apps Script web app ของคุณวิน) ว่างไว้ = ใช้อีเมลแบบเดิม
+FORM_URL=''
+CONSENT='<label class="consent"><input type="checkbox" name="consent" value="ยินยอม" required><span>ยินยอมให้ บจก.สิราภิวัฒน์ กรุ๊ป เก็บข้อมูลที่กรอกไว้ เพื่อติดต่อกลับเรื่องนี้เท่านั้น ไม่ส่งต่อให้ผู้อื่น</span></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'
 ROYAL_SRC='พระราชดำรัส พระบาทสมเด็จพระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดชมหาราช บรมนาถบพิตร พระราชทานเมื่อวันที่ 17 มีนาคม 2529 ณ พระตำหนักจิตรลดารโหฐาน'
 STANCE='เราไม่ใช่แค่ผู้รับเหมา แต่เราเป็นผู้มอบระบบน้ำที่ใช้งานได้จริง และดูแลต่อเนื่อง'
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles.py'),encoding='utf-8').read())
@@ -578,13 +581,13 @@ ROLES=['นักศึกษาฝึกงานสายช่าง (ปว�
 def intern(j): return f'''<article class="jc" id="{j["id"]}"><h3>{j["h"]}</h3><div class="meta"><span>รับตลอดปี</span><span>สงขลา สตูล และหน้างานภาคใต้</span></div><p class="story">{j["who"]}</p><h4>สิ่งที่จะได้เรียนรู้</h4><ul>{"".join(f"<li>{x}</li>" for x in j["learn"])}</ul><p style="margin:18px 0 0"><a class="pill p-pri" href="#apply">สมัครฝึกงาน</a></p></article>'''
 internld=''.join(ldj({"@context":"https://schema.org","@type":"JobPosting","title":j['h'],"description":'<p>'+j['who']+'</p><p>สิ่งที่จะได้เรียนรู้: '+' · '.join(j['learn'])+'</p>',"datePosted":"2026-12-17","validThrough":"2027-12-31T23:59:59+07:00","employmentType":"INTERN","hiringOrganization":{"@type":"Organization","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","sameAs":BASE,"logo":BASE+"assets/img/logo-full.png"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"333 หมู่ที่ 11 ต.ท่าช้าง","addressLocality":"อ.บางกล่ำ","addressRegion":"สงขลา","postalCode":"90110","addressCountry":"TH"}},"directApply":False}) for j in INTERNS)
 roleopt=''.join(f'<label class="opt"><input type="radio" name="role" value="{r}" required><span>{r}</span></label>' for r in ROLES)+'<label class="opt"><input type="radio" name="role" value="อื่น ๆ"><span>อื่น ๆ (ระบุด้านล่าง)</span></label>'
-APPLYFORM=f'''<section id="apply"><div class="wrap qgrid"><form class="apply" action="mailto:{EMAIL}?subject=%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99" method="post" enctype="text/plain"><fieldset><legend>คุณคือใคร?</legend><div class="opts roles">{roleopt}</div><label>ถ้าเลือก อื่น ๆ บอกเราหน่อย<input name="other" placeholder="เช่น พนักงานขับรถ ฝ่ายจัดซื้อ"></label></fieldset>
+APPLYFORM=f'''<section id="apply"><div class="wrap qgrid"><form class="apply" id="ap" data-api="{FORM_URL}" action="mailto:{EMAIL}?subject=%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99" method="post" enctype="text/plain"><fieldset><legend>คุณคือใคร?</legend><div class="opts roles">{roleopt}</div><label>ถ้าเลือก อื่น ๆ บอกเราหน่อย<input name="other" placeholder="เช่น พนักงานขับรถ ฝ่ายจัดซื้อ"></label></fieldset>
 <div class="two"><label>ชื่อ-นามสกุล<input name="name" required autocomplete="name"></label><label>เบอร์โทร<input name="phone" required inputmode="tel" autocomplete="tel"></label></div>
 <div class="two"><label>สถานศึกษา หรือประสบการณ์ล่าสุด<input name="school"></label><label>ช่วงเวลาที่เริ่มงานหรือฝึกงานได้<input name="period" placeholder="เช่น มิ.ย. ถึง ก.ย. 2570"></label></div>
 <label>พื้นที่ที่สะดวกทำงาน<select name="area"><option>สงขลา</option><option>สตูล</option><option>ได้ทั้งสองที่</option><option>ไปหน้างานต่างจังหวัดได้</option></select></label>
 <label>ลิงก์เรซูเม่หรือผลงาน <small>(ไม่บังคับ)</small><input name="resume" type="url" placeholder="เช่น ลิงก์ Google Drive"></label>
-<p class="hint">กดส่งแล้วเครื่องจะเปิดแอปอีเมลพร้อมข้อมูล กดส่งในแอปอีเมลอีกครั้ง ไม่ต้องกรอกเลขบัตรประชาชน</p>
-<div class="nav"><button class="pill p-pri" type="submit">{svgi('mail')}ส่งใบสมัคร</button></div></form>
+{CONSENT}<p class="hint">{'ไม่ต้องกรอกเลขบัตรประชาชน' if FORM_URL else 'กดส่งแล้วเครื่องจะเปิดแอปอีเมลพร้อมข้อมูล กดส่งในแอปอีเมลอีกครั้ง ไม่ต้องกรอกเลขบัตรประชาชน'}</p>
+<div class="nav"><button class="pill p-pri" type="submit">{svgi('mail')}ส่งใบสมัคร</button></div><div class="done" id="apsent" hidden tabindex="-1"><h3>ได้รับใบสมัครแล้ว ขอบคุณครับ</h3><p>ทีมงานจะโทรกลับตามเบอร์ที่ให้ไว้ ถ้ามีเรซูเม่หรือรูปผลงาน ส่งมาเพิ่มได้ที่ {EMAIL}</p></div></form>
 <div><div class="eye">APPLY</div><h2>สมัครงาน ฝึกงาน หรือร่วมเป็นทีมช่าง</h2><p class="sub">เลือกว่าคุณคือใคร กรอกข้อมูลสั้น ๆ แล้วทีมงานจะโทรกลับ หรือโทรสอบถามก่อนก็ได้</p><div class="cinfo"><div>{ico('phone')}<p><small>โทร</small><a href="tel:{TEL1}">{PHONE1}</a> คุณโฟล์ค<br><a href="tel:{PHONE2.replace('-','')}">{PHONE2}</a> คุณเบียร์</p></div></div></div></div></section>'''
 pages['careers.html']=('ร่วมงาน สมัครงาน ฝึกงาน และรับทีมช่าง ภาคใต้ | สิราภิวัฒน์ กรุ๊ป','ร่วมงานกับ บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด รับโฟร์แมน วิศวกร นักศึกษาฝึกงานสายช่าง วิศวกรรม บัญชีและธุรการ และรับผู้รับเหมาช่วงกับทีมช่าง ในสงขลา สตูล และภาคใต้',
  banner('สร้างระบบน้ำที่คนทั้งชุมชนใช้ทุกวัน','มาเติบโตเป็นวิศวกรและช่างตัวจริงที่ภาคใต้ กับทีมที่ทำงานระบบน้ำครบทุกแบบ',[('careers.html','ร่วมงาน')],'ร่วมงานกับเรา')+f'''
@@ -603,7 +606,7 @@ cinfo=''.join(f'<div>{ico(k)}<p><small>{s}</small>{p}</p></div>' for k,s,p in [(
 pages['contact.html']=('ติดต่อ ขอใบเสนอราคา นัดสำรวจหน้างาน | สิราภิวัฒน์ กรุ๊ป','ติดต่อ บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด ขอใบเสนอราคาหรือนัดสำรวจหน้างานระบบน้ำ สำนักงานใหญ่สงขลา สาขาสตูล โทร 061-558-5522',
  banner('บอกเราว่าหน้างานเป็นอย่างไร','ขอใบเสนอราคา นัดสำรวจหน้างาน หรือปรึกษาก่อนก็ได้ ใช้เวลากรอกประมาณ 1 นาที',[('contact.html','ติดต่อ')],'ติดต่อเรา')+f'''
 <section id="quote"><div class="wrap qgrid">
-  <form id="f" novalidate>
+  <form id="f" novalidate data-api="{FORM_URL}">
     <div class="prog" aria-hidden="true"><span class="on">1 ประเภทงาน</span><span>2 หน้างาน</span><span>3 ติดต่อกลับ</span></div>
     <fieldset class="step" data-step="1"><legend>1. งานแบบไหนที่คุณต้องการ?</legend>
       <div class="opts">{typebtn}</div>
@@ -614,14 +617,15 @@ pages['contact.html']=('ติดต่อ ขอใบเสนอราคา 
       <label>จังหวัดที่ตั้งโครงการ<select id="w">{provopt}</select></label>
       <label>เล่าปัญหาหรือสิ่งที่ต้องการ <small>(ไม่บังคับ)</small><textarea id="d" rows="4" placeholder="เช่น น้ำทิ้งโรงงานค่า BOD เกิน ประมาณ 50 ลบ.ม. ต่อวัน"></textarea></label>
       <label>ขนาดงานโดยประมาณ <small>(ไม่บังคับ)</small><input id="z" placeholder="เช่น ท่อ HDPE 110 มม. ยาว 500 เมตร"></label>
-      <p class="hint">มีรูปหน้างาน แบบ หรือ BOQ? แนบมากับอีเมลที่จะเปิดขึ้นตอนกดส่งได้เลย</p>
+      <p class="hint">{'มีรูปหน้างาน แบบ หรือ BOQ? ส่งมาเพิ่มทางอีเมลหลังส่งฟอร์มได้เลย' if FORM_URL else 'มีรูปหน้างาน แบบ หรือ BOQ? แนบมากับอีเมลที่จะเปิดขึ้นตอนกดส่งได้เลย'}</p>
       <div class="nav"><button class="pill p-ghost" type="button" data-back>← ย้อนกลับ</button><button class="pill p-pri" type="button" data-next>ถัดไป →</button></div></fieldset>
     <fieldset class="step" data-step="3"><legend>3. ให้เราติดต่อกลับทางไหน?</legend>
       <div class="two"><label>ชื่อผู้ติดต่อ<input id="n" required autocomplete="name"></label><label>เบอร์โทร<input id="p" required inputmode="tel" autocomplete="tel"></label></div>
       <div class="two"><label>บริษัท หรือหน่วยงาน <small>(ไม่บังคับ)</small><input id="c" autocomplete="organization"></label><label>เวลาที่สะดวกให้โทรกลับ<select id="tm"><option>เวลาไหนก็ได้</option><option>ช่วงเช้า</option><option>ช่วงบ่าย</option><option>หลังเลิกงาน</option></select></label></div>
-      <p class="err" id="e3" hidden>กรุณากรอกชื่อและเบอร์โทร</p>
+      {CONSENT}<p class="err" id="e3" hidden>กรุณากรอกชื่อ เบอร์โทร และติ๊กยินยอมให้เก็บข้อมูล</p>
       <div class="nav"><button class="pill p-ghost" type="button" data-back>← ย้อนกลับ</button><button class="pill p-pri" type="submit">{svgi('mail')}ส่งข้อมูล</button></div></fieldset>
     <div class="done" id="done" hidden tabindex="-1"><h3>เกือบเสร็จแล้ว</h3><p>เครื่องของคุณจะเปิดแอปอีเมลพร้อมข้อความ กดส่งในแอปอีเมลเพื่อให้ข้อมูลถึงเรา ถ้าอีเมลไม่เปิด ให้คัดลอกข้อความด้านล่างแล้วส่งมาที่ {EMAIL} หรือโทร {PHONE1}</p><div id="out"></div><button class="pill p-ghost" type="button" id="cp">คัดลอกข้อความ</button><p><b>ขั้นต่อไป:</b> ทีมงานจะโทรกลับเพื่อสอบถามรายละเอียด และนัดวันสำรวจหน้างาน</p></div>
+    <div class="done" id="sent" hidden tabindex="-1"><h3>ได้รับข้อมูลแล้ว ขอบคุณครับ</h3><p>ทีมงานจะโทรกลับเพื่อสอบถามรายละเอียด และนัดวันสำรวจหน้างาน ถ้ามีรูปหน้างาน แบบ หรือ BOQ ส่งมาเพิ่มได้ที่ {EMAIL} หรือโทร {PHONE1}</p></div>
   </form>
   <div><div class="eye">CONTACT US</div><h2>หรือคุยกับเราโดยตรง</h2><div class="cinfo">{cinfo}</div></div>
 </div></section>''',crumbs_ld([('contact.html','ติดต่อ')]))

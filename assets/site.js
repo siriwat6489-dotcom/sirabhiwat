@@ -1,5 +1,6 @@
 {
 const $=id=>document.getElementById(id);
+const post=(u,d)=>fetch(u,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)});
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // mobile menu
 const bg=$('burger'),nav=$('nav');
@@ -30,17 +31,25 @@ if(f){
  const q=new URLSearchParams(location.search),sv=q.get('service');
  if(sv){const r=[...f.querySelectorAll('input[name=t]')].find(o=>o.value===sv);if(r)r.checked=true}
  const typ=()=>{const r=f.querySelector('input[name=t]:checked');return r?r.closest('label').textContent.trim():''};
- const ok=i=>{if(i===0){const v=!!typ();$('e1').hidden=v;return v}if(i===2){const v=!!($('n').value.trim()&&$('p').value.trim());$('e3').hidden=v;return v}return true};
+ const ok=i=>{if(i===0){const v=!!typ();$('e1').hidden=v;return v}if(i===2){const cs=f.querySelector('input[name=consent]');const v=!!($('n').value.trim()&&$('p').value.trim()&&(!cs||cs.checked));$('e3').hidden=v;return v}return true};
  f.addEventListener('click',e=>{if(e.target.closest('[data-next]')){if(ok(k))show(k+1,true)}else if(e.target.closest('[data-back]'))show(k-1,true)});
  f.addEventListener('change',e=>{if(e.target.name==='t')$('e1').hidden=true});
  const text=()=>{const v=id=>$(id).value.trim(),need=f.querySelector('input[name=need]:checked');return `${need?need.value:'ติดต่อ'}\nประเภทงาน: ${typ()}\nจังหวัด: ${v('w')}\nรายละเอียด: ${v('d')||'-'}\nขนาดงาน: ${v('z')||'-'}\n\nชื่อ: ${v('n')}\nโทร: ${v('p')}\nบริษัท/หน่วยงาน: ${v('c')||'-'}\nสะดวกให้โทรกลับ: ${v('tm')}`};
  f.addEventListener('submit',e=>{e.preventDefault();if(!ok(0)){show(0,true);return}if(!ok(2)){show(2,true);return}
-  const t=text();steps.forEach(s=>s.hidden=true);f.querySelector('.prog').hidden=true;$('out').textContent=t;$('done').hidden=false;$('done').focus();
+  const t=text();steps.forEach(s=>s.hidden=true);f.querySelector('.prog').hidden=true;
   const need=f.querySelector('input[name=need]:checked');
-  location.href='mailto:sirabhiwat.group@gmail.com?subject='+encodeURIComponent((need?need.value:'ติดต่อ')+': '+typ())+'&body='+encodeURIComponent(t)});
+  const mail=()=>{$('out').textContent=t;$('done').hidden=false;$('done').focus();location.href='mailto:sirabhiwat.group@gmail.com?subject='+encodeURIComponent((need?need.value:'ติดต่อ')+': '+typ())+'&body='+encodeURIComponent(t)};
+  if(f.dataset.api){const v=id=>$(id).value.trim(),hp=f.querySelector('input[name=website]');
+   post(f.dataset.api,{form:'quote',need:need?need.value:'',type:typ(),province:v('w'),detail:v('d'),size:v('z'),name:v('n'),phone:v('p'),org:v('c'),time:v('tm'),consent:'ยินยอม',page:location.pathname,website:hp?hp.value:''}).then(()=>{$('sent').hidden=false;$('sent').focus()}).catch(mail);return}
+  mail()});
  $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('cp').textContent='คัดลอกแล้ว'}catch(err){$('cp').textContent='คัดลอกไม่ได้ กรุณาเลือกข้อความด้านบนเอง'}});
  show(0,false);
 }
+// apply form
+const ap=$('ap');
+if(ap&&ap.dataset.api){ap.addEventListener('submit',e=>{e.preventDefault();if(!ap.reportValidity())return;
+ const d=Object.fromEntries(new FormData(ap));d.form='apply';d.page=location.pathname;const b=ap.querySelector('button[type=submit]');b.disabled=true;b.textContent='กำลังส่ง...';
+ post(ap.dataset.api,d).then(()=>{[...ap.children].forEach(c=>{if(c.id!=='apsent')c.hidden=true});$('apsent').hidden=false;$('apsent').focus()}).catch(()=>{b.disabled=false;b.textContent='ส่งใบสมัคร';ap.removeAttribute('data-api');ap.submit()})})}
 // mobile menu: close after choosing a link
 if(nav){nav.addEventListener('click',e=>{if(e.target.closest('a')&&nav.classList.contains('open')){nav.classList.remove('open');bg.setAttribute('aria-expanded','false')}})}
 }
