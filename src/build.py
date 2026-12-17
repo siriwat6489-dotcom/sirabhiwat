@@ -1,3 +1,4 @@
+import re
 # Static site generator for Sirabhiwat Group website. Run: python3 build.py <outdir>
 import sys, os, html
 OUT=sys.argv[1]
@@ -590,10 +591,25 @@ for a in ART:
 <aside class="pside"><div class="box"><b>ต้องการให้เราช่วยดูหน้างาน?</b><p>ส่งขนาดท่อ ระยะทาง และรูปหน้างานมา ทีมงานจะติดต่อกลับ</p><a class="pill p-pri" href="contact.html?service={a["svc"][0]}#quote">{svgi("doc")}ขอใบเสนอราคา</a><a class="tel" href="tel:{TEL1}">{svgi("phone")} {PHONE1}</a></div><div class="box"><b>บริการที่เกี่ยวข้อง</b><div class="slinks">{side}</div></div></aside></div></section>
 {artlist(more,'อ่านต่อ','alt')}
 {band(svc=a['svc'][0])}''',crumbs_ld(trail)+ald+faq_ld(a['faq']))
+
+# keep Thai phrases together: each space-separated Thai phrase in headings, hero text and subtitles
+# becomes an inline-block, so a line breaks between phrases, not in the middle of one
+_TH=re.compile('[\u0E00-\u0E7F]')
+def _wrapph(txt):
+    parts=re.split(r'(\s+)',txt)
+    return ''.join(f'<span class="tw">{x}</span>' if (_TH.search(x) and len(x)>1 and not x.isspace()) else x for x in parts)
+def _inner(m):
+    return m.group(1)+re.sub(r'>([^<]+)<',lambda k:'>'+_wrapph(k.group(1))+'<','>'+m.group(2)+'<')[1:-1]+m.group(3)
+def phrases(h):
+    body_start=h.find('<body')
+    head,body=h[:body_start],h[body_start:]
+    for pat in [r'(<h[1-4][^>]*>)(.*?)(</h[1-4]>)',r'(<p class="(?:sub|lead|lead2)"[^>]*>)(.*?)(</p>)',r'(<div class="slide".*?<p>)(.*?)(</p>)',r'(<(?:b|small)>)([^<]{0,140})(</(?:b|small)>)']:
+        body=re.sub(pat,_inner,body,flags=re.S)
+    return head+body
 os.makedirs(OUT+'/assets',exist_ok=True)
 for fn,v in pages.items():
     t,d,b=v[:3]; ex=v[3] if len(v)>3 else ''
-    open(f'{OUT}/{fn}','w').write(page(fn,t,d,b,ex))
+    open(f'{OUT}/{fn}','w').write(phrases(page(fn,t,d,b,ex)))
 open(f'{OUT}/assets/favicon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 46"><rect width="46" height="46" rx="12" fill="#0e63b8"/><path d="M14 30c0 4 4 6 9 6s9-2 9-6-4-5-9-6-9-3-9-7 4-6 9-6 9 2 9 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>')
 INDEXNOW_KEY='358bd514668ebe5b58b85f615e818373'
 open(f'{OUT}/{INDEXNOW_KEY}.txt','w').write(INDEXNOW_KEY)
