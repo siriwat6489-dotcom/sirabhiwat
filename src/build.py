@@ -2,7 +2,7 @@ import re
 # Static site generator for Sirabhiwat Group website. Run: python3 build.py <outdir>
 import sys, os, html
 OUT=sys.argv[1]
-BASE=os.environ.get('SITE_BASE','https://siriwat6489-dotcom.github.io/sirabhiwat/')
+BASE=os.environ.get('SITE_BASE','https://sirabhiwatgroup.co.th/')
 PREVIEW=os.environ.get('PREVIEW')=='1'
 import json
 I={

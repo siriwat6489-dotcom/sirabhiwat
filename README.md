@@ -1,10 +1,10 @@
 # เว็บไซต์ บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด
 
-**เปิดเว็บไซต์: https://siriwat6489-dotcom.github.io/sirabhiwat/**
+**เปิดเว็บไซต์: https://sirabhiwatgroup.co.th/**
 
 บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด (SIRABHIWAT GROUP CO., LTD.) ออกแบบและติดตั้งระบบบำบัดน้ำ ระบบน้ำหล่อเย็น ทุ่นลอยน้ำ HDPE เชื่อมท่อ HDPE ระบบปั๊มน้ำ และจัดหาท่อกับอุปกรณ์ระบบน้ำ ในสงขลา สตูล และภาคใต้ โทร 061-558-5522
 
-- [บริการ](https://siriwat6489-dotcom.github.io/sirabhiwat/services.html) · [ร่วมงานกับเรา](https://siriwat6489-dotcom.github.io/sirabhiwat/careers.html) · [ติดต่อ ขอใบเสนอราคา](https://siriwat6489-dotcom.github.io/sirabhiwat/contact.html)
+- [บริการ](https://sirabhiwatgroup.co.th/services.html) · [ร่วมงานกับเรา](https://sirabhiwatgroup.co.th/careers.html) · [ติดต่อ ขอใบเสนอราคา](https://sirabhiwatgroup.co.th/contact.html)
 
 ## สำหรับผู้ดูแลเว็บ
 
