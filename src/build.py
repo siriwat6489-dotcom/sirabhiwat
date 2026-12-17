@@ -44,7 +44,7 @@ MAPHQ='https://maps.app.goo.gl/57UQSm4wPDjt6F9x5'
 MAPBR='https://www.google.com/maps/search/?api=1&amp;query=%E0%B8%97%E0%B8%B8%E0%B9%88%E0%B8%87%E0%B8%9A%E0%B8%B8%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87+%E0%B8%97%E0%B8%B8%E0%B9%88%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B9%89%E0%B8%B2+%E0%B8%AA%E0%B8%95%E0%B8%B9%E0%B8%A5'
 TAGLINE='พัฒนาระบบน้ำ เพื่อการบริโภค การใช้ชีวิต และการเกษตร'
 # ตัวรับข้อมูลฟอร์ม (Google Apps Script web app ของคุณวิน) ว่างไว้ = ใช้อีเมลแบบเดิม
-FORM_URL=''
+FORM_URL='https://script.google.com/macros/s/AKfycbxLVanJ1JLT5VDGEvoUTTTzCJWz4azs6bRr24bDJiWCxGhel0d0KKTmPvuOD2QJkb1t/exec'
 CONSENT='<label class="consent"><input type="checkbox" name="consent" value="ยินยอม" required><span>ยินยอมให้ บจก.สิราภิวัฒน์ กรุ๊ป เก็บข้อมูลที่กรอกไว้ เพื่อติดต่อกลับเรื่องนี้เท่านั้น ไม่ส่งต่อให้ผู้อื่น</span></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'
 ROYAL_SRC='พระราชดำรัส พระบาทสมเด็จพระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดชมหาราช บรมนาถบพิตร พระราชทานเมื่อวันที่ 17 มีนาคม 2529 ณ พระตำหนักจิตรลดารโหฐาน'
 STANCE='เราไม่ใช่แค่ผู้รับเหมา แต่เราเป็นผู้มอบระบบน้ำที่ใช้งานได้จริง และดูแลต่อเนื่อง'
