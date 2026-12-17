@@ -454,3 +454,8 @@ p.sub,p.lead,.slide p{text-wrap:pretty}
 .logos img{height:96px;width:auto;max-width:100%;object-fit:contain}
 .logos span{font-size:13px;line-height:1.4;color:var(--mute)}
 @media(max-width:600px){.logos{gap:12px}.logos li{flex-basis:calc(50% - 6px)}.logos img{height:76px}}
+.ccol{display:flex;flex-direction:column}
+.clogos{margin-top:auto;padding-top:18px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ccol ul+.clogos{margin-top:auto}
+.ccol ul{margin-bottom:18px}
+.clogos img{height:60px;width:auto;object-fit:contain}
