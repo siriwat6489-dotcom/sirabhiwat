@@ -278,7 +278,7 @@ def page(fn,title,desc,body,extra=''):
         on=' on' if sec==h else ''
         if kids:
             sub=''.join(f'<a href="{k}"{" aria-current=\"page\"" if k==fn else ""}>{kt}</a>' for k,kt in kids)
-            items.append(f'<div class="dd{on}"><a class="top" href="{h}"{cur}>{t}<span class="car" aria-hidden="true">▾</span></a><div class="ddm">{sub}</div></div>')
+            items.append(f'<div class="dd{on}"><a class="top" href="{h}"{cur}>{t}</a><button class="car" type="button" aria-expanded="{"true" if on else "false"}" aria-label="เมนูย่อย {t}">▾</button><div class="ddm">{sub}</div></div>')
         else:
             items.append(f'<a class="top{on}" href="{h}"{cur}>{t}</a>')
     nav=''.join(items)
@@ -423,7 +423,7 @@ RS='พระบาทสมเด็จพระบรมชนกาธิเ�
 SLIDES=[('drop','ศาสตร์พระราชา','ต้องมีน้ำบริโภค น้ำใช้ น้ำเพื่อการเพาะปลูก เพราะว่าชีวิตอยู่ที่นั่น ถ้ามีน้ำคนอยู่ได้ ถ้าไม่มีน้ำคนอยู่ไม่ได้','พระราชดำรัส '+RS+' 17 มีนาคม 2529',TAGLINE,'สิราภิวัฒน์ กรุ๊ป น้อมนำแนวพระราชดำรัสมาเป็นโจทย์ของทุกงาน ออกแบบ ติดตั้ง และดูแลระบบท่อ ประปา ปั๊มน้ำ ดับเพลิง และบำบัดน้ำเสีย ให้โรงงาน โรงพยาบาล หน่วยงาน และชุมชนในภาคใต้','services.html','ดูบริการทั้งหมด'),
  ('weld','ศาสตร์พระราชา','การพัฒนาแหล่งน้ำนั้น ในหลักใหญ่ ก็คือการควบคุมน้ำให้ได้ดังประสงค์ทั้งปริมาณและคุณภาพ','พระราชดำรัส '+RS+' 11 ธันวาคม 2538','คุมน้ำให้ได้ทั้งปริมาณและคุณภาพ','เราจึงวัดปริมาณน้ำและตรวจคุณภาพน้ำก่อนออกแบบ เชื่อมท่อพร้อมบันทึกค่าการเชื่อม และทดสอบแรงดันก่อนส่งมอบทุกงาน','service-welding.html','ดูงานระบบท่อ HDPE'),
  ('team','ศาสตร์พระราชา','เข้าใจ เข้าถึง พัฒนา','หลักการทรงงาน '+RS,'วางแผนก่อนเข้าหน้างาน ทุกฝ่ายรู้ตรงกัน','เข้าใจหน้างานและโจทย์ก่อน เข้าถึงทุกคนที่เกี่ยวข้อง ทั้งเจ้าของงาน ผู้ใช้น้ำ ฝ่ายความปลอดภัย และหน่วยงานในพื้นที่ แล้วจึงทำแผนและตารางงานให้ทุกฝ่ายเห็นตรงกันก่อนเริ่มงาน','about.html#management','ดูวิธีบริหารงาน')]
-slides=''.join(f'<div class="slide ph" role="group" aria-roledescription="สไลด์" aria-label="{n+1} จาก {len(SLIDES)}"><img class="bgp" src="assets/img/{HEROIMG[n][0]}.jpg" alt="" {'fetchpriority="high"' if n==0 else 'loading="lazy"'}><span class="hcr">ภาพผลงานจริง · {HEROIMG[n][1]}</span><div class="wrap"><span class="badge">{svgi(i,14)}{b}</span><blockquote class="rq"><p>“{q}”</p><cite>{c}</cite></blockquote>{"<h1>" if n==0 else "<h2 class=\"h1\">"}{h}{"</h1>" if n==0 else "</h2>"}<p>{p}</p><div class="cta"><a class="pill p-pri" href="contact.html#quote">{svgi("cal")}นัดสำรวจหน้างาน</a><a class="pill p-out" href="{lk}">{lt} →</a></div></div></div>' for n,(i,b,q,c,h,p,lk,lt) in enumerate(SLIDES))
+slides=''.join(f'<div class="slide ph" role="group" aria-roledescription="สไลด์" aria-label="{n+1} จาก {len(SLIDES)}"><img class="bgp" src="assets/img/{HEROIMG[n][0]}.jpg" alt="" {'fetchpriority="high"' if n==0 else 'loading="lazy"'}><span class="hcr">ภาพผลงานจริง · {HEROIMG[n][1]}</span><div class="wrap"><blockquote class="rq"><p>“{q}”</p><cite>{c}</cite></blockquote>{"<h1>" if n==0 else "<h2 class=\"h1\">"}{h}{"</h1>" if n==0 else "</h2>"}<p>{p}</p><div class="cta"><a class="pill p-pri" href="contact.html#quote">{svgi("cal")}นัดสำรวจหน้างาน</a><a class="pill p-out" href="{lk}">{lt} →</a></div></div></div>' for n,(i,b,q,c,h,p,lk,lt) in enumerate(SLIDES))
 dots=''.join(f'<button aria-label="ไปสไลด์ {n+1}"></button>' for n in range(len(SLIDES)))
 
 pages={}

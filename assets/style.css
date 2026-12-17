@@ -459,3 +459,38 @@ p.sub,p.lead,.slide p{text-wrap:pretty}
 .ccol ul+.clogos{margin-top:auto}
 .ccol ul{margin-bottom:18px}
 .clogos img{height:60px;width:auto;object-fit:contain}
+/* mobile-first tidy (17 Dec): submenu toggles, compact hero, bigger tap targets */
+.dd{display:flex;align-items:center}
+.dd .car{background:none;border:0;color:inherit;font-size:11px;opacity:.7;padding:8px 4px;margin-left:-6px;cursor:pointer;line-height:1}
+@media(min-width:1081px){.dd .car{pointer-events:none;padding:8px 6px 8px 0;margin-left:-8px}#nav .dd>a.top{padding-right:12px}}
+@media(max-width:1080px){
+ #nav{max-height:calc(100dvh - 78px);padding:6px 16px 24px;gap:0}
+ #nav>a.top,#nav .dd>a.top{font-size:17px;padding:14px 10px;font-weight:500}
+ #nav>a.top,#nav .dd{border-bottom:1px solid var(--line);border-radius:0}
+ #nav .dd>a.top{border-radius:0}
+ .dd{display:grid;grid-template-columns:1fr 48px}
+ .dd .car{display:flex!important;align-items:center;justify-content:center;width:48px;height:48px;margin:0;font-size:16px;opacity:.8;border-radius:10px;transition:transform .2s}
+ .dd .car[aria-expanded=true]{transform:rotate(180deg)}
+ .dd .ddm{grid-column:1/-1;display:none!important}
+ .dd.open .ddm{display:grid!important}
+ #nav .ddm a{font-size:16px!important;padding:11px 12px}
+}
+@media(max-width:600px){
+ header .wrap{min-height:64px;gap:10px}
+ .logo img{height:40px}.logo b{font-size:19px}
+ #nav{top:64px;max-height:calc(100dvh - 64px)}
+ section{padding:52px 0}
+ .slide{min-height:0}
+ .slide .wrap{padding-block:34px 96px}
+ .slide .rq{margin-bottom:16px;padding-left:12px;border-left-width:3px}
+ .slide .rq p{font-size:17px;line-height:1.6}
+ .slide .rq cite{font-size:12px;margin-top:6px}
+ .slide h1,.slide .h1{font-size:23px;line-height:1.35}
+ .slide .wrap>p{font-size:15px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+ .slide .cta{flex-direction:column;gap:10px;margin-top:20px}
+ .slide .cta .pill{justify-content:center;width:100%}
+ .slide .hcr{top:10px;bottom:auto;right:10px;font-size:11px}
+ h2{font-size:clamp(22px,6vw,28px)}
+}
+.totop{transition:opacity .25s,transform .25s}
+.totop.hide{opacity:0;pointer-events:none;transform:translateY(10px)}

@@ -5,6 +5,7 @@ const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // mobile menu
 const bg=$('burger'),nav=$('nav');
 if(bg){bg.addEventListener('click',()=>{const o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)})}
+document.querySelectorAll('.dd .car').forEach(c=>{const d=c.parentElement;if(c.getAttribute('aria-expanded')==='true')d.classList.add('open');c.addEventListener('click',()=>{const o=d.classList.toggle('open');c.setAttribute('aria-expanded',o)})});
 // hero slider
 const sl=$('slides');
 if(sl){
@@ -53,3 +54,5 @@ if(ap&&ap.dataset.api){ap.addEventListener('submit',e=>{e.preventDefault();if(!a
 // mobile menu: close after choosing a link
 if(nav){nav.addEventListener('click',e=>{if(e.target.closest('a')&&nav.classList.contains('open')){nav.classList.remove('open');bg.setAttribute('aria-expanded','false')}})}
 }
+// back-to-top button: show only after scrolling down
+{const t=document.querySelector('.totop');if(t){const u=()=>t.classList.toggle('hide',scrollY<500);addEventListener('scroll',u,{passive:true});u()}}
