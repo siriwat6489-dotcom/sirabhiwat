@@ -714,7 +714,12 @@ if not PREVIEW: open(f'{OUT}/404.html','w').write(_nf)
 if not PREVIEW: open(f'{OUT}/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n')
 import datetime
 TODAY=datetime.date.today().isoformat()
-SM=('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{url(fn)}</loc><lastmod>{TODAY}</lastmod></url>' for fn in pages)+'</urlset>\n')
+# image sitemap entries: project photos on each project page, hero photos on home (19 Dec 2569)
+SMIMG={pfile(p):[f'{BASE}assets/img/p/{n}.jpg' for n,_ in p['photos']] for p in PROJ}
+SMIMG['index.html']=[f'{BASE}assets/img/{i}.jpg' for i,_ in HEROIMG]
+SMIMG['portfolio.html']=[f'{BASE}assets/img/p/{p["cover"]}.jpg' for p in PROJ]
+def _smimg(fn): return ''.join(f'<image:image><image:loc>{u}</image:loc></image:image>' for u in SMIMG.get(fn,[]))
+SM=('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'+''.join(f'<url><loc>{url(fn)}</loc><lastmod>{TODAY}</lastmod>{_smimg(fn)}</url>' for fn in pages)+'</urlset>\n')
 for _n in ('sitemap.xml','sitemap-main.xml'):
     if not PREVIEW: open(f'{OUT}/{_n}','w').write(SM)
 open(f'{OUT}/llms.txt','w').write(f'''# บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด (SIRABHIWAT GROUP CO., LTD.)
