@@ -3,7 +3,7 @@
 # ตัวเลขการเชื่อมคลองแงะ มาจากไฟล์ Master_Joint_Data_Khlong_Ngae.xlsx (บันทึก data logger)
 # รูปอยู่ที่ assets/img/p/<เลขรูป>.jpg และ <เลขรูป>-card.jpg (ลบข้อมูล GPS/EXIF แล้ว)
 PROJ=[
-dict(id='khlong-ngae',cover='1161',
+dict(id='khlong-ngae',cover='1161',tt='ท่อดับเพลิง HDPE ใต้ดิน เชื่อมพร้อม data logger สถานีไฟฟ้าคลองแงะ',
  h='วางและเชื่อมท่อ HDPE ระบบน้ำดับเพลิง สถานีไฟฟ้าคลองแงะ',short='ระบบท่อน้ำดับเพลิง HDPE สถานีไฟฟ้าคลองแงะ',
  place='สถานีไฟฟ้าคลองแงะ จ.สงขลา',client='การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย (กฟผ.)',sector='รัฐวิสาหกิจ',prov='สงขลา',
  period='มิ.ย. – ธ.ค. 2569',year='2569',status='กำลังดำเนินการ',svc=['welding','fire','pipe'],seg='for-restricted-site.html',
