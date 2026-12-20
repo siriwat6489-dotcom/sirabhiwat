@@ -388,6 +388,8 @@ def engs(): return '<div class="engs">'+''.join(f'<div><b>วิศวกร{a}<
 def execs(): return '<div class="execs">'+''.join(f'''<article class="ex"><div class="av" aria-hidden="true">{e["n"].split()[0][3:4]}</div><div><h3>{e["n"]}</h3><p class="pos">{e["pos"]}</p>{f"<p class=\"sig\">{e['note']}</p>" if e.get("note") else ""}<h4>การศึกษา</h4><ul>{"".join(f"<li>{x}</li>" for x in e["ed"])}</ul></div></article>''' for e in EXECS)+'</div>'
 def wcat(c): return WCAT.get(c) or SV[c]['short']
 def credit(place): return f'ผลงาน บจก.สิราภิวัฒน์ กรุ๊ป · {place}'
+IMGUSE='contact#image-use'
+def imgmeta(): return {"creator":{"@type":"Organization","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","url":BASE},"copyrightNotice":"© บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","license":BASE+IMGUSE,"acquireLicensePage":BASE+IMGUSE}
 def works(n=None,filters=False,only=None):
     items=[w for w in WORKS if w[1] in only] if only else (WORKS if n is None else WORKS[:n])
     f=''
@@ -586,7 +588,7 @@ for p in PROJ:
     tl='<ol class="tl">'+''.join(f'<li><small>{d}</small><b>{t}</b>'+(f'<img src="assets/img/p/{n}-card.jpg" width="800" height="600" loading="lazy" alt="{t} {p["place"]}">' if n else '')+'</li>' for d,t,n in p['steps'])+'</ol>'
     gal='<div class="pgrid gal">'+''.join(pjfig(n,c,p['place']) for n,c in p['photos'])+''.join(f'<figure class="pc"><a href="assets/img/{w[1]}.jpg" target="_blank" rel="noopener" aria-label="ดูรูปใหญ่: {w[2]}"><img src="assets/img/{w[1]}-card.jpg" width="800" height="600" loading="lazy" alt="{w[2]} {w[3]} ผลงานบริษัท สิราภิวัฒน์ กรุ๊ป"></a><figcaption class="cap"><h3>{w[2]}</h3><p>{credit(w[3])}</p></figcaption></figure>' for w in WORKS if w[1] in p.get('extra',[]))+'</div>'
     others=[x['id'] for x in PROJ if x['id']!=p['id'] and set(x['svc'])&set(p['svc'])][:3] or [x['id'] for x in PROJ if x['id']!=p['id']][:3]
-    pld=ldj({"@context":"https://schema.org","@type":"CreativeWork","name":p['h'],"description":p['sum'],"url":url(pfile(p)),"creator":{"@id":BASE+"#org"},"locationCreated":{"@type":"Place","name":p['place']},"dateCreated":p['year'] and '2026',"image":[{"@type":"ImageObject","contentUrl":BASE+f"assets/img/p/{n}.jpg","caption":c,"creditText":credit(p['place'])} for n,c in p['photos'][:6]]})
+    pld=ldj({"@context":"https://schema.org","@type":"CreativeWork","name":p['h'],"description":p['sum'],"url":url(pfile(p)),"creator":{"@id":BASE+"#org"},"locationCreated":{"@type":"Place","name":p['place']},"dateCreated":p['year'] and '2026',"image":[{"@type":"ImageObject","contentUrl":BASE+f"assets/img/p/{n}.jpg","caption":c,"creditText":credit(p['place']),**imgmeta()} for n,c in p['photos'][:6]]})
     pages[pfile(p)]=(f'{p.get("tt") or p["short"]} | ผลงาน สิราภิวัฒน์ กรุ๊ป',f'{p["h"]} {p["sum"][:110]}',
      banner(p['h'],p['sum'],trail,p['status'])+f'''
 <section><div class="wrap sd"><div class="sdimg"><figure class="ph"><img src="assets/img/p/{p["cover"]}.jpg" alt="{p["photos"][0][1]} {p["place"]}"><figcaption>{credit(p["place"])}</figcaption></figure></div><div><div class="eye">PROJECT FACTS</div><h2>ข้อมูลโครงการ</h2>{facts}</div></div></section>
@@ -665,7 +667,8 @@ pages['contact.html']=('ติดต่อ ขอใบเสนอราคา 
     <div class="done" id="sent" hidden tabindex="-1"><h3>ได้รับข้อมูลแล้ว ขอบคุณครับ</h3><p>ทีมงานจะโทรกลับเพื่อสอบถามรายละเอียด และนัดวันสำรวจหน้างาน ถ้ามีรูปหน้างาน แบบ หรือ BOQ ส่งมาเพิ่มได้ที่ {EMAIL} หรือโทร {PHONE1}</p></div>
   </form>
   <div><div class="eye">CONTACT US</div><h2>หรือคุยกับเราโดยตรง</h2><div class="cinfo">{cinfo}</div></div>
-</div></section>''',crumbs_ld([('contact.html','ติดต่อ')]))
+</div></section>
+<section class="alt" id="image-use"><div class="wrap"><div class="eye">IMAGE USE</div><h2>การใช้รูปภาพบนเว็บไซต์</h2><p class="sub">รูปผลงานและรูปหน้างานบนเว็บไซต์นี้ถ่ายและเป็นลิขสิทธิ์ของ บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด ถ้าต้องการนำรูปไปใช้ เช่น ในรายงาน บทความ หรือสื่อการสอน กรุณาติดต่อขออนุญาตก่อนทางอีเมล {EMAIL} หรือโทร {PHONE1} และใส่เครดิต "ผลงาน บจก.สิราภิวัฒน์ กรุ๊ป" ทุกครั้ง</p></div></section>''',crumbs_ld([('contact.html','ติดต่อ')]))
 
 pages['articles.html']=('บทความระบบน้ำ ท่อ HDPE เชื่อมท่อ บำบัดน้ำ | สิราภิวัฒน์ กรุ๊ป','บทความตอบคำถามเรื่องท่อ HDPE การเชื่อมท่อ ระบบบำบัดน้ำ ระบบน้ำหล่อเย็น ทุ่นลอยน้ำ และปั๊มน้ำ เขียนโดยทีมวิศวกรระบบน้ำในภาคใต้',
  banner('บทความระบบน้ำ','ตอบคำถามที่เจ้าของงานถามเราบ่อย เขียนให้อ่านเข้าใจได้โดยไม่ต้องเป็นวิศวกร',[('knowledge.html','ความรู้'),('articles.html','บทความ')],'บทความ')+
@@ -678,7 +681,7 @@ for a in ART:
     trail=[('knowledge.html','ความรู้'),('articles.html','บทความ'),(a['f'],a['h'])]
     svcs=[SV[i] for i in a['svc']]
     more=[x for x in ART if x['f']!=a['f']][:3]
-    ald=ldj({"@context":"https://schema.org","@type":"Article","headline":a['h'],"description":a['d'],"datePublished":a['date'],"dateModified":a['upd'],"inLanguage":"th","mainEntityOfPage":url(a['f']),"image":BASE+(f"assets/img/{ACOV[a['f']]}.jpg" if a['f'] in ACOV else "assets/img/logo-full.png"),"author":{"@type":"Organization","name":"ทีมวิศวกร สิราภิวัฒน์ กรุ๊ป","url":BASE+"about.html"},"citation":[t for t,u in a["refs"]],"publisher":{"@type":"Organization","@id":BASE+"#org","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","logo":{"@type":"ImageObject","url":BASE+"assets/img/logo-full.png"}},"about":[x['h'] for x in svcs]})
+    ald=ldj({"@context":"https://schema.org","@type":"Article","headline":a['h'],"description":a['d'],"datePublished":a['date'],"dateModified":a['upd'],"inLanguage":"th","mainEntityOfPage":url(a['f']),"image":BASE+(f"assets/img/{ACOV[a['f']]}.jpg" if a['f'] in ACOV else "assets/img/logo-full.png"),"author":{"@type":"Organization","name":"ทีมวิศวกร สิราภิวัฒน์ กรุ๊ป","url":BASE+"about.html"},"citation":[t for t,u in a["refs"]],"publisher":{"@type":"Organization","@id":BASE+"#org","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","logo":{"@type":"ImageObject","url":BASE+"assets/img/logo-full.png","contentUrl":BASE+"assets/img/logo-full.png",**imgmeta()}},"about":[x['h'] for x in svcs]})
     side=''.join(f'<a href="{sfile(x)}">{ico(x["i"])}<span><b>{x["short"]}</b><small>{x["out"]}</small></span></a>' for x in svcs)
     pages[a['f']]=(f'{a["kw"]} | สิราภิวัฒน์ กรุ๊ป',a['d'],
      banner(a['h'],f'โดยทีมวิศวกร สิราภิวัฒน์ กรุ๊ป · เผยแพร่ {thdate(a["date"])}'+(f' · ปรับปรุง {thdate(a["upd"])}' if a['upd']!=a['date'] else ''),trail,'บทความ')+f'''
