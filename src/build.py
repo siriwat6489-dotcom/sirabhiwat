@@ -45,7 +45,9 @@ def intl(p): return '+66'+p.replace('-','')[1:]
 LINEURL='https://line.me/R/ti/p/'+CT['line'].replace('@','%40') if CT.get('line') else ''
 HQ='333 หมู่ที่ 11 ต.ท่าช้าง อ.บางกล่ำ จ.สงขลา 90110'
 BR='55/5 หมู่ที่ 2 ต.ทุ่งบุหลัง อ.ทุ่งหว้า จ.สตูล 91120'
-MAPHQ='https://maps.app.goo.gl/57UQSm4wPDjt6F9x5'
+# หมุดบริษัทบน Google Maps (ลิงก์ถาวรแบบ cid ไม่มีวันหมดอายุ แทนลิงก์ย่อตัวเก่า)
+MAPHQ='https://www.google.com/maps?cid=13175214467662830542'
+GEOHQ=(7.0297827,100.4432048)
 MAPBR='https://www.google.com/maps/search/?api=1&amp;query=%E0%B8%97%E0%B8%B8%E0%B9%88%E0%B8%87%E0%B8%9A%E0%B8%B8%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87+%E0%B8%97%E0%B8%B8%E0%B9%88%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B9%89%E0%B8%B2+%E0%B8%AA%E0%B8%95%E0%B8%B9%E0%B8%A5'
 TAGLINE='พัฒนาระบบน้ำ เพื่อการบริโภค การใช้ชีวิต และการเกษตร'
 # ตัวรับข้อมูลฟอร์ม (Google Apps Script web app ของคุณวิน) ว่างไว้ = ใช้อีเมลแบบเดิม
@@ -268,7 +270,7 @@ ORG={"@context":"https://schema.org","@type":"LocalBusiness","@id":BASE+"#org","
  "description":"รับออกแบบและติดตั้งระบบบำบัดน้ำ ระบบน้ำหล่อเย็น ทุ่นลอยน้ำ HDPE เชื่อมท่อ HDPE ระบบปั๊มน้ำ และจัดหาท่อกับอุปกรณ์ระบบน้ำ ในสงขลา สตูล และภาคใต้",
  "address":{"@type":"PostalAddress","streetAddress":"333 หมู่ที่ 11 ต.ท่าช้าง","addressLocality":"อ.บางกล่ำ","addressRegion":"สงขลา","postalCode":"90110","addressCountry":"TH"},
  "department":[{"@type":"LocalBusiness","name":"สิราภิวัฒน์ กรุ๊ป สาขาสตูล","telephone":intl(PHONE1),"address":{"@type":"PostalAddress","streetAddress":"55/5 หมู่ที่ 2 ต.ทุ่งบุหลัง","addressLocality":"อ.ทุ่งหว้า","addressRegion":"สตูล","postalCode":"91120","addressCountry":"TH"}}],
- "hasMap":MAPHQ,"areaServed":AREA,
+ "hasMap":MAPHQ,"geo":{"@type":"GeoCoordinates","latitude":GEOHQ[0],"longitude":GEOHQ[1]},"areaServed":AREA,
  "contactPoint":[{"@type":"ContactPoint","telephone":intl(PHONE1),"contactType":"sales","availableLanguage":["th"]},{"@type":"ContactPoint","telephone":intl(PHONE2),"contactType":"customer service","availableLanguage":["th"]}],
  "slogan":TAGLINE,"foundingDate":"2024-10-29","taxID":"0905567008327","employee":[{"@type":"Person","name":e["n"],"jobTitle":e["pos"]} for e in EXECS],
  "makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":x["h"],"description":x["d"],"url":url(sfile(x))}} for x in SVC]}

@@ -1,0 +1,18 @@
+name: ตรวจเว็บก่อนขึ้นจริง
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: สร้างเว็บจาก src/ ใหม่ทั้งหมด
+        run: python3 -I src/build.py .
+      - name: ไฟล์ .html ที่ commit ต้องตรงกับที่ build ได้ (ลืม build จะแดง)
+        run: git diff --stat --exit-code -- . ':!sitemap.xml' ':!sitemap-main.xml' ':!profile.html'
+      - name: ตรวจลิงก์เสีย title h1 alt JSON-LD sitemap
+        run: python3 -I tools/audit.py .
