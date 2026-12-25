@@ -1,3 +1,6 @@
+// remember where the visitor came from (utm or referrer), sent with the form in the 'page' field
+(()=>{try{if(sessionStorage.getItem('src'))return;const q=new URLSearchParams(location.search);let r=['utm_source','utm_medium','utm_campaign'].map(k=>q.get(k)).filter(Boolean).join('/');if(!r&&document.referrer){const h=new URL(document.referrer).hostname;if(h!==location.hostname)r=h}sessionStorage.setItem('src',(r||'direct').slice(0,80))}catch(e){}})();
+const srcTag=()=>{try{return ' | มาจาก: '+(sessionStorage.getItem('src')||'direct')}catch(e){return ''}};
 {
 const $=id=>document.getElementById(id);
 const post=(u,d)=>fetch(u,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)});
@@ -41,7 +44,7 @@ if(f){
   const need=f.querySelector('input[name=need]:checked');
   const mail=()=>{$('out').textContent=t;$('done').hidden=false;$('done').focus();location.href='mailto:sirabhiwat.group@gmail.com?subject='+encodeURIComponent((need?need.value:'ติดต่อ')+': '+typ())+'&body='+encodeURIComponent(t)};
   if(f.dataset.api){const v=id=>$(id).value.trim(),hp=f.querySelector('input[name=website]');
-   post(f.dataset.api,{form:'quote',need:need?need.value:'',type:typ(),province:v('w'),detail:v('d'),size:v('z'),name:v('n'),phone:v('p'),org:v('c'),time:v('tm'),consent:'ยินยอม',page:location.pathname,website:hp?hp.value:''}).then(()=>{$('sent').hidden=false;$('sent').focus()}).catch(mail);return}
+   post(f.dataset.api,{form:'quote',need:need?need.value:'',type:typ(),province:v('w'),detail:v('d'),size:v('z'),name:v('n'),phone:v('p'),org:v('c'),time:v('tm'),consent:'ยินยอม',page:location.pathname+srcTag(),website:hp?hp.value:''}).then(()=>{$('sent').hidden=false;$('sent').focus()}).catch(mail);return}
   mail()});
  $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('cp').textContent='คัดลอกแล้ว'}catch(err){$('cp').textContent='คัดลอกไม่ได้ กรุณาเลือกข้อความด้านบนเอง'}});
  show(0,false);
@@ -49,7 +52,7 @@ if(f){
 // apply form
 const ap=$('ap');
 if(ap&&ap.dataset.api){ap.addEventListener('submit',e=>{e.preventDefault();if(!ap.reportValidity())return;
- const d=Object.fromEntries(new FormData(ap));d.form='apply';d.page=location.pathname;const b=ap.querySelector('button[type=submit]');b.disabled=true;b.textContent='กำลังส่ง...';
+ const d=Object.fromEntries(new FormData(ap));d.form='apply';d.page=location.pathname+srcTag();const b=ap.querySelector('button[type=submit]');b.disabled=true;b.textContent='กำลังส่ง...';
  post(ap.dataset.api,d).then(()=>{[...ap.children].forEach(c=>{if(c.id!=='apsent')c.hidden=true});$('apsent').hidden=false;$('apsent').focus()}).catch(()=>{b.disabled=false;b.textContent='ส่งใบสมัคร';ap.removeAttribute('data-api');ap.submit()})})}
 // mobile menu: close after choosing a link
 if(nav){nav.addEventListener('click',e=>{if(e.target.closest('a')&&nav.classList.contains('open')){nav.classList.remove('open');bg.setAttribute('aria-expanded','false');document.documentElement.classList.remove('navopen')}})}
@@ -66,3 +69,19 @@ document.querySelectorAll('.secs .sec,.symc .sg,.ccols .ccol').forEach(el=>{
  const ul=el.querySelector(':scope>ul');(ul||items[items.length-1]).after(b);
  b.addEventListener('click',()=>{const o=el.classList.toggle('open');b.setAttribute('aria-expanded',o);lab(o)});
 });
+
+// phone: footer link lists fold too
+if(matchMedia('(max-width:760px)').matches){
+ document.querySelectorAll('footer .fgrid>div:nth-child(2),footer .fgrid>div:nth-child(3)').forEach(el=>{
+  const ul=el.querySelector('ul');el.classList.add('fold');
+  const b=document.createElement('button');b.type='button';b.className='ftog';b.textContent=`ดูรายการ (${ul.children.length})`;b.setAttribute('aria-expanded','false');
+  ul.before(b);b.addEventListener('click',()=>b.setAttribute('aria-expanded',el.classList.toggle('open')));
+ });
+ // phone home: secondary sections open from their heading (content stays in the page)
+ document.querySelectorAll('.pg-index .mf').forEach(sec=>{
+  const h=sec.querySelector('h2');if(!h)return;
+  const b=document.createElement('button');b.type='button';b.className='mfh';b.setAttribute('aria-expanded','false');
+  const t=document.createElement('span');t.append(...h.childNodes);b.append(t);h.append(b);sec.classList.add('rdy');
+  b.addEventListener('click',()=>b.setAttribute('aria-expanded',sec.classList.toggle('open')));
+ });
+}
