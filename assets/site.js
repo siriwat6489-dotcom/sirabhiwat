@@ -69,3 +69,19 @@ document.querySelectorAll('.secs .sec,.symc .sg,.ccols .ccol').forEach(el=>{
  const ul=el.querySelector(':scope>ul');(ul||items[items.length-1]).after(b);
  b.addEventListener('click',()=>{const o=el.classList.toggle('open');b.setAttribute('aria-expanded',o);lab(o)});
 });
+
+// phone: footer link lists fold too
+if(matchMedia('(max-width:760px)').matches){
+ document.querySelectorAll('footer .fgrid>div:nth-child(2),footer .fgrid>div:nth-child(3)').forEach(el=>{
+  const ul=el.querySelector('ul');el.classList.add('fold');
+  const b=document.createElement('button');b.type='button';b.className='ftog';b.textContent=`ดูรายการ (${ul.children.length})`;b.setAttribute('aria-expanded','false');
+  ul.before(b);b.addEventListener('click',()=>b.setAttribute('aria-expanded',el.classList.toggle('open')));
+ });
+ // phone home: secondary sections open from their heading (content stays in the page)
+ document.querySelectorAll('.pg-index .mf').forEach(sec=>{
+  const h=sec.querySelector('h2');if(!h)return;
+  const b=document.createElement('button');b.type='button';b.className='mfh';b.setAttribute('aria-expanded','false');
+  const t=document.createElement('span');t.append(...h.childNodes);b.append(t);h.append(b);sec.classList.add('rdy');
+  b.addEventListener('click',()=>b.setAttribute('aria-expanded',sec.classList.toggle('open')));
+ });
+}
