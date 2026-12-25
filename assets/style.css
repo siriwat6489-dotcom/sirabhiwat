@@ -714,3 +714,6 @@ form label.consent{display:flex;flex-direction:row}form label.consent input{widt
 .pill svg{flex:none}
 .tbl td:last-child:not(:first-child):not([colspan]){min-width:92px}
 @media(max-width:600px){.facts th{width:auto!important;border-bottom:0!important}.facts td{border-top:0!important}.facts td{min-width:0!important}}
+/* phrase spans inside article cards and prose flow as normal text */
+.art .tw{display:inline;font:inherit;color:inherit}
+.prose p .tw,.prose li .tw{display:inline}
