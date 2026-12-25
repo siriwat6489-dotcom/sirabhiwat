@@ -37,7 +37,12 @@ S={
  'pump':'<rect width="240" height="170" fill="#0a2d57"/><rect x="0" y="136" width="240" height="34" fill="#8aa0b6"/><circle cx="90" cy="100" r="34" fill="#0e63b8"/><circle cx="90" cy="100" r="14" fill="#cfe1f2"/><rect x="124" y="84" width="70" height="40" rx="6" fill="#5aa8ee"/><path d="M90 66V30h120M30 100h26" stroke="#e8eef4" stroke-width="10"/>'}
 def scene(k,label,vb='0 0 240 170',par='xMidYMid slice',extra=''):
     return f'<svg viewBox="{vb}" preserveAspectRatio="{par}" role="img" aria-label="ภาพวาด{html.escape(label)}"{extra}>{S[k]}</svg>'
-PHONE1,PHONE2,EMAIL='061-558-5522','081-145-2613','sirabhiwat.group@gmail.com'
+def content(n): return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','content',n+'.json'),encoding='utf-8'))
+CT=content('contact')   # เบอร์โทร ชื่อผู้รับสาย อีเมล อยู่ใน content/contact.json ที่เดียว
+PHONE1,PHONE2,EMAIL=CT['p1'],CT['p2'],CT['email']
+WHO1,WHO2='คุณ'+CT['n1'],'คุณ'+CT['n2']
+def intl(p): return '+66'+p.replace('-','')[1:]
+LINEURL='https://line.me/R/ti/p/'+CT['line'].replace('@','%40') if CT.get('line') else ''
 HQ='333 หมู่ที่ 11 ต.ท่าช้าง อ.บางกล่ำ จ.สงขลา 90110'
 BR='55/5 หมู่ที่ 2 ต.ทุ่งบุหลัง อ.ทุ่งหว้า จ.สตูล 91120'
 MAPHQ='https://maps.app.goo.gl/57UQSm4wPDjt6F9x5'
@@ -240,16 +245,7 @@ WCAT={}
 WIMG={w[0]:w for w in reversed(WORKS)}
 STEPS3=[('สำรวจและฟังโจทย์','ลงดูหน้างาน วัดปริมาณน้ำ เก็บตัวอย่างน้ำ และฟังข้อจำกัดของคุณ เช่น ห้ามหยุดผลิต หรืองบประมาณ'),('ออกแบบและเสนอราคา','เลือกระบบพร้อมเหตุผล เขียนแบบ ทำ BOQ แยกรายการ และใบเสนอราคาที่เทียบได้'),('ติดตั้ง ทดสอบ และส่งมอบ','ทีมช่างของเรา คุมงานโดยวิศวกร ทดสอบแรงดันและเดินระบบ สอนผู้ใช้งานดูแลระบบ แล้วจึงส่งมอบ')]
 CASE=[('โจทย์','ลูกค้าคือใคร เจอปัญหาอะไร และกระทบธุรกิจแค่ไหน'),('ข้อจำกัดหน้างาน','พื้นที่ งบ เวลา ห้ามหยุดผลิต น้ำเค็ม หรือดินอ่อน'),('วิธีคิดของวิศวกร','ทางเลือกที่พิจารณา และเหตุผลที่เลือกแบบนี้'),('สิ่งที่ทำ','ขนาดระบบ วัสดุ วิธีติดตั้ง และระยะเวลา'),('ผลลัพธ์ที่วัดได้','ค่าน้ำก่อนและหลัง ผลทดสอบแรงดัน หรือค่าไฟที่เปลี่ยนไป'),('รูปก่อน ระหว่าง และหลัง','ให้เห็นงานจริงทุกขั้น')]
-JOBS=[dict(id='foreman',h='โฟร์แมนควบคุมงานหน้างาน',n='1 อัตรา',area='โซนภาคใต้',sal=(12000,14000),
-  story='คุณคือคนที่ทำให้แบบบนกระดาษกลายเป็นระบบน้ำที่ใช้งานได้จริง ตัวอย่างหนึ่งวัน: เช้าเช็กแผนงานกับวิศวกร แจกงานให้ทีมช่างวางและเชื่อมท่อ บ่ายตรวจความเรียบร้อย เย็นสรุปความคืบหน้าส่งทีม',
-  duty=['ควบคุมและติดตามงานของทีมช่าง','ประสานงานหน้างานกับลูกค้าและผู้เกี่ยวข้อง','ตรวจความเรียบร้อยและรายงานความคืบหน้า'],
-  must=['วุฒิ ปวส. ช่างเครื่องกลหรือช่างโยธา','เดินทางไปทำงานต่างจังหวัดในภาคใต้ได้'],
-  nice=['มีประสบการณ์ติดตั้งปั๊มหรือระบบท่อ']),
- dict(id='engineer',h='วิศวกรสิ่งแวดล้อม',n='1 อัตรา',area='โซนภาคใต้',sal=(15000,20000),
-  story='คุณคือคนที่ตัดสินว่าระบบน้ำของลูกค้าควรเป็นแบบไหน ตัวอย่างหนึ่งวัน: เช้าลงสำรวจและเก็บตัวอย่างน้ำ บ่ายคำนวณขนาดระบบและเขียนแบบ แล้วสรุป BOQ ให้ลูกค้าตัดสินใจ',
-  duty=['ออกแบบ เขียนแบบ ทำรายการคำนวณและ BOQ','จัดทำเอกสารโครงการ','ประสานงานกับลูกค้าและหน่วยงาน'],
-  must=['ปริญญาตรีวิศวกรรมสิ่งแวดล้อม มีใบ กว.','ใช้ AutoCAD และโปรแกรมเขียนแบบ 3D ได้','เดินทางไปปฏิบัติงานต่างจังหวัดได้'],
-  nice=[],note='ยินดีรับผู้จบใหม่')]
+JOBS=[j for j in content('jobs') if not j.get('hide')]   # ข้อมูลอยู่ใน content/jobs.json
 LEARN=['ออกแบบระบบท่อ ประปา ดับเพลิง และบำบัดน้ำจากโจทย์จริง','ทำ BOQ และเอกสารโครงการ','เชื่อมท่อ HDPE ทั้ง Butt Fusion และ Electrofusion','เดินท่อ PPR และงานท่อเหล็ก','ตู้ควบคุมปั๊มและระบบไฟฟ้าห้องเครื่อง','ทำงานในพื้นที่ควบคุม เช่น โรงไฟฟ้าและโรงงาน']
 BENEFITS=['ประกันสังคม','โบนัสประจำปี','ปรับเงินเดือนประจำปี','วันหยุดและวันลาตามสิทธิ','ค่าเดินทางและเบี้ยเลี้ยงงานต่างจังหวัด','อบรมพัฒนาทักษะ']
 APPLY=[('ส่ง Resume','ทางอีเมล พร้อมบอกตำแหน่งที่สนใจ'),('คุยทางโทรศัพท์','ทีมงานโทรกลับเพื่อคุยเบื้องต้น'),('สัมภาษณ์','นัดพบที่สำนักงาน หรือคุยออนไลน์'),('แจ้งผล','แจ้งผลทุกคนที่ผ่านการสัมภาษณ์')]
@@ -268,12 +264,12 @@ def collage(): return f'<div class="collage"><div class="main"><img src="assets/
 def ldj(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False)+'</script>'
 def url(fn): return BASE+('' if fn=='index.html' else (fn[:-5] if fn.endswith('.html') else fn))
 def cleanlinks(h): return re.sub(r'(href|action)="(?![a-z]+:|/|#)([\w\-]+)\.html([?#][^"]*)?"',lambda m:f'{m.group(1)}="'+('./' if m.group(2)=='index' else m.group(2))+(m.group(3) or '')+'"',h)
-ORG={"@context":"https://schema.org","@type":"LocalBusiness","@id":BASE+"#org","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","alternateName":["SIRABHIWAT GROUP CO., LTD.","สิราภิวัฒน์ กรุ๊ป"],"slogan":TAGLINE,"url":BASE,"logo":BASE+"assets/img/logo-full.png","image":[BASE+"assets/img/work-sungaikolok.jpg",BASE+"assets/img/work-khlongngae.jpg",BASE+"assets/img/work-banglang.jpg"],"email":EMAIL,"telephone":"+66615585522","foundingDate":"2024-10-29","taxID":"0905567008327",
+ORG={"@context":"https://schema.org","@type":"LocalBusiness","@id":BASE+"#org","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","alternateName":["SIRABHIWAT GROUP CO., LTD.","สิราภิวัฒน์ กรุ๊ป"],"slogan":TAGLINE,"url":BASE,"logo":BASE+"assets/img/logo-full.png","image":[BASE+"assets/img/work-sungaikolok.jpg",BASE+"assets/img/work-khlongngae.jpg",BASE+"assets/img/work-banglang.jpg"],"email":EMAIL,"telephone":intl(PHONE1),"foundingDate":"2024-10-29","taxID":"0905567008327",
  "description":"รับออกแบบและติดตั้งระบบบำบัดน้ำ ระบบน้ำหล่อเย็น ทุ่นลอยน้ำ HDPE เชื่อมท่อ HDPE ระบบปั๊มน้ำ และจัดหาท่อกับอุปกรณ์ระบบน้ำ ในสงขลา สตูล และภาคใต้",
  "address":{"@type":"PostalAddress","streetAddress":"333 หมู่ที่ 11 ต.ท่าช้าง","addressLocality":"อ.บางกล่ำ","addressRegion":"สงขลา","postalCode":"90110","addressCountry":"TH"},
- "department":[{"@type":"LocalBusiness","name":"สิราภิวัฒน์ กรุ๊ป สาขาสตูล","telephone":"+66615585522","address":{"@type":"PostalAddress","streetAddress":"55/5 หมู่ที่ 2 ต.ทุ่งบุหลัง","addressLocality":"อ.ทุ่งหว้า","addressRegion":"สตูล","postalCode":"91120","addressCountry":"TH"}}],
+ "department":[{"@type":"LocalBusiness","name":"สิราภิวัฒน์ กรุ๊ป สาขาสตูล","telephone":intl(PHONE1),"address":{"@type":"PostalAddress","streetAddress":"55/5 หมู่ที่ 2 ต.ทุ่งบุหลัง","addressLocality":"อ.ทุ่งหว้า","addressRegion":"สตูล","postalCode":"91120","addressCountry":"TH"}}],
  "hasMap":MAPHQ,"areaServed":AREA,
- "contactPoint":[{"@type":"ContactPoint","telephone":"+66615585522","contactType":"sales","availableLanguage":["th"]},{"@type":"ContactPoint","telephone":"+66811452613","contactType":"customer service","availableLanguage":["th"]}],
+ "contactPoint":[{"@type":"ContactPoint","telephone":intl(PHONE1),"contactType":"sales","availableLanguage":["th"]},{"@type":"ContactPoint","telephone":intl(PHONE2),"contactType":"customer service","availableLanguage":["th"]}],
  "slogan":TAGLINE,"foundingDate":"2024-10-29","taxID":"0905567008327","employee":[{"@type":"Person","name":e["n"],"jobTitle":e["pos"]} for e in EXECS],
  "makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":x["h"],"description":x["d"],"url":url(sfile(x))}} for x in SVC]}
 LD=ldj(ORG)
@@ -339,9 +335,9 @@ def page(fn,title,desc,body,extra=''):
   <div><h3>บริการ</h3><ul>{fsvc}</ul></div>
   <div><h3>สำหรับลูกค้า</h3><ul>{fseg}<li><a href="articles.html">บทความ</a></li><li><a href="knowledge.html">ความรู้ระบบน้ำ</a></li><li><a href="careers.html">ร่วมงานกับเรา</a></li></ul></div>
   <div><h3>ติดต่อ</h3><ul>
-    <li><a href="tel:{TEL1}">{PHONE1} (คุณโฟล์ค)</a></li>
-    <li><a href="tel:{PHONE2.replace('-','')}">{PHONE2} (คุณเบียร์)</a></li>
-    <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+    <li><a href="tel:{TEL1}">{PHONE1} ({WHO1})</a></li>
+    <li><a href="tel:{PHONE2.replace('-','')}">{PHONE2} ({WHO2})</a></li>
+    <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>{f'<li><a href="{LINEURL}" target="_blank" rel="noopener">LINE: {CT["line"]}</a></li>' if LINEURL else ""}
     <li>สำนักงานใหญ่: {HQ} · <a href="{MAPHQ}" target="_blank" rel="noopener">แผนที่</a></li><li>สาขา: {BR}</li>
   </ul></div>
 </div>
@@ -521,8 +517,8 @@ for s in SVC:
     if s['cause']:
         cause=f'<section><div class="wrap"><div class="eye">WHY IT HAPPENS</div><h2>สาเหตุทางวิศวกรรม</h2><p class="sub">อาการเดียวกันเกิดได้จากหลายสาเหตุ วิศวกรจึงตรวจวัดหน้างานก่อนเสนอแนวทางแก้ไข</p><div class="causes">'+''.join(f'<div><h3>{h}</h3><p>{p}</p></div>' for h,p in s['cause'])+'</div></div></section>'
     rel=[x for x in SVC if x['id']!=s['id']][:3]
-    sld=ldj({"@context":"https://schema.org","@type":"Service","name":s['h'],"serviceType":s['short'],"description":s['d'],"url":url(sfile(s)),"provider":{"@id":BASE+"#org","@type":"LocalBusiness","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","telephone":"+66615585522"},"areaServed":AREA})
-    pages[sfile(s)]=(f'{s.get("tt",s["kw"])} | สิราภิวัฒน์ กรุ๊ป',f'{s["kw"]} โดยทีมวิศวกรในภาคใต้ {s["p"]} โทร 061-558-5522',
+    sld=ldj({"@context":"https://schema.org","@type":"Service","name":s['h'],"serviceType":s['short'],"description":s['d'],"url":url(sfile(s)),"provider":{"@id":BASE+"#org","@type":"LocalBusiness","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","telephone":intl(PHONE1)},"areaServed":AREA})
+    pages[sfile(s)]=(f'{s.get("tt",s["kw"])} | สิราภิวัฒน์ กรุ๊ป',f'{s["kw"]} โดยทีมวิศวกรในภาคใต้ {s["p"]} โทร {PHONE1}',
      banner(s['kw'],s['d']+' '+AREATXT,trail,s['out'])+f'''
 <section><div class="wrap sd"><div class="sdimg">{photo(WIMG[s["id"]]) if s["id"] in WIMG else scene(s["s"],s["h"],par="xMidYMid meet")}</div><div><div class="eye">COMMON SIGNS</div><h2>อาการที่พบบ่อย</h2><ul class="ticks">{''.join(f"<li>{x}</li>" for x in s["sym"])}</ul><div class="tags" style="margin:0 0 22px">{''.join(f"<span>{x}</span>" for x in s["u"])}</div><a class="pill p-pri" href="contact.html?service={s["id"]}#quote">{svgi("cal")}นัดสำรวจหน้างาน</a></div></div></section>
 {cause}{SUPPLY_HTML+HDPE if s['id']=='procurement' else ''}{'<section class="tight"><div class="wrap"><div class="eye">RECENT WORK</div><h2>ผลงานล่าสุด</h2><ul class="ticks">'+''.join(f'<li><b>{a}</b> · {b}</li>' for a,b in s['recent'])+'</ul><p class="cnote" style="text-align:start">'+CLIENTNOTE+'</p></div></section>' if s.get('recent') else ''}
@@ -559,7 +555,7 @@ for g in SEG:
 
 
 # ---------- Company Profile (disclosure style)
-FACTS=[('ชื่อบริษัท','บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด'),('ชื่อภาษาอังกฤษ','SIRABHIWAT GROUP CO., LTD.'),('ชื่อย่อ','SB'),('เลขทะเบียนนิติบุคคล','0905567008327'),('วันที่จดทะเบียน','29 ตุลาคม 2567'),('ประเภทกิจการ','วิศวกรรมระบบท่อ ระบบน้ำ ระบบดับเพลิง งานระบบเครื่องกลไฟฟ้า และจำหน่ายสินค้างานระบบ'),('สำนักงานใหญ่',HQ),('สาขา',BR),('โทรศัพท์',f'{PHONE1} (คุณโฟล์ค) · {PHONE2} (คุณเบียร์)'),('อีเมล',EMAIL),('เว็บไซต์',BASE)]
+FACTS=[('ชื่อบริษัท','บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด'),('ชื่อภาษาอังกฤษ','SIRABHIWAT GROUP CO., LTD.'),('ชื่อย่อ','SB'),('เลขทะเบียนนิติบุคคล','0905567008327'),('วันที่จดทะเบียน','29 ตุลาคม 2567'),('ประเภทกิจการ','วิศวกรรมระบบท่อ ระบบน้ำ ระบบดับเพลิง งานระบบเครื่องกลไฟฟ้า และจำหน่ายสินค้างานระบบ'),('สำนักงานใหญ่',HQ),('สาขา',BR),('โทรศัพท์',f'{PHONE1} ({WHO1}) · {PHONE2} ({WHO2})'),('อีเมล',EMAIL),('เว็บไซต์',BASE)]
 def factrows(): return ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a,b in FACTS)
 def orgchart(): return f'''<div class="orgc"><div class="o top"><small>กลุ่มสิราภิวัฒน์</small><b>เติบโตจากงานระบบน้ำภาครัฐ สู่ภาคเอกชนและการเกษตร</b><span>ประสบการณ์และมาตรฐานงานชุดเดียวกัน</span></div><div class="olines" aria-hidden="true"></div><div class="orow o3">{''.join(f'<div class="o"><small>{m} {gtag(t)}</small><b>{h}</b><span>{d}</span></div>' for m,h,d,t in GROUP)}</div></div>'''
 worktbl='<div class="tbl"><table><thead><tr><th>โครงการ / สถานที่</th><th>ลักษณะงาน</th><th>ประเภท</th></tr></thead><tbody>'+''.join(f'<tr><td>{pl}</td><td>{h}</td><td>{wcat(c)}</td></tr>' for c,im,h,pl,_ in WORKS)+'</tbody></table></div>'
@@ -618,7 +614,7 @@ def job(j):
     lo,hi=j['sal']
     nice=f'<h4>พิจารณาเป็นพิเศษ</h4><ul>{"".join(f"<li>{x}</li>" for x in j["nice"])}</ul>' if j['nice'] else ''
     return f'''<article class="jc" id="{j["id"]}"><h3>{j["h"]}</h3>{f'<p class="jnote">{j["note"]}</p>' if j.get("note") else ""}<div class="meta"><span>{j["n"]}</span><span>{j["area"]}</span><span>{lo:,} ถึง {hi:,} บาท</span></div><p class="story">{j["story"]}</p><h4>หน้าที่</h4><ul>{"".join(f"<li>{x}</li>" for x in j["duty"])}</ul><h4>ต้องมี</h4><ul>{"".join(f"<li>{x}</li>" for x in j["must"])}</ul>{nice}<p style="margin:18px 0 0"><a class="pill p-pri" href="mailto:{EMAIL}?subject={html.escape("สมัครงาน: "+j["h"])}">สมัครตำแหน่งนี้</a></p></article>'''
-jobld=''.join(ldj({"@context":"https://schema.org","@type":"JobPosting","title":j['h'],"description":'<p>'+j['story']+'</p><p>หน้าที่: '+' · '.join(j['duty'])+'</p><p>คุณสมบัติ: '+' · '.join(j['must'])+'</p>'+(f"<p>พิจารณาเป็นพิเศษ: {' · '.join(j['nice'])}</p>" if j['nice'] else '')+(f"<p>{j['note']}</p>" if j.get('note') else '')+'<p>สวัสดิการ: '+' · '.join(BENEFITS)+'</p>',"datePosted":"2026-12-12","validThrough":"2027-03-31T23:59:59+07:00","employmentType":"FULL_TIME","totalJobOpenings":1,"hiringOrganization":{"@type":"Organization","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","sameAs":BASE,"logo":BASE+"assets/img/logo-full.png"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"333 หมู่ที่ 11 ต.ท่าช้าง","addressLocality":"อ.บางกล่ำ","addressRegion":"สงขลา","postalCode":"90110","addressCountry":"TH"}},"baseSalary":{"@type":"MonetaryAmount","currency":"THB","value":{"@type":"QuantitativeValue","minValue":j['sal'][0],"maxValue":j['sal'][1],"unitText":"MONTH"}},"directApply":False}) for j in JOBS)
+jobld=''.join(ldj({"@context":"https://schema.org","@type":"JobPosting","title":j['h'],"description":'<p>'+j['story']+'</p><p>หน้าที่: '+' · '.join(j['duty'])+'</p><p>คุณสมบัติ: '+' · '.join(j['must'])+'</p>'+(f"<p>พิจารณาเป็นพิเศษ: {' · '.join(j['nice'])}</p>" if j['nice'] else '')+(f"<p>{j['note']}</p>" if j.get('note') else '')+'<p>สวัสดิการ: '+' · '.join(BENEFITS)+'</p>',"datePosted":j.get("posted") or "2026-12-12","validThrough":(j.get("until") or "2027-03-31")+"T23:59:59+07:00","employmentType":"FULL_TIME","totalJobOpenings":1,"hiringOrganization":{"@type":"Organization","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","sameAs":BASE,"logo":BASE+"assets/img/logo-full.png"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"333 หมู่ที่ 11 ต.ท่าช้าง","addressLocality":"อ.บางกล่ำ","addressRegion":"สงขลา","postalCode":"90110","addressCountry":"TH"}},"baseSalary":{"@type":"MonetaryAmount","currency":"THB","value":{"@type":"QuantitativeValue","minValue":j['sal'][0],"maxValue":j['sal'][1],"unitText":"MONTH"}},"directApply":False}) for j in JOBS)
 INTERNS=[dict(id='intern-tech',h='นักศึกษาฝึกงานสายช่าง (ปวช. ปวส. ทวิภาคี)',who='นักเรียนนักศึกษา ปวช. ปวส. หลักสูตรทวิภาคี และหลักสูตรสมทบ สาขาช่างยนต์ ช่างกลโรงงาน ช่างเชื่อม ช่างไฟฟ้า ช่างก่อสร้าง และสาขาที่เกี่ยวข้อง',learn=['เชื่อมท่อ HDPE และท่อ PPR กับช่างที่มีประสบการณ์','เดินระบบประปาและปั๊มน้ำ','งานตู้ควบคุมและระบบไฟฟ้าห้องปั๊ม','ความปลอดภัยในการทำงานในพื้นที่ควบคุม']),
  dict(id='intern-eng',h='นักศึกษาฝึกงานวิศวกรรม',who='นักศึกษาปริญญาตรีวิศวกรรมโยธา ไฟฟ้า เครื่องกล และสิ่งแวดล้อม',learn=['ออกแบบและคำนวณระบบจากโจทย์จริง','ทำ BOQ และเอกสารโครงการ','ควบคุมงานหน้างานร่วมกับวิศวกรพี่เลี้ยง','ทดสอบระบบก่อนส่งมอบ']),
  dict(id='intern-office',h='นักศึกษาฝึกงานบัญชี ธุรการ และเอกสาร',who='นักเรียนนักศึกษา ปวช. ปวส. และปริญญาตรี สาขาบัญชี การจัดการ คอมพิวเตอร์ธุรกิจ และสาขาที่เกี่ยวข้อง',learn=['บัญชีและเอกสารการเงินของงานโครงการ','เอกสารเสนอราคา ประกวดราคา และสัญญา','จัดซื้อและควบคุมสต็อกวัสดุ','เอกสารส่งมอบงานและรายงานความคืบหน้า'])]
@@ -635,23 +631,23 @@ APPLYFORM=f'''<section id="apply"><div class="wrap qgrid"><form class="apply" id
 <label>ลิงก์เรซูเม่หรือผลงาน <small>(ไม่บังคับ)</small><input name="resume" type="url" placeholder="เช่น ลิงก์ Google Drive"></label>
 {CONSENT}<p class="hint">{'ไม่ต้องกรอกเลขบัตรประชาชน' if FORM_URL else 'กดส่งแล้วเครื่องจะเปิดแอปอีเมลพร้อมข้อมูล กดส่งในแอปอีเมลอีกครั้ง ไม่ต้องกรอกเลขบัตรประชาชน'}</p>
 <div class="nav"><button class="pill p-pri" type="submit">{svgi('mail')}ส่งใบสมัคร</button></div><div class="done" id="apsent" hidden tabindex="-1"><h3>ได้รับใบสมัครแล้ว ขอบคุณครับ</h3><p>ทีมงานจะโทรกลับตามเบอร์ที่ให้ไว้ ถ้ามีเรซูเม่หรือรูปผลงาน ส่งมาเพิ่มได้ที่ {EMAIL}</p></div></form>
-<div><div class="eye">APPLY</div><h2>สมัครงาน ฝึกงาน หรือร่วมเป็นทีมช่าง</h2><p class="sub">เลือกว่าคุณคือใคร กรอกข้อมูลสั้น ๆ แล้วทีมงานจะโทรกลับ หรือโทรสอบถามก่อนก็ได้</p><div class="cinfo"><div>{ico('phone')}<p><small>โทร</small><a href="tel:{TEL1}">{PHONE1}</a> คุณโฟล์ค<br><a href="tel:{PHONE2.replace('-','')}">{PHONE2}</a> คุณเบียร์</p></div></div></div></div></section>'''
+<div><div class="eye">APPLY</div><h2>สมัครงาน ฝึกงาน หรือร่วมเป็นทีมช่าง</h2><p class="sub">เลือกว่าคุณคือใคร กรอกข้อมูลสั้น ๆ แล้วทีมงานจะโทรกลับ หรือโทรสอบถามก่อนก็ได้</p><div class="cinfo"><div>{ico('phone')}<p><small>โทร</small><a href="tel:{TEL1}">{PHONE1}</a> {WHO1}<br><a href="tel:{PHONE2.replace('-','')}">{PHONE2}</a> {WHO2}</p></div></div></div></div></section>'''
 pages['careers.html']=('ร่วมงาน สมัครงาน ฝึกงาน และรับทีมช่าง ภาคใต้ | สิราภิวัฒน์ กรุ๊ป','ร่วมงานกับ บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด รับโฟร์แมน วิศวกร นักศึกษาฝึกงานสายช่าง วิศวกรรม บัญชีและธุรการ และรับผู้รับเหมาช่วงกับทีมช่าง ในสงขลา สตูล และภาคใต้',
  banner('สร้างระบบน้ำที่คนทั้งชุมชนใช้ทุกวัน','มาเติบโตเป็นวิศวกรและช่างมืออาชีพในภาคใต้ กับทีมที่ทำงานระบบน้ำหลากหลายรูปแบบ',[('careers.html','ร่วมงาน')],'ร่วมงานกับเรา')+f'''
 <section><div class="wrap two-col"><div><div class="eye">WHY JOIN</div><h2>งานที่ผู้คนได้ใช้ทุกวัน</h2><p class="sub">ระบบที่คุณออกแบบหรือคุมงาน จะกลายเป็นน้ำประปาที่หมู่บ้านใช้ น้ำทิ้งที่ผ่านเกณฑ์ หรือท่าเรือที่ชาวบ้านขึ้นลงทุกวัน</p><p class="sub" style="margin:0">เราเป็นบริษัทที่กำลังเติบโต คุณจะได้ลงมือจริงตั้งแต่เริ่ม และได้ทำงานกับวิศวกรหลายสาขาในทีมเดียวกัน</p>{pull(2,'ทุกรอยเชื่อมและทุกท่อที่คุณวาง คือน้ำที่มีคนรอใช้อยู่ปลายทาง')}</div><div><div class="eye">WHAT YOU LEARN</div><h2>สิ่งที่คุณจะได้เรียนรู้</h2><ul class="ticks">{''.join(f"<li>{x}</li>" for x in LEARN)}</ul></div></div></section>
 <section class="alt" id="partners"><div class="wrap two-col"><div><div class="eye">FIELD PARTNERS</div><h2>รับทีมช่างและผู้รับเหมาช่วง มาเติบโตไปด้วยกัน</h2><p class="sub">เรามีทีมบริหาร วิศวกร และ จป. ดูแลทุกโครงการ ส่วนงานหน้างาน เราทำงานร่วมกับทีมช่างและผู้รับเหมาช่วงที่คัดเลือกแล้ว ถ้าคุณมีทีม หรือกำลังมองหางานสายช่างอยู่ ทักมาคุยกันได้เลย</p><h3 style="margin:18px 0 8px">ใครบ้างที่เรากำลังมองหา</h3><ul class="ticks">{''.join(f'<li>{x}</li>' for x in PARTNER_WHO)}</ul><p style="margin:18px 0 0"><a class="pill p-pri" href="#apply">ส่งข้อมูลทีมของคุณ</a></p></div><div><div class="eye">WHAT YOU GET</div><h2>สิ่งที่ทีมของคุณจะได้</h2><ul class="ticks">{''.join(f'<li>{x}</li>' for x in PARTNER_GET)}</ul></div></div></section>
 <section class="tight" id="office"><div class="wrap"><div class="offc">{ico('pin')}<div><small>สำนักงานสำหรับพนักงานและนักศึกษาฝึกงาน</small><h2>{OFFICE}</h2><p>ส่วนงานหน้างาน เดินทางไปตามพื้นที่โครงการในภาคใต้</p></div></div></div></section>
-<section id="jobs"><div class="wrap"><div class="eye">OPEN POSITIONS</div><h2>ตำแหน่งที่เปิดรับ</h2><div class="jgrid">{''.join(job(j) for j in JOBS)}</div></div></section>
+<section id="jobs"><div class="wrap"><div class="eye">OPEN POSITIONS</div><h2>ตำแหน่งที่เปิดรับ</h2><div class="jgrid">{''.join(job(j) for j in JOBS) or '<p class="sub">ตอนนี้ยังไม่มีตำแหน่งที่เปิดรับ ฝากประวัติไว้ได้ เมื่อเปิดรับเราจะติดต่อกลับ</p>'}</div></div></section>
 <section class="alt" id="intern"><div class="wrap"><div class="eye">INTERNSHIP</div><h2>รับนักศึกษาฝึกงาน สายช่าง วิศวกรรม และสำนักงาน</h2><p class="sub">ฝึกกับหน้างานในโรงงาน โรงไฟฟ้า และระบบประปา มีพี่เลี้ยงเป็นช่างและวิศวกรของบริษัท เหมาะกับนักเรียนอาชีวะที่อยากได้ทักษะที่ใช้ทำงานได้จริง</p><div class="jgrid">{''.join(intern(j) for j in INTERNS)}</div></div></section>
 {APPLYFORM}
 <section><div class="wrap center"><div class="eye">BENEFITS</div><h2>สวัสดิการ</h2><div class="tags" style="justify-content:center">{''.join(f"<span>{b}</span>" for b in BENEFITS)}</div></div></section>
 <section class="alt"><div class="wrap center"><div class="eye">HOW TO APPLY</div><h2>ขั้นตอนการสมัคร</h2><p class="sub">คุณจะรู้ว่าตอนนี้อยู่ขั้นไหน ตั้งแต่ส่งใบสมัครจนถึงวันแจ้งผล</p><ol class="steps3 s4" style="text-align:start">{''.join(f'<li><h3>{h}</h3><p>{p}</p></li>' for h,p in APPLY)}</ol></div></section>
-<section class="band"><div class="wrap"><h2>ยังไม่มีตำแหน่งที่ตรงกับคุณ?</h2><p>ฝากประวัติไว้กับเรา เมื่อมีตำแหน่งที่เหมาะ เราจะติดต่อกลับ</p><div class="cta"><a class="pill p-white" href="mailto:{EMAIL}?subject={html.escape('ฝากประวัติ')}">{svgi('mail')}ฝากประวัติทางอีเมล</a></div><div class="bcall"><a href="tel:{TEL1}"><small>คุณโฟล์ค</small><b>{PHONE1}</b></a><a href="tel:{PHONE2.replace('-','')}"><small>คุณเบียร์</small><b>{PHONE2}</b></a></div></div></section>''',crumbs_ld([('careers.html','ร่วมงาน')])+jobld+internld)
+<section class="band"><div class="wrap"><h2>ยังไม่มีตำแหน่งที่ตรงกับคุณ?</h2><p>ฝากประวัติไว้กับเรา เมื่อมีตำแหน่งที่เหมาะ เราจะติดต่อกลับ</p><div class="cta"><a class="pill p-white" href="mailto:{EMAIL}?subject={html.escape('ฝากประวัติ')}">{svgi('mail')}ฝากประวัติทางอีเมล</a></div><div class="bcall"><a href="tel:{TEL1}"><small>{WHO1}</small><b>{PHONE1}</b></a><a href="tel:{PHONE2.replace('-','')}"><small>{WHO2}</small><b>{PHONE2}</b></a></div></div></section>''',crumbs_ld([('careers.html','ร่วมงาน')])+jobld+internld)
 
 typebtn=''.join(f'<label class="opt"><input type="radio" name="t" value="{s["id"]}" required>{ico(s["i"])}<span>{s["short"]}</span></label>' for s in SVC)+f'<label class="opt"><input type="radio" name="t" value="other">{ico("search")}<span>ยังไม่แน่ใจ / อื่น ๆ</span></label>'
 provopt=''.join(f'<option>{p}</option>' for p in PROV)+'<option>จังหวัดอื่น</option>'
-cinfo=''.join(f'<div>{ico(k)}<p><small>{s}</small>{p}</p></div>' for k,s,p in [('phone','โทร',f'<a href="tel:0615585522">{PHONE1}</a> คุณโฟล์ค<br><a href="tel:0811452613">{PHONE2}</a> คุณเบียร์'),('mail','อีเมล',f'<a href="mailto:{EMAIL}">{EMAIL}</a>'),('pin','สำนักงานใหญ่',f'{HQ}<br><a href="{MAPHQ}" target="_blank" rel="noopener">เปิดแผนที่ →</a>'),('pin','สาขาสตูล',f'{BR}<br><a href="{MAPBR}" target="_blank" rel="noopener">เปิดแผนที่ →</a>')])
-pages['contact.html']=('ติดต่อ ขอใบเสนอราคา นัดสำรวจหน้างาน | สิราภิวัฒน์ กรุ๊ป','ติดต่อ บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด ขอใบเสนอราคาหรือนัดสำรวจหน้างานระบบน้ำ สำนักงานใหญ่สงขลา สาขาสตูล โทร 061-558-5522',
+cinfo=''.join(f'<div>{ico(k)}<p><small>{s}</small>{p}</p></div>' for k,s,p in [('phone','โทร',f'<a href="tel:{PHONE1.replace("-","")}">{PHONE1}</a> {WHO1}<br><a href="tel:{PHONE2.replace("-","")}">{PHONE2}</a> {WHO2}'),('mail','อีเมล',f'<a href="mailto:{EMAIL}">{EMAIL}</a>'+(f'<br><a href="{LINEURL}" target="_blank" rel="noopener">LINE: {CT["line"]}</a>' if LINEURL else '')),('pin','สำนักงานใหญ่',f'{HQ}<br><a href="{MAPHQ}" target="_blank" rel="noopener">เปิดแผนที่ →</a>'),('pin','สาขาสตูล',f'{BR}<br><a href="{MAPBR}" target="_blank" rel="noopener">เปิดแผนที่ →</a>')])
+pages['contact.html']=('ติดต่อ ขอใบเสนอราคา นัดสำรวจหน้างาน | สิราภิวัฒน์ กรุ๊ป',f'ติดต่อ บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด ขอใบเสนอราคาหรือนัดสำรวจหน้างานระบบน้ำ สำนักงานใหญ่สงขลา สาขาสตูล โทร {PHONE1}',
  banner('เล่าปัญหาหน้างาน ให้เราฟัง','ขอใบเสนอราคา นัดสำรวจหน้างาน หรือปรึกษาก่อนก็ได้ ใช้เวลากรอกประมาณ 1 นาที',[('contact.html','ติดต่อ')],'ติดต่อเรา')+f'''
 <section id="quote"><div class="wrap qgrid">
   <form id="f" novalidate data-api="{FORM_URL}">
