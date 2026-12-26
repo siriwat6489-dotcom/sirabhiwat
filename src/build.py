@@ -279,6 +279,7 @@ ORG={"@context":"https://schema.org","@type":"LocalBusiness","@id":BASE+"#org","
  "slogan":TAGLINE,"foundingDate":"2024-10-29","taxID":"0905567008327","employee":[{"@type":"Person","name":e["n"],"jobTitle":e["pos"]} for e in EXECS],
  "makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":x["h"],"description":x["d"],"url":url(sfile(x))}} for x in SVC]}
 LD=ldj(ORG)
+WEBSITE=ldj({"@context":"https://schema.org","@type":"WebSite","@id":BASE+"#website","name":"สิราภิวัฒน์ กรุ๊ป","alternateName":["บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","SIRABHIWAT GROUP","Sirabhiwat Group"],"url":BASE,"inLanguage":"th","publisher":{"@id":BASE+"#org"}})
 
 MENU=[('services.html','บริการ',[(sfile(s),s['short']) for s in SVC]),
  ('customers.html','สำหรับลูกค้า',[(g['f'],g['h']) for g in SEG]),
@@ -320,7 +321,7 @@ def page(fn,title,desc,body,extra=''):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-{LD if fn in ("index.html","contact.html","about.html") else ""}{extra}
+{LD if fn in ("index.html","contact.html","about.html") else ""}{WEBSITE if fn=="index.html" else ""}{extra}
 </head>
 <body class="pg-{fn[:-5]}">
 <a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
@@ -450,14 +451,14 @@ dots=''.join(f'<button aria-label="ไปสไลด์ {n+1}"></button>' for n
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'projects.py'),encoding='utf-8').read())
 pages={}
-pages['index.html']=('สิราภิวัฒน์ กรุ๊ป | ระบบท่อ ประปา ปั๊มน้ำ ดับเพลิง บำบัดน้ำเสีย ภาคใต้','บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด วิศวกรรมระบบท่อและระบบน้ำในภาคใต้ รับวางท่อ HDPE PPR PVC ประปาและปั๊มน้ำ ระบบดับเพลิง บำบัดน้ำเสีย และงานเครื่องกลไฟฟ้า สงขลา สตูล',f'''
+pages['index.html']=('บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด | ระบบท่อ ประปา ดับเพลิง บำบัดน้ำเสีย ภาคใต้','บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด วิศวกรรมระบบท่อและระบบน้ำในภาคใต้ รับวางท่อ HDPE PPR PVC ประปาและปั๊มน้ำ ระบบดับเพลิง บำบัดน้ำเสีย และงานเครื่องกลไฟฟ้า สงขลา สตูล',f'''
 <section class="hero" style="padding:0" aria-label="แบนเนอร์">
   <div class="slides" id="slides">{slides}</div>
   <button class="arr l" id="prev" aria-label="สไลด์ก่อนหน้า">‹</button><button class="arr r" id="next" aria-label="สไลด์ถัดไป">›</button>
   <div class="dots" id="dots">{dots}</div>
   <svg class="wave" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C240 0 480 0 720 22S1200 50 1440 18V50H0z" fill="var(--bg)"/></svg>
 </section>
-<section class="tight stance"><div class="wrap center"><div class="eye">OUR MISSION</div><h1>{TAGLINE}</h1><p class="lead2">{STANCE}</p><div class="mis">{''.join(f'<p>{x}</p>' for x in MISSION)}</div></div></section>
+<section class="tight stance"><div class="wrap center"><div class="eye">OUR MISSION</div><h1>{TAGLINE}</h1><p class="brandline" style="margin:-4px 0 14px;font-size:.9rem;opacity:.75">— บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด (SIRABHIWAT GROUP)</p><p class="lead2">{STANCE}</p><div class="mis">{''.join(f'<p>{x}</p>' for x in MISSION)}</div></div></section>
 <section class="alt mf" id="sectors"><div class="wrap center"><div class="eye">WHO WE SERVE</div><h2>คุณดูแลกิจการ เราดูแลระบบน้ำ</h2><p class="sub">เลือกกลุ่มที่ตรงกับคุณ เพื่อดูงานที่เราดูแลให้ได้</p>{sectors()}</div></section>
 <section class="mf" id="symptoms"><div class="wrap center"><div class="eye">COMMON PROBLEMS</div><h2>ปัญหาน้ำที่พบบ่อย</h2><p class="sub">เลือกอาการที่ใกล้เคียงกับหน้างานของคุณ เพื่อดูสาเหตุและแนวทางแก้ไข</p>{symptoms(CORE)}{pull(3,'ระบบน้ำที่ได้รับการดูแลตั้งแต่เริ่มมีอาการ ใช้งานได้ต่อเนื่องและดูแลค่าใช้จ่ายได้ง่ายกว่า เราจึงอยากอยู่กับลูกค้าตั้งแต่วันแรก')}</div></section>
 <section class="alt" id="services"><div class="wrap"><div class="head-row"><div><div class="eye">OUR SERVICES</div><h2>งานหลักของเรา</h2><p class="sub" style="margin-bottom:0">ออกแบบ จัดหา ติดตั้ง และทดสอบ โดยวิศวกรและช่างทีมเดียวกัน</p></div><a class="pill p-ghost" href="services.html">ดูบริการทั้งหมด →</a></div><div class="gap30"></div>{cards(CORE)}</div></section>
@@ -469,7 +470,7 @@ pages['index.html']=('สิราภิวัฒน์ กรุ๊ป | ระ
 {logowall()}
 {band()}''')
 
-pages['about.html']=('เกี่ยวกับเรา | สิราภิวัฒน์ กรุ๊ป ทีมวิศวกรระบบน้ำภาคใต้','รู้จัก บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด ทีมวิศวกรหลายสาขา ผู้บริหาร กลุ่มบริษัท สำนักงานใหญ่สงขลา และสาขาสตูล',
+pages['about.html']=('เกี่ยวกับเรา: ประวัติ ทีมงาน และผู้บริหาร | สิราภิวัฒน์ กรุ๊ป','ประวัติ ทีมวิศวกรหลายสาขา ผู้บริหาร และกลุ่มบริษัทของเรา สำนักงานใหญ่สงขลา และสาขาสตูล',
  banner('ผู้ส่งมอบโอกาส ในการเข้าถึงน้ำ','ทีมวิศวกรและช่างงานระบบน้ำในภาคใต้ สำนักงานใหญ่สงขลา และสาขาสตูล',[('about.html','เกี่ยวกับเรา')],'เกี่ยวกับเรา')+f'''
 <section><div class="wrap about">{collage()}<div><div class="eye">OUR STORY</div><h2>จากท่อสายหลัก ถึงเส้นเลือดฝอยของชุมชน</h2><p class="sub" style="margin-bottom:12px"><b>{STANCE}</b></p>{"".join(f'<p class="sub" style="margin-bottom:12px">{x}</p>' for x in MISSION)}{storyline()}</div></div></section>
 <section class="tight"><div class="wrap">{pull(6,'น้ำขับเคลื่อนทุกกิจการ ตั้งแต่สายการผลิตจนถึงห้องผ่าตัด เราจึงตั้งใจดูแลให้ระบบน้ำทำงานได้ต่อเนื่อง')}</section>
