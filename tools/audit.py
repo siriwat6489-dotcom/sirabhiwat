@@ -22,6 +22,8 @@ for p in pages:
         if h=='' : continue
         if h in names or os.path.exists(os.path.join(root,h)) or os.path.exists(os.path.join(root,h+'.html')): continue
         issues.append((n,'broken '+href))
+    og=re.findall(r'<meta property="og:image" content="https?://[^/"]+/([^"]+)"',s)
+    if len(og)!=1 or not os.path.exists(os.path.join(root,og[0])): issues.append((n,'og:image missing'))
     imgs=re.findall(r'<img [^>]*>',s)
     for i in imgs:
         if 'alt=' not in i: issues.append((n,'img no alt'))

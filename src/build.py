@@ -42,7 +42,10 @@ CT=content('contact')   # เบอร์โทร ชื่อผู้รั�
 PHONE1,PHONE2,EMAIL=CT['p1'],CT['p2'],CT['email']
 WHO1,WHO2='คุณ'+CT['n1'],'คุณ'+CT['n2']
 def intl(p): return '+66'+p.replace('-','')[1:]
-LINEURL='https://line.me/R/ti/p/'+CT['line'].replace('@','%40') if CT.get('line') else ''
+# LINE Official: ไอดีมาจาก content/contact.json (ไอดีปัจจุบันใช้ลิงก์ย่อ lin.ee เดิม)
+LINE_ID=CT.get('line') or '@620zdzrg'
+LINE_URL='https://lin.ee/YwKJ702' if LINE_ID=='@620zdzrg' else 'https://line.me/R/ti/p/'+LINE_ID.replace('@','%40')
+LINE_SVG='<svg viewBox="0 0 24 24" width="{0}" height="{0}" aria-hidden="true"><path fill="currentColor" d="M12 2.5C6.5 2.5 2 6.1 2 10.6c0 4 3.6 7.4 8.4 8 .3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6.1c1.5-1.6 2.2-3.2 2.2-4.9C22 6.1 17.5 2.5 12 2.5z"/><path fill="#06C755" d="M7.9 12.9H6.1V9.2a.5.5 0 0 0-1 0v4.2c0 .3.2.5.5.5h2.3a.5.5 0 0 0 0-1zm1.9-3.7a.5.5 0 0 0-1 0v4.2a.5.5 0 0 0 1 0zm4.5 0a.5.5 0 0 0-1 0v2.6l-2.1-2.9a.5.5 0 0 0-.9.3v4.2a.5.5 0 0 0 1 0v-2.6l2.1 2.9a.5.5 0 0 0 .9-.3zm3.7 2.6a.5.5 0 0 0 0-1h-1.8v-.6h1.8a.5.5 0 0 0 0-1h-2.3a.5.5 0 0 0-.5.5v4.2c0 .3.2.5.5.5h2.3a.5.5 0 0 0 0-1h-1.8v-.6z"/></svg>'
 HQ='333 หมู่ที่ 11 ต.ท่าช้าง อ.บางกล่ำ จ.สงขลา 90110'
 BR='55/5 หมู่ที่ 2 ต.ทุ่งบุหลัง อ.ทุ่งหว้า จ.สตูล 91120'
 # หมุดบริษัทบน Google Maps (ลิงก์ถาวรแบบ cid ไม่มีวันหมดอายุ แทนลิงก์ย่อตัวเก่า)
@@ -275,6 +278,7 @@ ORG={"@context":"https://schema.org","@type":"LocalBusiness","@id":BASE+"#org","
  "slogan":TAGLINE,"foundingDate":"2024-10-29","taxID":"0905567008327","employee":[{"@type":"Person","name":e["n"],"jobTitle":e["pos"]} for e in EXECS],
  "makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":x["h"],"description":x["d"],"url":url(sfile(x))}} for x in SVC]}
 LD=ldj(ORG)
+WEBSITE=ldj({"@context":"https://schema.org","@type":"WebSite","@id":BASE+"#website","name":"สิราภิวัฒน์ กรุ๊ป","alternateName":["บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","SIRABHIWAT GROUP","Sirabhiwat Group"],"url":BASE,"inLanguage":"th","publisher":{"@id":BASE+"#org"}})
 
 MENU=[('services.html','บริการ',[(sfile(s),s['short']) for s in SVC]),
  ('customers.html','สำหรับลูกค้า',[(g['f'],g['h']) for g in SEG]),
@@ -286,6 +290,19 @@ def section_of(fn):
     return None
 TEL1=PHONE1.replace('-','')
 
+# รูปตัวอย่างตอนแชร์ลิงก์: หน้าผลงาน/บริการ/บทความใช้รูปของตัวเอง หน้าอื่นใช้ป้ายกลางของบริษัท (รูป 1200x630 สร้างด้วย tools/ogimg.py)
+def ogmeta(fn):
+    w,alt=None,'บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด · '+TAGLINE
+    pj=next((p for p in PROJ if pfile(p)==fn),None); sv=next((s for s in SVC if sfile(s)==fn),None)
+    if pj: w,alt='p/'+pj['cover'],f'{pj["photos"][0][1]} {pj["place"]}'
+    elif sv or fn in ACOV:
+        w=SPHOTO.get(sv['id']) if sv else ACOV[fn]
+        t=next((x for x in WORKS if x[1]==w),None)
+        if t: alt=f'{t[2]} {t[3]}'
+    f='og/'+w.split('/')[-1] if w else 'og/company'
+    size='<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+    if not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','img',f+'.jpg')): f,size=w,''
+    return f'<meta property="og:image" content="{BASE}assets/img/{f}.jpg">{size}<meta property="og:image:alt" content="{html.escape(alt)}">'
 def page(fn,title,desc,body,extra=''):
     sec=section_of(fn)
     items=[]
@@ -310,13 +327,13 @@ def page(fn,title,desc,body,extra=''):
 <meta name="description" content="{desc}">
 {'<meta name="robots" content="noindex,nofollow">' if PREVIEW else ''}<meta name="google-site-verification" content="P0jP9rDKfeSVB78UKyDnP5g7VZnKzLb87TCYhjckV-U" />
 <link rel="canonical" href="{url(fn)}">
-<meta property="og:title" content="{title}"><meta property="og:url" content="{url(fn)}"><meta property="og:locale" content="th_TH"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:site_name" content="สิราภิวัฒน์ กรุ๊ป"><meta property="og:image" content="{BASE}assets/img/work-sungaikolok.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="{title}"><meta property="og:url" content="{url(fn)}"><meta property="og:locale" content="th_TH"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:site_name" content="สิราภิวัฒน์ กรุ๊ป">{ogmeta(fn)}<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(max-width:860px)"><meta name="theme-color" content="#071f3d">
 <link rel="icon" href="assets/img/icon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="assets/img/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-{LD if fn in ("index.html","contact.html","about.html") else ""}{extra}
+{LD if fn in ("index.html","contact.html","about.html") else ""}{WEBSITE if fn=="index.html" else ""}{extra}
 </head>
 <body class="pg-{fn[:-5]}">
 <a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
@@ -339,13 +356,14 @@ def page(fn,title,desc,body,extra=''):
   <div><h3>ติดต่อ</h3><ul>
     <li><a href="tel:{TEL1}">{PHONE1} ({WHO1})</a></li>
     <li><a href="tel:{PHONE2.replace('-','')}">{PHONE2} ({WHO2})</a></li>
-    <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>{f'<li><a href="{LINEURL}" target="_blank" rel="noopener">LINE: {CT["line"]}</a></li>' if LINEURL else ""}
+    <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
     <li>สำนักงานใหญ่: {HQ} · <a href="{MAPHQ}" target="_blank" rel="noopener">แผนที่</a></li><li>สาขา: {BR}</li>
   </ul></div>
 </div>
 <div class="copy">© 2026 บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด · เลขทะเบียนนิติบุคคล 0905567008327</div></footer>
+<div class="fab" aria-label="ติดต่อเรา"><a class="fab-ln" href="{LINE_URL}" target="_blank" rel="noopener" aria-label="แอดไลน์ {LINE_ID}" data-t="แอดไลน์ {LINE_ID}">{LINE_SVG.format(30)}</a><a class="fab-tel" href="tel:{TEL1}" aria-label="โทร {PHONE1}" data-t="โทร {PHONE1} ({WHO1})">{svgi('phone',26)}</a></div>
 <a class="totop" href="#" aria-label="กลับขึ้นด้านบน">↑</a>
-<nav class="mbar" aria-label="ติดต่อด่วน"><a href="tel:{TEL1}">{svgi('phone')}<span>โทร</span></a><a href="mailto:{EMAIL}">{svgi('mail')}<span>อีเมล</span></a><a class="go" href="contact.html#quote">{svgi('doc')}<span>ขอใบเสนอราคา</span></a></nav>
+<nav class="mbar" aria-label="ติดต่อด่วน"><a href="tel:{TEL1}">{svgi('phone')}<span>โทร</span></a><a href="{LINE_URL}" target="_blank" rel="noopener" class="ln">{LINE_SVG.format(18)}<span>LINE</span></a><a class="go" href="contact.html#quote">{svgi('doc')}<span>ขอใบเสนอราคา</span></a></nav>
 <script src="assets/site.js"></script>
 </body>
 </html>'''
@@ -446,14 +464,14 @@ dots=''.join(f'<button aria-label="ไปสไลด์ {n+1}"></button>' for n
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'projects.py'),encoding='utf-8').read())
 pages={}
-pages['index.html']=('สิราภิวัฒน์ กรุ๊ป | ระบบท่อ ประปา ปั๊มน้ำ ดับเพลิง บำบัดน้ำเสีย ภาคใต้','บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด วิศวกรรมระบบท่อและระบบน้ำในภาคใต้ รับวางท่อ HDPE PPR PVC ประปาและปั๊มน้ำ ระบบดับเพลิง บำบัดน้ำเสีย และงานเครื่องกลไฟฟ้า สงขลา สตูล',f'''
+pages['index.html']=('บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด | ระบบท่อ ประปา ดับเพลิง บำบัดน้ำเสีย ภาคใต้','บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด วิศวกรรมระบบท่อและระบบน้ำในภาคใต้ รับวางท่อ HDPE PPR PVC ประปาและปั๊มน้ำ ระบบดับเพลิง บำบัดน้ำเสีย และงานเครื่องกลไฟฟ้า สงขลา สตูล',f'''
 <section class="hero" style="padding:0" aria-label="แบนเนอร์">
   <div class="slides" id="slides">{slides}</div>
   <button class="arr l" id="prev" aria-label="สไลด์ก่อนหน้า">‹</button><button class="arr r" id="next" aria-label="สไลด์ถัดไป">›</button>
   <div class="dots" id="dots">{dots}</div>
   <svg class="wave" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C240 0 480 0 720 22S1200 50 1440 18V50H0z" fill="var(--bg)"/></svg>
 </section>
-<section class="tight stance"><div class="wrap center"><div class="eye">OUR MISSION</div><h1>{TAGLINE}</h1><p class="lead2">{STANCE}</p><div class="mis">{''.join(f'<p>{x}</p>' for x in MISSION)}</div></div></section>
+<section class="tight stance"><div class="wrap center"><div class="eye">OUR MISSION</div><h1>{TAGLINE}</h1><p class="brandline" style="margin:-4px 0 14px;font-size:.9rem;opacity:.75">— บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด (SIRABHIWAT GROUP)</p><p class="lead2">{STANCE}</p><div class="mis">{''.join(f'<p>{x}</p>' for x in MISSION)}</div></div></section>
 <section class="alt mf" id="sectors"><div class="wrap center"><div class="eye">WHO WE SERVE</div><h2>คุณดูแลกิจการ เราดูแลระบบน้ำ</h2><p class="sub">เลือกกลุ่มที่ตรงกับคุณ เพื่อดูงานที่เราดูแลให้ได้</p>{sectors()}</div></section>
 <section class="mf" id="symptoms"><div class="wrap center"><div class="eye">COMMON PROBLEMS</div><h2>ปัญหาน้ำที่พบบ่อย</h2><p class="sub">เลือกอาการที่ใกล้เคียงกับหน้างานของคุณ เพื่อดูสาเหตุและแนวทางแก้ไข</p>{symptoms(CORE)}{pull(3,'ระบบน้ำที่ได้รับการดูแลตั้งแต่เริ่มมีอาการ ใช้งานได้ต่อเนื่องและดูแลค่าใช้จ่ายได้ง่ายกว่า เราจึงอยากอยู่กับลูกค้าตั้งแต่วันแรก')}</div></section>
 <section class="alt" id="services"><div class="wrap"><div class="head-row"><div><div class="eye">OUR SERVICES</div><h2>งานหลักของเรา</h2><p class="sub" style="margin-bottom:0">ออกแบบ จัดหา ติดตั้ง และทดสอบ โดยวิศวกรและช่างทีมเดียวกัน</p></div><a class="pill p-ghost" href="services.html">ดูบริการทั้งหมด →</a></div><div class="gap30"></div>{cards(CORE)}</div></section>
@@ -465,7 +483,7 @@ pages['index.html']=('สิราภิวัฒน์ กรุ๊ป | ระ
 {logowall()}
 {band()}''')
 
-pages['about.html']=('เกี่ยวกับเรา | สิราภิวัฒน์ กรุ๊ป ทีมวิศวกรระบบน้ำภาคใต้','รู้จัก บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด ทีมวิศวกรหลายสาขา ผู้บริหาร กลุ่มบริษัท สำนักงานใหญ่สงขลา และสาขาสตูล',
+pages['about.html']=('เกี่ยวกับเรา: ประวัติ ทีมงาน และผู้บริหาร | สิราภิวัฒน์ กรุ๊ป','ประวัติ ทีมวิศวกรหลายสาขา ผู้บริหาร และกลุ่มบริษัทของเรา สำนักงานใหญ่สงขลา และสาขาสตูล',
  banner('ผู้ส่งมอบโอกาส ในการเข้าถึงน้ำ','ทีมวิศวกรและช่างงานระบบน้ำในภาคใต้ สำนักงานใหญ่สงขลา และสาขาสตูล',[('about.html','เกี่ยวกับเรา')],'เกี่ยวกับเรา')+f'''
 <section><div class="wrap about">{collage()}<div><div class="eye">OUR STORY</div><h2>จากท่อสายหลัก ถึงเส้นเลือดฝอยของชุมชน</h2><p class="sub" style="margin-bottom:12px"><b>{STANCE}</b></p>{"".join(f'<p class="sub" style="margin-bottom:12px">{x}</p>' for x in MISSION)}{storyline()}</div></div></section>
 <section class="tight"><div class="wrap">{pull(6,'น้ำขับเคลื่อนทุกกิจการ ตั้งแต่สายการผลิตจนถึงห้องผ่าตัด เราจึงตั้งใจดูแลให้ระบบน้ำทำงานได้ต่อเนื่อง')}</section>
@@ -648,7 +666,7 @@ pages['careers.html']=('ร่วมงาน สมัครงาน ฝึก
 
 typebtn=''.join(f'<label class="opt"><input type="radio" name="t" value="{s["id"]}" required>{ico(s["i"])}<span>{s["short"]}</span></label>' for s in SVC)+f'<label class="opt"><input type="radio" name="t" value="other">{ico("search")}<span>ยังไม่แน่ใจ / อื่น ๆ</span></label>'
 provopt=''.join(f'<option>{p}</option>' for p in PROV)+'<option>จังหวัดอื่น</option>'
-cinfo=''.join(f'<div>{ico(k)}<p><small>{s}</small>{p}</p></div>' for k,s,p in [('phone','โทร',f'<a href="tel:{PHONE1.replace("-","")}">{PHONE1}</a> {WHO1}<br><a href="tel:{PHONE2.replace("-","")}">{PHONE2}</a> {WHO2}'),('mail','อีเมล',f'<a href="mailto:{EMAIL}">{EMAIL}</a>'+(f'<br><a href="{LINEURL}" target="_blank" rel="noopener">LINE: {CT["line"]}</a>' if LINEURL else '')),('pin','สำนักงานใหญ่',f'{HQ}<br><a href="{MAPHQ}" target="_blank" rel="noopener">เปิดแผนที่ →</a>'),('pin','สาขาสตูล',f'{BR}<br><a href="{MAPBR}" target="_blank" rel="noopener">เปิดแผนที่ →</a>')])
+cinfo=''.join(f'<div>{ico(k)}<p><small>{s}</small>{p}</p></div>' for k,s,p in [('phone','โทร',f'<a href="tel:{PHONE1.replace("-","")}">{PHONE1}</a> {WHO1}<br><a href="tel:{PHONE2.replace("-","")}">{PHONE2}</a> {WHO2}'),('mail','อีเมล',f'<a href="mailto:{EMAIL}">{EMAIL}</a>'),('pin','สำนักงานใหญ่',f'{HQ}<br><a href="{MAPHQ}" target="_blank" rel="noopener">เปิดแผนที่ →</a>'),('pin','สาขาสตูล',f'{BR}<br><a href="{MAPBR}" target="_blank" rel="noopener">เปิดแผนที่ →</a>')])
 pages['contact.html']=('ติดต่อ ขอใบเสนอราคา นัดสำรวจหน้างาน | สิราภิวัฒน์ กรุ๊ป',f'ติดต่อ บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด ขอใบเสนอราคาหรือนัดสำรวจหน้างานระบบน้ำ สำนักงานใหญ่สงขลา สาขาสตูล โทร {PHONE1}',
  banner('เล่าปัญหาหน้างาน ให้เราฟัง','ขอใบเสนอราคา นัดสำรวจหน้างาน หรือปรึกษาก่อนก็ได้ ใช้เวลากรอกประมาณ 1 นาที',[('contact.html','ติดต่อ')],'ติดต่อเรา')+f'''
 <section id="quote"><div class="wrap qgrid">

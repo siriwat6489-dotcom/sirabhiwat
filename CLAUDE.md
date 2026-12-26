@@ -8,5 +8,6 @@
 - `src/articles.py`, `src/projects.py` = ตัวอ่าน JSON เหล่านั้น (ต่อท้าย `ART.append(...)` แบบเดิมยังได้ แล้วรัน `python3 -I tools/backoffice.py absorb` ย้ายเข้า JSON)
 - `tools/backoffice.py` + `.github/workflows/backoffice.yml` = รับงานที่อนุมัติจากหลังบ้าน (ไม่ทำงานจนกว่าจะตั้ง `BACKOFFICE_URL`)
 - รูป: `assets/img/` (ยาวสุด 1280px q70-72, ลบ EXIF/GPS, `-card.jpg` = 800x600)
+- รูปตัวอย่างตอนแชร์ลิงก์: `assets/img/og/` สร้างด้วย `python3 tools/ogimg.py <เลขรูป>` เมื่อเปลี่ยนรูปปกหน้าผลงาน/บริการ/บทความ
 - ลิงก์ภายในเขียน `xxx.html` ได้ ระบบแปลงเป็นแบบไม่มี .html ให้เอง; ห้ามลบไฟล์ `CNAME`
 - Deploy: GitHub Pages จาก `main` (merge PR = ขึ้นเว็บจริงใน 1-2 นาที)
