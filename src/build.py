@@ -38,6 +38,8 @@ S={
 def scene(k,label,vb='0 0 240 170',par='xMidYMid slice',extra=''):
     return f'<svg viewBox="{vb}" preserveAspectRatio="{par}" role="img" aria-label="ภาพวาด{html.escape(label)}"{extra}>{S[k]}</svg>'
 PHONE1,PHONE2,EMAIL='061-558-5522','081-145-2613','sirabhiwat.group@gmail.com'
+LINE_URL,LINE_ID='https://lin.ee/YwKJ702','@620zdzrg'
+LINE_SVG='<svg viewBox="0 0 24 24" width="{0}" height="{0}" aria-hidden="true"><path fill="currentColor" d="M12 2.5C6.5 2.5 2 6.1 2 10.6c0 4 3.6 7.4 8.4 8 .3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6.1c1.5-1.6 2.2-3.2 2.2-4.9C22 6.1 17.5 2.5 12 2.5z"/><path fill="#06C755" d="M7.9 12.9H6.1V9.2a.5.5 0 0 0-1 0v4.2c0 .3.2.5.5.5h2.3a.5.5 0 0 0 0-1zm1.9-3.7a.5.5 0 0 0-1 0v4.2a.5.5 0 0 0 1 0zm4.5 0a.5.5 0 0 0-1 0v2.6l-2.1-2.9a.5.5 0 0 0-.9.3v4.2a.5.5 0 0 0 1 0v-2.6l2.1 2.9a.5.5 0 0 0 .9-.3zm3.7 2.6a.5.5 0 0 0 0-1h-1.8v-.6h1.8a.5.5 0 0 0 0-1h-2.3a.5.5 0 0 0-.5.5v4.2c0 .3.2.5.5.5h2.3a.5.5 0 0 0 0-1h-1.8v-.6z"/></svg>'
 HQ='333 หมู่ที่ 11 ต.ท่าช้าง อ.บางกล่ำ จ.สงขลา 90110'
 BR='55/5 หมู่ที่ 2 ต.ทุ่งบุหลัง อ.ทุ่งหว้า จ.สตูล 91120'
 # หมุดบริษัทบน Google Maps (ลิงก์ถาวรแบบ cid ไม่มีวันหมดอายุ แทนลิงก์ย่อตัวเก่า)
@@ -362,8 +364,9 @@ def page(fn,title,desc,body,extra=''):
   </ul></div>
 </div>
 <div class="copy">© 2026 บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด · เลขทะเบียนนิติบุคคล 0905567008327</div></footer>
+<div class="fab" aria-label="ติดต่อเรา"><a class="fab-ln" href="{LINE_URL}" target="_blank" rel="noopener" aria-label="แอดไลน์ {LINE_ID}" data-t="แอดไลน์ {LINE_ID}">{LINE_SVG.format(30)}</a><a class="fab-tel" href="tel:{TEL1}" aria-label="โทร {PHONE1}" data-t="โทร {PHONE1} (คุณโฟล์ค)">{svgi('phone',26)}</a></div>
 <a class="totop" href="#" aria-label="กลับขึ้นด้านบน">↑</a>
-<nav class="mbar" aria-label="ติดต่อด่วน"><a href="tel:{TEL1}">{svgi('phone')}<span>โทร</span></a><a href="mailto:{EMAIL}">{svgi('mail')}<span>อีเมล</span></a><a class="go" href="contact.html#quote">{svgi('doc')}<span>ขอใบเสนอราคา</span></a></nav>
+<nav class="mbar" aria-label="ติดต่อด่วน"><a href="tel:{TEL1}">{svgi('phone')}<span>โทร</span></a><a href="{LINE_URL}" target="_blank" rel="noopener" class="ln">{LINE_SVG.format(18)}<span>LINE</span></a><a class="go" href="contact.html#quote">{svgi('doc')}<span>ขอใบเสนอราคา</span></a></nav>
 <script src="assets/site.js"></script>
 </body>
 </html>'''

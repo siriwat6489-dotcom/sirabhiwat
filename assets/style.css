@@ -717,3 +717,17 @@ form label.consent{display:flex;flex-direction:row}form label.consent input{widt
 /* phrase spans inside article cards and prose flow as normal text */
 .art .tw{display:inline;font:inherit;color:inherit}
 .prose p .tw,.prose li .tw{display:inline}
+
+/* floating contact buttons (LINE + phone), right side on every page */
+.fab{position:fixed;right:18px;bottom:82px;z-index:31;display:flex;flex-direction:column;gap:10px}
+.fab a{position:relative;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;box-shadow:0 6px 16px #0a2d5740;transition:transform .2s}
+.fab a:hover,.fab a:focus-visible{transform:scale(1.07)}
+.fab .fab-ln{background:#06C755}
+.fab .fab-tel{background:var(--pri)}
+.fab a::before{content:attr(data-t);position:absolute;right:64px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#0a2d57;color:#fff;font-size:14px;padding:6px 12px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+.fab a:hover::before,.fab a:focus-visible::before{opacity:1}
+.mbar a.ln{color:#06a447}
+.mbar a.ln svg path:last-child{fill:#fff}
+@media (max-width:760px){.fab{right:12px;bottom:136px;gap:8px}.fab a{width:46px;height:46px}.fab a::before{display:none}}
+html.navopen .fab{display:none}
+@media print{.fab{display:none!important}}
