@@ -290,6 +290,19 @@ def section_of(fn):
     return None
 TEL1=PHONE1.replace('-','')
 
+# รูปตัวอย่างตอนแชร์ลิงก์: หน้าผลงาน/บริการ/บทความใช้รูปของตัวเอง หน้าอื่นใช้ป้ายกลางของบริษัท (รูป 1200x630 สร้างด้วย tools/ogimg.py)
+def ogmeta(fn):
+    w,alt=None,'บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด · '+TAGLINE
+    pj=next((p for p in PROJ if pfile(p)==fn),None); sv=next((s for s in SVC if sfile(s)==fn),None)
+    if pj: w,alt='p/'+pj['cover'],f'{pj["photos"][0][1]} {pj["place"]}'
+    elif sv or fn in ACOV:
+        w=SPHOTO.get(sv['id']) if sv else ACOV[fn]
+        t=next((x for x in WORKS if x[1]==w),None)
+        if t: alt=f'{t[2]} {t[3]}'
+    f='og/'+w.split('/')[-1] if w else 'og/company'
+    size='<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+    if not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','img',f+'.jpg')): f,size=w,''
+    return f'<meta property="og:image" content="{BASE}assets/img/{f}.jpg">{size}<meta property="og:image:alt" content="{html.escape(alt)}">'
 def page(fn,title,desc,body,extra=''):
     sec=section_of(fn)
     items=[]
@@ -314,7 +327,7 @@ def page(fn,title,desc,body,extra=''):
 <meta name="description" content="{desc}">
 {'<meta name="robots" content="noindex,nofollow">' if PREVIEW else ''}<meta name="google-site-verification" content="P0jP9rDKfeSVB78UKyDnP5g7VZnKzLb87TCYhjckV-U" />
 <link rel="canonical" href="{url(fn)}">
-<meta property="og:title" content="{title}"><meta property="og:url" content="{url(fn)}"><meta property="og:locale" content="th_TH"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:site_name" content="สิราภิวัฒน์ กรุ๊ป"><meta property="og:image" content="{BASE}assets/img/work-sungaikolok.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="{title}"><meta property="og:url" content="{url(fn)}"><meta property="og:locale" content="th_TH"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:site_name" content="สิราภิวัฒน์ กรุ๊ป">{ogmeta(fn)}<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(max-width:860px)"><meta name="theme-color" content="#071f3d">
 <link rel="icon" href="assets/img/icon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="assets/img/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
