@@ -1,6 +1,6 @@
 import re
 # Static site generator for Sirabhiwat Group website. Run: python3 build.py <outdir>
-import sys, os, html
+import sys, os, html, base64
 OUT=sys.argv[1]
 BASE=os.environ.get('SITE_BASE','https://sirabhiwatgroup.co.th/')
 PREVIEW=os.environ.get('PREVIEW')=='1'
@@ -114,7 +114,7 @@ SVC=[
   get=['รายการคำนวณอัตราไหลและแรงดันของระบบ','สเปกปั๊ม ท่อ และตู้ควบคุม','ติดตั้ง ทดสอบ และตั้งค่าระบบควบคุม'],
   u=['โรงงาน','อาคารสำนักงาน','หมู่บ้าน','ระบบน้ำดิบ'],
   faq=[('ปั๊มอินเวอร์เตอร์คุ้มไหม?','คุ้มเมื่อความต้องการน้ำขึ้นลงมากในแต่ละวัน เพราะปั๊มลดรอบตามการใช้น้ำจริง แต่ถ้าใช้น้ำคงที่ตลอดเวลา ปั๊มธรรมดาที่เลือกขนาดถูกอาจคุ้มกว่า'),('เปลี่ยนแค่ปั๊มตัวใหม่พอไหม?','ไม่เสมอไป ถ้าต้นเหตุอยู่ที่ท่อเล็กหรือด้านดูดออกแบบไม่ดี เปลี่ยนปั๊มก็ไม่หาย เราจึงตรวจทั้งระบบก่อนแนะนำ')]),
- dict(id='procurement',tt='ท่อ HDPE หาดใหญ่ ขายท่อ อุปกรณ์ เช่าเครื่องเชื่อมท่อ สงขลา',kw='ท่อ HDPE หาดใหญ่ สงขลา ขายท่อและอุปกรณ์ประปา เช่าเครื่องเชื่อมท่อ',i='box',s='supply',h='จำหน่ายสินค้าและให้เช่าเครื่องมือช่าง',short='สินค้าและเช่าเครื่องมือ',
+ dict(id='procurement',tt='ท่อ HDPE หาดใหญ่ ขายท่อ อุปกรณ์ เช่าเครื่องเชื่อมท่อ สงขลา',kw='ขายท่อ HDPE ท่อ PVC ปั๊มน้ำ ท่อร้อยสายไฟ อุปกรณ์ประปา เช่าเครื่องเชื่อมท่อ หาดใหญ่ สงขลา',i='box',s='supply',h='จำหน่ายสินค้าและให้เช่าเครื่องมือช่าง',short='สินค้าและเช่าเครื่องมือ',
   out='วัสดุตรงสเปก ครบในใบเสนอราคาเดียว ส่งถึงหน้างาน',
   p='ท่อ HDPE PVC PPR ท่อร้อยสายไฟ ข้อต่อ วาล์ว ปั๊มน้ำ มาตรวัดน้ำ ถังเก็บน้ำ และเครื่องมือช่าง พร้อมบริการเช่าเครื่องมือ',
   d='จัดหาท่อ ข้อต่อ วาล์ว ปั๊ม และอุปกรณ์ระบบน้ำ ตามสเปกหรือ BOQ ของโครงการ จากผู้ผลิตและผู้จำหน่ายที่เชื่อถือได้ สินค้ามีมาตรฐาน มอก. ตามประเภท พร้อมให้เช่าเครื่องมือช่างและเครื่องเชื่อมท่อสำหรับงานของคุณ ถ้าไม่แน่ใจว่าควรใช้สเปกไหน วิศวกรของเราช่วยเทียบให้ได้',
@@ -169,7 +169,8 @@ _ORDER=['welding','pipe','pump','fire','treatment','mep','cooling','pontoon','co
 SVC=sorted(SVC,key=lambda s:_ORDER.index(s['id']))
 CORE=['welding','pipe','pump','fire','treatment','mep']
 SV={s['id']:s for s in SVC}
-def sfile(s): return f'service-{s["id"]}.html'
+def sfile(s): return 'products.html' if s['id']=='procurement' else f'service-{s["id"]}.html'
+SVCW=[s for s in SVC if s['id']!='procurement']  # บริการจริง ส่วนสินค้าและเช่าเครื่องมืออยู่หน้า products
 
 SEG=[
  dict(id='factory',f='for-factory.html',i='layers',h='โรงงานอุตสาหกรรม',tag='สำหรับโรงงาน',
@@ -280,9 +281,9 @@ ORG={"@context":"https://schema.org","@type":"LocalBusiness","@id":BASE+"#org","
 LD=ldj(ORG)
 WEBSITE=ldj({"@context":"https://schema.org","@type":"WebSite","@id":BASE+"#website","name":"สิราภิวัฒน์ กรุ๊ป","alternateName":["บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","SIRABHIWAT GROUP","Sirabhiwat Group"],"url":BASE,"inLanguage":"th","publisher":{"@id":BASE+"#org"}})
 
-MENU=[('services.html','บริการ',[(sfile(s),s['short']) for s in SVC]),
+MENU=[('services.html','บริการ',[(sfile(s),s['short']) for s in SVCW]),
  ('customers.html','สำหรับลูกค้า',[(g['f'],g['h']) for g in SEG]),
- ('portfolio.html','ผลงาน',[]),('knowledge.html','ความรู้',[('articles.html','บทความ'),('knowledge.html#glossary','ศัพท์ช่างและคำถามที่พบบ่อย')]),('about.html','เกี่ยวกับเรา',[('about.html','เรื่องราวของเรา'),('about.html#board','ทำเนียบผู้บริหาร'),('profile.html','ข้อมูลบริษัท (Company Profile)')]),('careers.html','ร่วมงาน',[]),('contact.html','ติดต่อ',[])]
+ ('products.html','สินค้า',[('products.html#supply','สินค้าที่จำหน่าย'),('products.html#srpe','ท่อ SRPE'),('products.html#hdpe','ท่อ HDPE'),('products.html#rent','เช่าเครื่องมือและเครื่องจักร')]),('portfolio.html','ผลงาน',[]),('knowledge.html','ความรู้',[('articles.html','บทความ'),('knowledge.html#glossary','ศัพท์ช่างและคำถามที่พบบ่อย')]),('about.html','เกี่ยวกับเรา',[('about.html','เรื่องราวของเรา'),('about.html#board','ทำเนียบผู้บริหาร'),('profile.html','ข้อมูลบริษัท (Company Profile)')]),('careers.html','ร่วมงาน',[]),('contact.html','ติดต่อ',[])]
 def section_of(fn):
     if fn.startswith('article'): return 'knowledge.html'
     for h,t,kids in MENU:
@@ -315,7 +316,7 @@ def page(fn,title,desc,body,extra=''):
         else:
             items.append(f'<a class="top{on}" href="{h}"{cur}>{t}</a>')
     nav=''.join(items)
-    fsvc=''.join(f'<li><a href="{sfile(s)}">{s["short"]}</a></li>' for s in SVC)
+    fsvc=''.join(f'<li><a href="{sfile(s)}">{s["short"]}</a></li>' for s in SVCW)
     fseg=''.join(f'<li><a href="{g["f"]}">{g["h"]}</a></li>' for g in SEG)
     ftags=''.join(f'<span>{p}</span>' for p in AREA)
     return f'''<!DOCTYPE html>
@@ -329,7 +330,7 @@ def page(fn,title,desc,body,extra=''):
 <link rel="canonical" href="{url(fn)}">
 <meta property="og:title" content="{title}"><meta property="og:url" content="{url(fn)}"><meta property="og:locale" content="th_TH"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:site_name" content="สิราภิวัฒน์ กรุ๊ป">{ogmeta(fn)}<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(max-width:860px)"><meta name="theme-color" content="#071f3d">
-<link rel="icon" href="assets/img/icon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="assets/img/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="assets/img/icon-96.png" sizes="96x96" type="image/png"><link rel="icon" href="assets/img/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
@@ -352,7 +353,7 @@ def page(fn,title,desc,body,extra=''):
 <footer><div class="wrap fgrid">
   <div><h3>สิราภิวัฒน์ กรุ๊ป</h3><p class="slogan">{TAGLINE}</p><p>บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด วิศวกรรมระบบท่อ ระบบน้ำ ดับเพลิง และงานระบบเครื่องกลไฟฟ้า ในภาคใต้ กลุ่มเดียวกับ หจก.นาลานทักษิณก่อสร้าง และไฮโดร ฮาร์ดแวร์</p><div class="tags" style="margin-top:10px">{ftags}</div></div>
   <div><h3>บริการ</h3><ul>{fsvc}</ul></div>
-  <div><h3>สำหรับลูกค้า</h3><ul>{fseg}<li><a href="service-procurement.html">ท่อ HDPE หาดใหญ่</a></li><li><a href="articles.html">บทความ</a></li><li><a href="knowledge.html">ความรู้ระบบน้ำ</a></li><li><a href="careers.html">ร่วมงานกับเรา</a></li></ul></div>
+  <div><h3>สำหรับลูกค้า</h3><ul>{fseg}<li><a href="products.html">สินค้าและเช่าเครื่องมือ</a></li><li><a href="products.html#hatyai">ท่อ HDPE หาดใหญ่</a></li><li><a href="articles.html">บทความ</a></li><li><a href="knowledge.html">ความรู้ระบบน้ำ</a></li><li><a href="careers.html">ร่วมงานกับเรา</a></li></ul></div>
   <div><h3>ติดต่อ</h3><ul>
     <li><a href="tel:{TEL1}">{PHONE1} ({WHO1})</a></li>
     <li><a href="tel:{PHONE2.replace('-','')}">{PHONE2} ({WHO2})</a></li>
@@ -383,7 +384,7 @@ def cardimg(s):
     t=next((x for x in WORKS if x[1]==w),None) or WIMG['pump']
     return f'<img src="assets/img/{w}-card.jpg" width="800" height="600" loading="lazy" alt="{t[2]} {t[3]} ผลงานบริษัท สิราภิวัฒน์ กรุ๊ป"><span class="cr">{t[3]}</span>'
 def card(s): return f'<article class="sc"><a href="{sfile(s)}" class="cover" aria-label="{s["h"]}"></a><div class="im">{cardimg(s)}{ico(s["i"])}</div><div class="tx"><span class="kick">{s["short"]}</span><h3>{s["out"]}</h3><p>{s["p"]}</p><span class="more-l">ดูรายละเอียด →</span></div></article>'
-def cards(ids=None): return '<div class="cards">'+''.join(card(SV[i]) for i in (ids or [s['id'] for s in SVC]))+'</div>'
+def cards(ids=None): return '<div class="cards">'+''.join(card(SV[i]) for i in (ids or [s['id'] for s in SVCW]))+'</div>'
 def segcards(): return '<div class="segs">'+''.join(f'<a class="seg" href="{g["f"]}">{ico(g["i"])}<span><b>{g["h"]}</b><small>{g["head"]}</small></span><span class="go" aria-hidden="true">→</span></a>' for g in SEG)+'</div>'
 SYMCAT=[('ระบบท่อ','weld',[('welding',0),('pipe',0)]),('ประปาและปั๊มน้ำ','pump',[('pump',0),('pump',1)]),('ระบบดับเพลิง','flame',[('fire',0),('fire',2)]),('น้ำเสียและน้ำทิ้ง','drop',[('treatment',0),('treatment',1)]),('ไฟฟ้าและตู้ควบคุม','bolt',[('mep',0),('mep',2)]),('ทุ่นและท่าเรือ','float',[('pontoon',0),('pontoon',3)])]
 def symptoms(ids=None): return '<div class="symc">'+''.join(f'<div class="sg"><h3>{ico(k)}<span><small>หมวด</small>{c}</span></h3>'+''.join(f'<a href="{sfile(SV[i])}"><span>{SV[i]["sym"][j]}</span><small>ดูทางแก้: {SV[i]["short"]} →</small></a>' for i,j in items)+'</div>' for c,k,items in SYMCAT)+'</div>'
@@ -495,21 +496,21 @@ pages['about.html']=('เกี่ยวกับเรา: ประวัต�
 {group('')}
 {clients('alt')}
 <section class="area"><div class="wrap"><div class="eye">SERVICE AREA</div><h2>พื้นที่ให้บริการ</h2>
-<p>เราให้บริการ {"".join(f'<a href="{sfile(SV[i])}"><b>{SV[i]["h"]}</b></a> ' for i in CORE)}สำหรับโรงงาน โรงพยาบาล โรงไฟฟ้า นิคมอุตสาหกรรม อาคาร และหน่วยงาน พร้อม <a href="service-procurement.html"><b>จำหน่ายสินค้าและให้เช่าเครื่องมือช่าง</b></a> ส่งถึงหน้างาน</p>
+<p>เราให้บริการ {"".join(f'<a href="{sfile(SV[i])}"><b>{SV[i]["h"]}</b></a> ' for i in CORE)}สำหรับโรงงาน โรงพยาบาล โรงไฟฟ้า นิคมอุตสาหกรรม อาคาร และหน่วยงาน พร้อม <a href="products.html"><b>จำหน่ายสินค้าและให้เช่าเครื่องมือช่าง</b></a> ส่งถึงหน้างาน</p>
 <div class="tags">{''.join(f'<span>{p}</span>' for p in AREA)}</div></div></section>
 {band()}''',crumbs_ld([('about.html','เกี่ยวกับเรา')]))
 
 symtable='<div class="tbl"><table><thead><tr><th>ถ้าคุณเจอ</th><th>บริการที่เกี่ยวข้อง</th></tr></thead><tbody>'+''.join(f'<tr><td>{x}</td><td><a href="{sfile(s)}">{s["short"]}</a></td></tr>' for s in SVC for x in s['sym'][:2])+'</tbody></table></div>'
 pages['services.html']=('บริการระบบน้ำครบวงจร | สิราภิวัฒน์ กรุ๊ป','บริการระบบบำบัดน้ำ ระบบน้ำหล่อเย็น ทุ่นลอยน้ำ HDPE เชื่อมท่อ HDPE ระบบปั๊มน้ำ และจัดหาท่อกับอุปกรณ์ระบบน้ำ ในสงขลา สตูล และภาคใต้',
  banner('บริการระบบท่อและระบบน้ำ ตั้งแต่สำรวจจนส่งมอบ','ทุกบริการออกแบบจากผลลัพธ์ที่คุณต้องการ โดยทีมวิศวกรที่ควบคุมงานเองทุกขั้น',[('services.html','บริการ')],'บริการ')+f'''
-<section><div class="wrap">{cards()}</div></section>
+<section><div class="wrap">{cards()}<p class="cnote">มองหาท่อ ปั๊ม อุปกรณ์ หรือเช่าเครื่องมือ ดูที่ <a href="products.html">หน้าสินค้า</a></p></div></section>
 <section class="alt"><div class="wrap"><div class="eye">FIND BY SYMPTOM</div><h2>ไม่แน่ใจว่าต้องใช้บริการไหน?</h2><p class="sub">เริ่มจากอาการที่คุณเห็น แล้วกดดูบริการที่เกี่ยวข้อง</p>{symtable}</div></section>
 <section><div class="wrap center"><div class="eye">HOW WE WORK</div><h2>3 ขั้นตอน จบในทีมเดียว</h2><p class="sub">ทุกบริการใช้ขั้นตอนเดียวกัน คุณรู้ว่าจะได้อะไรในทุกขั้น</p>{steps3()}</div></section>
 {band()}''',crumbs_ld([('services.html','บริการ')]))
 
 HDPE_ROWS=[('PN6','SDR 26','งานแรงดันต่ำ ท่อระบายน้ำที่มีแรงดัน'),('PN8','SDR 21','ท่อจ่ายน้ำแรงดันต่ำถึงปานกลาง'),('PN10','SDR 17','ท่อประปาและท่อจ่ายน้ำทั่วไป'),('PN12.5','SDR 13.6','ท่อส่งน้ำที่แรงดันสูงขึ้น'),('PN16','SDR 11','ท่อส่งน้ำจากปั๊ม ท่อแรงดันสูง'),('PN20','SDR 9','งานแรงดันสูงมาก')]
 HDPE=f'''<section id="hdpe"><div class="wrap two-col"><div><div class="eye">HDPE PIPE</div><h2>ซื้อท่อ HDPE เลือกคลาสไหนดี?</h2><p class="sub">ท่อ HDPE เกรด PE100 แบ่งคลาสตามแรงดันใช้งาน (PN เป็นบาร์ ที่ 20 องศาเซลเซียส) ยิ่ง PN สูง ผนังท่อยิ่งหนา ค่า SDR คือขนาดท่อหารด้วยความหนาผนัง ยิ่ง SDR ต่ำ ท่อยิ่งหนา</p><p class="sub">เลือกคลาสจากแรงดันใช้งานรวมแรงกระแทกของน้ำ ส่งแรงดันและอัตราไหลมา วิศวกรช่วยเลือกให้ได้ ขนาดและคลาสที่จัดหาได้ขึ้นกับสต็อก สอบถามก่อนสั่งได้</p><a class="pill p-pri" href="contact.html?service=procurement#quote">{svgi('doc')}ขอราคาท่อ HDPE</a></div><div class="tbl"><table><thead><tr><th>คลาส (PE100)</th><th>SDR</th><th>งานที่เหมาะ</th></tr></thead><tbody>'''+''.join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{d}</td></tr>' for a,b,d in HDPE_ROWS)+'</tbody></table></div></div></section>'
-SUPPLY=[('ท่อและข้อต่อ','ท่อ HDPE ท่อ PVC ท่อ PPR ท่อเหล็ก ข้อต่อทุกชนิด'),('ท่อร้อยสายไฟ','ท่อ HDPE ท่อ PVC และท่อเหล็กร้อยสาย พร้อมอุปกรณ์'),('ปั๊มน้ำ','ปั๊มอาคาร ปั๊มอุตสาหกรรม ปั๊มจุ่ม และอะไหล่'),('วาล์วและมาตรวัดน้ำ','ประตูน้ำ วาล์วกันกลับ มาตรวัดน้ำ'),('ถังเก็บน้ำและถังบำบัด','ถังเก็บน้ำ ถังบำบัดน้ำเสียสำเร็จรูป'),('อุปกรณ์ประปาและก๊อกน้ำ','ก๊อกน้ำ สปริงเกอร์ อุปกรณ์ประปาทั่วไป'),('อุปกรณ์เหล็กหล่อ','ฝาบ่อ ข้อต่อ และอุปกรณ์เหล็กหล่อ'),('เครื่องมือและอุปกรณ์ช่าง','เครื่องมือช่าง อุปกรณ์เชื่อม และวัสดุสิ้นเปลือง')]
+SUPPLY=[('ท่อและข้อต่อ','ท่อ HDPE ท่อ SRPE ท่อ PVC ท่อ PPR ท่อเหล็ก ข้อต่อทุกชนิด'),('ท่อร้อยสายไฟ','ท่อ HDPE ท่อ PVC และท่อเหล็กร้อยสาย พร้อมอุปกรณ์'),('ปั๊มน้ำ','ปั๊มอาคาร ปั๊มอุตสาหกรรม ปั๊มจุ่ม และอะไหล่'),('วาล์วและมาตรวัดน้ำ','ประตูน้ำ วาล์วกันกลับ มาตรวัดน้ำ'),('ถังเก็บน้ำและถังบำบัด','ถังเก็บน้ำ ถังบำบัดน้ำเสียสำเร็จรูป'),('อุปกรณ์ประปาและก๊อกน้ำ','ก๊อกน้ำ สปริงเกอร์ อุปกรณ์ประปาทั่วไป'),('อุปกรณ์เหล็กหล่อ','ฝาบ่อ ข้อต่อ และอุปกรณ์เหล็กหล่อ'),('เครื่องมือและอุปกรณ์ช่าง','เครื่องมือช่าง อุปกรณ์เชื่อม และวัสดุสิ้นเปลือง')]
 RENT=['เครื่องเชื่อมท่อ HDPE แบบชน (Butt Fusion) พร้อมเครื่องบันทึกข้อมูลการเชื่อม (Data Logger)','เครื่องเชื่อมท่อแบบข้อต่อไฟฟ้า (Electrofusion)','รถขุด (แม็คโคร)','เครื่องมือและเครื่องจักรอื่นตามงาน สอบถามได้']
 SUPPLY_HTML=f'''<section id="supply"><div class="wrap"><div class="eye">PRODUCTS</div><h2>สินค้าที่เราจำหน่าย</h2><p class="sub">ท่อน้ำ ท่อ HDPE ท่อ PVC ท่อร้อยสายไฟ และระบบปั๊มน้ำ ครบในใบเสนอราคาเดียว คัดจากผู้ผลิตและผู้จำหน่ายที่มีมาตรฐาน</p><div class="cats">{''.join(f'<div><b>{a}</b><p>{b}</p></div>' for a,b in SUPPLY)}</div></div></section>
 <section class="alt" id="rent"><div class="wrap two-col"><div><div class="eye">RENTAL</div><h2>เช่าเครื่องมือช่างและเครื่องจักร</h2><p class="sub">สำหรับผู้รับเหมาและเจ้าของงานที่ต้องการเครื่องมือเฉพาะงาน เช่าเป็นรายวันหรือรายโครงการ พร้อมแนะนำการใช้งาน โทรถามรายการที่พร้อมให้เช่าได้เลย</p><a class="pill p-pri" href="contact.html?service=procurement#quote">{svgi('doc')}สอบถามการเช่า</a></div><div><ul class="ticks">{''.join(f'<li>{x}</li>' for x in RENT)}</ul></div></div></section>'''
@@ -530,19 +531,18 @@ def artcard(a): return f'<a class="art" href="{a["f"]}">{artcover(a)}<small>{thd
 def artlist(items,h,alt=''):
     if not items: return ''
     return f'<section class="{alt}"><div class="wrap"><div class="eye">ARTICLES</div><h2>{h}</h2><div class="arts">'+''.join(artcard(a) for a in items)+'</div></div></section>'
-HATYAI=f'''<section class="alt" id="hatyai"><div class="wrap"><div class="eye">HDPE HAT YAI</div><h2>ท่อ HDPE หาดใหญ่ ซื้อท่อ เชื่อม และวางท่อ จบในทีมเดียว</h2><p class="sub">สำนักงานใหญ่ของเราอยู่ ต.ท่าช้าง อ.บางกล่ำ จ.สงขลา ติดกับหาดใหญ่ รับจัดหาท่อ HDPE และข้อต่อตาม BOQ ส่งถึงหน้างานในหาดใหญ่ สงขลา และจังหวัดภาคใต้</p><ul class="ticks"><li><b>ซื้อท่อ</b> · ท่อ HDPE PE100 ข้อต่อ วาล์ว และอุปกรณ์ เสนอราคาแยกรายการ <a href="#hdpe">ดูวิธีเลือกคลาสท่อ</a></li><li><b>เชื่อมและวางท่อ</b> · เชื่อมชนและเชื่อมไฟฟ้า ทดสอบแรงดันก่อนส่งมอบ <a href="service-welding.html">บริการเชื่อมท่อ HDPE</a></li><li><b>เช่าเครื่องเชื่อม</b> · สำหรับช่างและผู้รับเหมาที่ติดตั้งเอง</li><li><b>งานจริงในสงขลา</b> · <a href="project-khlong-ngae.html">วางท่อ HDPE ระบบน้ำดับเพลิง สถานีไฟฟ้าคลองแงะ</a></li></ul><p style="margin-top:18px"><a class="pill p-pri" href="tel:{TEL1}">โทร {PHONE1}</a> &nbsp; <a href="{MAPHQ}" target="_blank" rel="noopener">ดูแผนที่สำนักงาน</a></p></div></section>'''
-for s in SVC:
+for s in SVCW:
     trail=[('services.html','บริการ'),(sfile(s),s['short'])]
     optt='<div class="tbl"><table><thead><tr><th>ทางเลือก</th><th>เหมาะกับ</th><th>ข้อดี</th><th>ข้อควรรู้</th></tr></thead><tbody>'+''.join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td><td>{d}</td></tr>' for a,b,c,d in s['opt'])+'</tbody></table></div>'
     cause=''
     if s['cause']:
         cause=f'<section><div class="wrap"><div class="eye">WHY IT HAPPENS</div><h2>สาเหตุทางวิศวกรรม</h2><p class="sub">อาการเดียวกันเกิดได้จากหลายสาเหตุ วิศวกรจึงตรวจวัดหน้างานก่อนเสนอแนวทางแก้ไข</p><div class="causes">'+''.join(f'<div><h3>{h}</h3><p>{p}</p></div>' for h,p in s['cause'])+'</div></div></section>'
-    rel=[x for x in SVC if x['id']!=s['id']][:3]
+    rel=[x for x in SVCW if x['id']!=s['id']][:3]
     sld=ldj({"@context":"https://schema.org","@type":"Service","name":s['h'],"serviceType":s['short'],"description":s['d'],"url":url(sfile(s)),"provider":{"@id":BASE+"#org","@type":"LocalBusiness","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","telephone":intl(PHONE1)},"areaServed":AREA})
     pages[sfile(s)]=(f'{s.get("tt",s["kw"])} | สิราภิวัฒน์ กรุ๊ป',f'{s["kw"]} โดยทีมวิศวกรในภาคใต้ {s["p"]} โทร {PHONE1}',
      banner(s['kw'],s['d']+' '+AREATXT,trail,s['out'])+f'''
 <section><div class="wrap sd"><div class="sdimg">{photo(WIMG[s["id"]]) if s["id"] in WIMG else scene(s["s"],s["h"],par="xMidYMid meet")}</div><div><div class="eye">COMMON SIGNS</div><h2>อาการที่พบบ่อย</h2><ul class="ticks">{''.join(f"<li>{x}</li>" for x in s["sym"])}</ul><div class="tags" style="margin:0 0 22px">{''.join(f"<span>{x}</span>" for x in s["u"])}</div><a class="pill p-pri" href="contact.html?service={s["id"]}#quote">{svgi("cal")}นัดสำรวจหน้างาน</a></div></div></section>
-{cause}{HATYAI+SUPPLY_HTML+HDPE if s['id']=='procurement' else ''}{'<section class="tight"><div class="wrap"><div class="eye">RECENT WORK</div><h2>ผลงานล่าสุด</h2><ul class="ticks">'+''.join(f'<li><b>{a}</b> · {b}</li>' for a,b in s['recent'])+'</ul><p class="cnote" style="text-align:start">'+CLIENTNOTE+'</p></div></section>' if s.get('recent') else ''}
+{cause}{SUPPLY_HTML+HDPE if s['id']=='procurement' else ''}{'<section class="tight"><div class="wrap"><div class="eye">RECENT WORK</div><h2>ผลงานล่าสุด</h2><ul class="ticks">'+''.join(f'<li><b>{a}</b> · {b}</li>' for a,b in s['recent'])+'</ul><p class="cnote" style="text-align:start">'+CLIENTNOTE+'</p></div></section>' if s.get('recent') else ''}
 <section class="alt"><div class="wrap"><div class="eye">OPTIONS</div><h2>ทางเลือกที่เราพิจารณา</h2><p class="sub">วิศวกรเลือกให้เหมาะกับคุณภาพน้ำ พื้นที่ งบประมาณ และผู้ดูแลระบบของคุณ</p>{optt}</div></section>
 <section><div class="wrap two-col"><div><div class="eye">WHAT YOU GET</div><h2>สิ่งที่คุณได้รับ</h2><ul class="ticks">{''.join(f"<li>{x}</li>" for x in s["get"])}</ul></div><div><div class="eye">HOW WE WORK</div><h2>ขั้นตอน</h2>{steps3()}</div></div></section>
 <section class="alt"><div class="wrap"><div class="eye">FAQ</div><h2>คำถามที่พบบ่อย</h2>{faqblock(s["faq"])}</div></section>
@@ -719,6 +719,25 @@ for a in ART:
 # keep Thai phrases together: each space-separated Thai phrase in headings, hero text and subtitles
 # becomes an inline-block, so a line breaks between phrases, not in the middle of one
 _TH=re.compile('[\u0E00-\u0E7F]')
+_SRPEDIA='<svg viewBox="0 0 640 300" role="img" aria-label="ภาพวาดอธิบายโครงสร้างผนังท่อ SRPE: พอลิเอทิลีนหุ้มเหล็กรูปตัววี" style="width:100%;height:auto;background:#fff;border-radius:14px"><g fill="#1d2733"><rect x="40" y="200" width="560" height="22" rx="4"/>'+''.join(f'<path d="M{x} 204 L{x+34} 90 Q{x+45} 72 {x+56} 90 L{x+90} 204 Z"/>' for x in (60,200,340,480))+'</g><g fill="none" stroke="#c9d3de" stroke-width="7" stroke-linejoin="round">'+'<path d="M50 207 H72 '+' '.join(f'L{x+45} 96 L{x+84} 207 H{x+160}' for x in (60,200,340))+' L525 96 L564 207 H590"/></g><g font-family="Prompt,sans-serif" font-size="18" fill="#0a2d57"><text x="40" y="40">ผนังท่อ: พอลิเอทิลีน (PE)</text><text x="370" y="40">เหล็กเสริมรูปตัววีอยู่ในลอน</text><text x="40" y="262">ด้านในท่อ</text></g><path d="M130 50 L110 195 M450 50 L390 115" stroke="#0e63b8" stroke-width="2"/></svg>'
+_SN=[('300 – 600','SN4, SN6, SN8, SN10, SN12.5, SN16'),('700','SN4, SN6, SN8, SN10'),('800 – 1,000','SN4, SN6, SN8, SN10, SN12.5'),('1,200 – 2,600','SN4, SN6, SN8, SN10'),('2,800 – 3,000','SN4, SN6, SN8')]
+HATYAI=f'''<section class="alt" id="hatyai"><div class="wrap"><div class="eye">HDPE HAT YAI</div><h2>ท่อ HDPE หาดใหญ่ ซื้อท่อ เชื่อม และวางท่อ จบในทีมเดียว</h2><p class="sub">สำนักงานใหญ่ของเราอยู่ ต.ท่าช้าง อ.บางกล่ำ จ.สงขลา ติดกับหาดใหญ่ รับจัดหาท่อ HDPE และข้อต่อตาม BOQ ส่งถึงหน้างานในหาดใหญ่ สงขลา และจังหวัดภาคใต้</p><ul class="ticks"><li><b>ซื้อท่อ</b> · ท่อ HDPE PE100 ข้อต่อ วาล์ว และอุปกรณ์ เสนอราคาแยกรายการ <a href="#hdpe">ดูวิธีเลือกคลาสท่อ</a></li><li><b>เชื่อมและวางท่อ</b> · เชื่อมชนและเชื่อมไฟฟ้า ทดสอบแรงดันก่อนส่งมอบ <a href="service-welding.html">บริการเชื่อมท่อ HDPE</a></li><li><b>เช่าเครื่องเชื่อม</b> · สำหรับช่างและผู้รับเหมาที่ติดตั้งเอง</li><li><b>งานจริงในสงขลา</b> · <a href="project-khlong-ngae.html">วางท่อ HDPE ระบบน้ำดับเพลิง สถานีไฟฟ้าคลองแงะ</a></li></ul><p style="margin-top:18px"><a class="pill p-pri" href="tel:{TEL1}">โทร {PHONE1}</a> &nbsp; <a href="{MAPHQ}" target="_blank" rel="noopener">ดูแผนที่สำนักงาน</a></p></div></section>'''
+_PSV=SV['procurement']
+_PPH=[('p/1556','ท่อประปาและท่อระบายน้ำ','กปภ. สาขาเกาะสมุย'),('p/1366','เครื่องสูบน้ำที่จัดหาใหม่','กฟผ. บางลาง'),('work-sungaikolok-valve','ประตูน้ำบนแนวท่อ HDPE','โรงไฟฟ้าสุไหงโก-ลก')]
+_PHOTOS='<div class="arts">'+''.join(f'<figure class="art"><span class="cov"><img src="assets/img/{w}-card.jpg" width="800" height="600" loading="lazy" alt="{t} งาน{pl} ผลงานบริษัท สิราภิวัฒน์ กรุ๊ป"></span><b>{t}</b><small>จากงาน {pl}</small></figure>' for w,t,pl in _PPH)+'</div>'
+_JUMP=''.join(f'<a class="pill p-ghost" href="#{a}">{t}</a>' for a,t in [('supply','สินค้าทุกหมวด'),('srpe','ท่อ SRPE'),('hdpe','ท่อ HDPE'),('rent','เช่าเครื่องมือ')])
+pages['products.html']=(f'{_PSV["tt"]} | สิราภิวัฒน์ กรุ๊ป',f'ท่อ HDPE หาดใหญ่ สงขลา ซื้อท่อ เชื่อม วางท่อ {_PSV["p"]} โทร {PHONE1}',
+banner('ท่อ HDPE หาดใหญ่ สินค้าและเช่าเครื่องมือ',_PSV['out'],[('products.html','สินค้า')])+f"""
+<section class="tight"><div class="wrap center"><p>{_JUMP}</p></div></section>
+"""+HATYAI+SUPPLY_HTML.split('<section class="alt" id="rent">')[0]+f"""
+<section><div class="wrap">{_PHOTOS}</div></section>
+<section class="alt" id="srpe"><div class="wrap two-col"><div><div class="eye">SRPE PIPE</div><h2>ท่อลอนพอลิเอทิลีนเสริมเหล็ก (SRPE)</h2><p class="sub">ผนังท่อเป็นพอลิเอทิลีน มีเหล็กรูปตัววีเสริมอยู่ในลอน</p><ul class="ticks"><li>ขนาดระบุ 300 ถึง 3,000 มม.</li><li>ความยาวมาตรฐานท่อนละ 6, 12 และ 15 ม.</li><li>มาตรฐานตามเอกสารผู้ผลิต: มอก.2764 และ ASTM F2435-15</li></ul><a class="pill p-pri" href="contact.html?service=procurement#quote">{svgi('doc')}ขอราคาท่อ SRPE</a></div><div>{_SRPEDIA}</div></div></section>
+<section class="alt"><div class="wrap center"><h2>ท่ออ่อนตัวรับน้ำหนักอย่างไร</h2><p class="sub">เมื่อมีน้ำหนักรถหรือดินกดจากด้านบน ท่อลอนจะเปลี่ยนรูปเล็กน้อยแล้วถ่ายแรงออกสู่ดินรอบข้าง ต่างจากท่อคอนกรีตซึ่งเป็นโครงสร้างแข็ง รับแรงที่ตัวท่อและรอยต่อเป็นหลัก ถ้าดินทรุดไม่เท่ากันอาจเกิดรอยร้าวหรือรอยต่อแยกตัว</p></div></section>
+<section><div class="wrap center"><h2>ขนาดและชั้นรับแรงกด (SN)</h2><div class="tbl"><table><thead><tr><th>ขนาดระบุ (มม.)</th><th>ชั้นรับแรงกดที่มีในเอกสาร</th></tr></thead><tbody>{''.join(f'<tr><td><b>{a}</b></td><td>{b}</td></tr>' for a,b in _SN)}</tbody></table></div><p class="cnote">ชั้นและขนาดที่จัดหาได้ สอบถามก่อนสั่ง</p></div></section>
+"""+HDPE+'<section class="alt" id="rent">'+SUPPLY_HTML.split('<section class="alt" id="rent">')[1]+f"""
+<section><div class="wrap center"><h2>คำถามที่พบบ่อย</h2>{faqblock(_PSV['faq'])}</div></section>
+"""+band('ต้องการสินค้าหรือเช่าเครื่องมือ','ส่งรายการหรือ BOQ มาให้เรา ทีมงานจะติดต่อกลับพร้อมใบเสนอราคา'),faq_ld(_PSV['faq']))
+
 def _wrapph(txt):
     parts=re.split(r'(\s+)',txt)
     return ''.join(f'<span class="tw">{x}</span>' if (_TH.search(x) and len(x)>1 and not x.isspace()) else x for x in parts)
@@ -734,9 +753,13 @@ os.makedirs(OUT+'/assets',exist_ok=True)
 for fn,v in pages.items():
     t,d,b=v[:3]; ex=v[3] if len(v)>3 else ''
     open(f'{OUT}/{fn}','w').write(cleanlinks(phrases(page(fn,t,d,b,ex))))
-open(f'{OUT}/assets/favicon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 46"><rect width="46" height="46" rx="12" fill="#0e63b8"/><path d="M14 30c0 4 4 6 9 6s9-2 9-6-4-5-9-6-9-3-9-7 4-6 9-6 9 2 9 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>')
+# old address of the first icon: Google may still hold it, so it serves the real logo too
+_ico=base64.b64encode(open(f'{OUT}/assets/img/icon-192.png','rb').read()).decode()
+open(f'{OUT}/assets/favicon.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><image width="192" height="192" href="data:image/png;base64,{_ico}"/></svg>')
 INDEXNOW_KEY='358bd514668ebe5b58b85f615e818373'
 open(f'{OUT}/{INDEXNOW_KEY}.txt','w').write(INDEXNOW_KEY)
+# ลิงก์เก่า service-procurement ย้ายมาหน้าสินค้า
+open(f'{OUT}/service-procurement.html','w').write(f'<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>ย้ายไปหน้าสินค้า</title><meta http-equiv="refresh" content="0; url=products"><link rel="canonical" href="{url("products.html")}"></head><body><a href="products">ไปหน้าสินค้า</a></body></html>')
 _nf=cleanlinks(page('404.html','ไม่พบหน้านี้ | สิราภิวัฒน์ กรุ๊ป','ไม่พบหน้าที่คุณค้นหา','<section class="sec"><div class="wrap" style="text-align:center;padding:60px 0"><p class="lead"><b>404</b></p><h1>ไม่พบหน้าที่คุณค้นหา</h1><p class="lead">ลิงก์อาจถูกย้ายหรือพิมพ์ผิด ลองเริ่มจากหน้าแรก หรือติดต่อเราโดยตรง</p><p><a class="pill p-pri" href="index.html">กลับหน้าแรก</a> <a class="pill p-ghost" href="contact.html">ติดต่อเรา</a></p></div></section>'))
 _nf=_nf.replace('<head>','<head><base href="/"><meta name="robots" content="noindex">',1)
 if not PREVIEW: open(f'{OUT}/404.html','w').write(_nf)
