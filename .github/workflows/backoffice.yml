@@ -1,0 +1,34 @@
+name: หลังบ้าน
+# นำงานที่เจ้าของอนุมัติในหลังบ้านขึ้นเว็บ ไม่ทำงานจนกว่าจะตั้งตัวแปร BACKOFFICE_URL ใน Settings > Actions > Variables
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write   # ยืนยันตัวกับหลังบ้านด้วยบัตรผ่านชั่วคราวของ GitHub ไม่มีรหัสลับเก็บในรีโป
+concurrency:
+  group: backoffice
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: vars.BACKOFFICE_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - id: run
+        run: |
+          git config user.name 'หลังบ้านเว็บ'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 -I tools/backoffice.py run "$BACKOFFICE_URL"
+        env:
+          BACKOFFICE_URL: ${{ vars.BACKOFFICE_URL }}
+      - name: สั่ง GitHub Pages สร้างเว็บใหม่
+        if: steps.run.outputs.changed == 'true'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}

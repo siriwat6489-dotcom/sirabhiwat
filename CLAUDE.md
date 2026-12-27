@@ -4,7 +4,9 @@
 - ตรวจก่อน commit: `python3 -I tools/audit.py .` (ต้อง 0 errors) GitHub Actions รันซ้ำให้ทุก PR
 - `src/build.py` = ค่าคงที่บริษัท (บรรทัดต้น ๆ: BASE, PHONE, HQ, MAPHQ, FORM_URL), รายการบริการ `SVC`, แม่แบบทุกหน้า, sitemap, llms.txt
   ค้นด้วย `grep -n` ก่อนแล้วอ่านเฉพาะช่วงบรรทัด ไม่ต้องอ่านทั้งไฟล์
-- `src/articles.py` = บทความ (`ART`), `src/projects.py` = หน้าผลงานรายโครงการ (`PROJ`)
+- ข้อความที่แก้บ่อยอยู่ใน `content/*.json`: `projects` (ผลงาน), `articles` (บทความ), `jobs` (ตำแหน่งงาน), `contact` (เบอร์ อีเมล LINE) แก้ที่นี่ ไม่ต้องแตะ Python
+- `src/articles.py`, `src/projects.py` = ตัวอ่าน JSON เหล่านั้น (ต่อท้าย `ART.append(...)` แบบเดิมยังได้ แล้วรัน `python3 -I tools/backoffice.py absorb` ย้ายเข้า JSON)
+- `tools/backoffice.py` + `.github/workflows/backoffice.yml` = รับงานที่อนุมัติจากหลังบ้าน (ไม่ทำงานจนกว่าจะตั้ง `BACKOFFICE_URL`)
 - รูป: `assets/img/` (ยาวสุด 1280px q70-72, ลบ EXIF/GPS, `-card.jpg` = 800x600)
 - รูปตัวอย่างตอนแชร์ลิงก์: `assets/img/og/` สร้างด้วย `python3 tools/ogimg.py <เลขรูป>` เมื่อเปลี่ยนรูปปกหน้าผลงาน/บริการ/บทความ
 - ลิงก์ภายในเขียน `xxx.html` ได้ ระบบแปลงเป็นแบบไม่มี .html ให้เอง; ห้ามลบไฟล์ `CNAME`
