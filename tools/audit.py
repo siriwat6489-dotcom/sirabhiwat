@@ -3,6 +3,7 @@
 import re,os,sys,glob,json
 root=sys.argv[1]; pages=sorted(glob.glob(root+'/*.html'))
 names={os.path.basename(p)[:-5] for p in pages}
+pages=[p for p in pages if 'http-equiv="refresh"' not in open(p,encoding='utf-8').read()]  # หน้าส่งต่อลิงก์เก่า
 issues=[]
 for p in pages:
     s=open(p,encoding='utf-8').read(); n=os.path.basename(p)
