@@ -282,7 +282,7 @@ WEBSITE=ldj({"@context":"https://schema.org","@type":"WebSite","@id":BASE+"#webs
 
 MENU=[('services.html','บริการ',[(sfile(s),s['short']) for s in SVC]),
  ('customers.html','สำหรับลูกค้า',[(g['f'],g['h']) for g in SEG]),
- ('portfolio.html','ผลงาน',[]),('knowledge.html','ความรู้',[('articles.html','บทความ'),('knowledge.html#glossary','ศัพท์ช่างและคำถามที่พบบ่อย')]),('about.html','เกี่ยวกับเรา',[('about.html','เรื่องราวของเรา'),('about.html#board','ทำเนียบผู้บริหาร'),('profile.html','ข้อมูลบริษัท (Company Profile)')]),('careers.html','ร่วมงาน',[]),('contact.html','ติดต่อ',[])]
+ ('products.html','สินค้า',[]),('portfolio.html','ผลงาน',[]),('knowledge.html','ความรู้',[('articles.html','บทความ'),('knowledge.html#glossary','ศัพท์ช่างและคำถามที่พบบ่อย')]),('about.html','เกี่ยวกับเรา',[('about.html','เรื่องราวของเรา'),('about.html#board','ทำเนียบผู้บริหาร'),('profile.html','ข้อมูลบริษัท (Company Profile)')]),('careers.html','ร่วมงาน',[]),('contact.html','ติดต่อ',[])]
 def section_of(fn):
     if fn.startswith('article'): return 'knowledge.html'
     for h,t,kids in MENU:
@@ -718,6 +718,15 @@ for a in ART:
 # keep Thai phrases together: each space-separated Thai phrase in headings, hero text and subtitles
 # becomes an inline-block, so a line breaks between phrases, not in the middle of one
 _TH=re.compile('[\u0E00-\u0E7F]')
+_SRPEDIA='<svg viewBox="0 0 640 300" role="img" aria-label="ภาพวาดอธิบายโครงสร้างผนังท่อ SRPE: พอลิเอทิลีนหุ้มเหล็กรูปตัววี" style="width:100%;height:auto;background:#fff;border-radius:14px"><g fill="#1d2733"><rect x="40" y="200" width="560" height="22" rx="4"/>'+''.join(f'<path d="M{x} 204 L{x+34} 90 Q{x+45} 72 {x+56} 90 L{x+90} 204 Z"/>' for x in (60,200,340,480))+'</g><g fill="none" stroke="#c9d3de" stroke-width="7" stroke-linejoin="round">'+'<path d="M50 207 H72 '+' '.join(f'L{x+45} 96 L{x+84} 207 H{x+160}' for x in (60,200,340))+' L525 96 L564 207 H590"/></g><g font-family="Prompt,sans-serif" font-size="18" fill="#0a2d57"><text x="40" y="40">ผนังท่อ: พอลิเอทิลีน (PE)</text><text x="370" y="40">เหล็กเสริมรูปตัววีอยู่ในลอน</text><text x="40" y="262">ด้านในท่อ</text></g><path d="M130 50 L110 195 M450 50 L390 115" stroke="#0e63b8" stroke-width="2"/></svg>'
+_SN=[('300 – 600','SN4, SN6, SN8, SN10, SN12.5, SN16'),('700','SN4, SN6, SN8, SN10'),('800 – 1,000','SN4, SN6, SN8, SN10, SN12.5'),('1,200 – 2,600','SN4, SN6, SN8, SN10'),('2,800 – 3,000','SN4, SN6, SN8')]
+pages['products.html']=('สินค้า: ท่อลอนพอลิเอทิลีนเสริมเหล็ก SRPE | สิราภิวัฒน์ กรุ๊ป','ท่อลอนพอลิเอทิลีนเสริมเหล็ก (SRPE) ขนาด 300 ถึง 3,000 มม. สอบถามและขอใบเสนอราคาได้ที่สิราภิวัฒน์ กรุ๊ป',
+banner('สินค้า','ท่อและอุปกรณ์ที่สอบถามและขอใบเสนอราคาได้',[('products.html','สินค้า')])+f"""
+<section><div class="wrap two-col"><div><div class="eye">SRPE PIPE</div><h2>ท่อลอนพอลิเอทิลีนเสริมเหล็ก (SRPE)</h2><p class="sub">ผนังท่อเป็นพอลิเอทิลีน มีเหล็กรูปตัววีเสริมอยู่ในลอน</p><ul class="ticks"><li>ขนาดระบุ 300 ถึง 3,000 มม.</li><li>ความยาวมาตรฐานท่อนละ 6, 12 และ 15 ม.</li><li>มาตรฐานตามเอกสารผู้ผลิต: มอก.2764 และ ASTM F2435-15</li></ul><a class="pill p-pri" href="contact.html?service=procurement#quote">{svgi('doc')}ขอราคาท่อ SRPE</a></div><div>{_SRPEDIA}</div></div></section>
+<section class="alt"><div class="wrap center"><h2>ท่ออ่อนตัวรับน้ำหนักอย่างไร</h2><p class="sub">เมื่อมีน้ำหนักรถหรือดินกดจากด้านบน ท่อลอนจะเปลี่ยนรูปเล็กน้อยแล้วถ่ายแรงออกสู่ดินรอบข้าง ต่างจากท่อคอนกรีตซึ่งเป็นโครงสร้างแข็ง รับแรงที่ตัวท่อและรอยต่อเป็นหลัก ถ้าดินทรุดไม่เท่ากันอาจเกิดรอยร้าวหรือรอยต่อแยกตัว</p></div></section>
+<section><div class="wrap center"><h2>ขนาดและชั้นรับแรงกด (SN)</h2><div class="tbl"><table><thead><tr><th>ขนาดระบุ (มม.)</th><th>ชั้นรับแรงกดที่มีในเอกสาร</th></tr></thead><tbody>{''.join(f'<tr><td><b>{a}</b></td><td>{b}</td></tr>' for a,b in _SN)}</tbody></table></div><p class="cnote">ชั้นและขนาดที่จัดหาได้ สอบถามก่อนสั่ง</p></div></section>
+"""+band('ไม่แน่ใจว่าต้องใช้ขนาดหรือชั้นไหน','ส่งแนวท่อ ระดับความลึก และลักษณะการจราจรด้านบนมาให้เรา ทีมงานจะติดต่อกลับ'))
+
 def _wrapph(txt):
     parts=re.split(r'(\s+)',txt)
     return ''.join(f'<span class="tw">{x}</span>' if (_TH.search(x) and len(x)>1 and not x.isspace()) else x for x in parts)
