@@ -52,7 +52,7 @@ BR='55/5 หมู่ที่ 2 ต.ทุ่งบุหลัง อ.ทุ�
 MAPHQ='https://www.google.com/maps?cid=13175214467662830542'
 GEOHQ=(7.0297827,100.4432048)
 MAPBR='https://www.google.com/maps/search/?api=1&amp;query=%E0%B8%97%E0%B8%B8%E0%B9%88%E0%B8%87%E0%B8%9A%E0%B8%B8%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87+%E0%B8%97%E0%B8%B8%E0%B9%88%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B9%89%E0%B8%B2+%E0%B8%AA%E0%B8%95%E0%B8%B9%E0%B8%A5'
-TAGLINE='พัฒนาระบบน้ำ เพื่อการบริโภค การใช้ชีวิต และการเกษตร'
+TAGLINE='ส่งมอบโอกาสให้ผู้คน เข้าถึงระบบน้ำที่ดีขึ้น'
 # ตัวรับข้อมูลฟอร์ม (Google Apps Script web app ของคุณวิน) ว่างไว้ = ใช้อีเมลแบบเดิม
 FORM_URL='https://script.google.com/macros/s/AKfycbxLVanJ1JLT5VDGEvoUTTTzCJWz4azs6bRr24bDJiWCxGhel0d0KKTmPvuOD2QJkb1t/exec'
 CONSENT='<label class="consent"><input type="checkbox" name="consent" value="ยินยอม" required><span>ยินยอมให้ บจก.สิราภิวัฒน์ กรุ๊ป เก็บข้อมูลที่กรอกไว้ เพื่อติดต่อกลับเรื่องนี้เท่านั้น ไม่ส่งต่อให้ผู้อื่น</span></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'
