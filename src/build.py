@@ -1,6 +1,6 @@
 import re
 # Static site generator for Sirabhiwat Group website. Run: python3 build.py <outdir>
-import sys, os, html
+import sys, os, html, base64
 OUT=sys.argv[1]
 BASE=os.environ.get('SITE_BASE','https://sirabhiwatgroup.co.th/')
 PREVIEW=os.environ.get('PREVIEW')=='1'
@@ -329,7 +329,7 @@ def page(fn,title,desc,body,extra=''):
 <link rel="canonical" href="{url(fn)}">
 <meta property="og:title" content="{title}"><meta property="og:url" content="{url(fn)}"><meta property="og:locale" content="th_TH"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:site_name" content="สิราภิวัฒน์ กรุ๊ป">{ogmeta(fn)}<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(max-width:860px)"><meta name="theme-color" content="#071f3d">
-<link rel="icon" href="assets/img/icon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="assets/img/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="assets/img/icon-96.png" sizes="96x96" type="image/png"><link rel="icon" href="assets/img/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
@@ -733,7 +733,9 @@ os.makedirs(OUT+'/assets',exist_ok=True)
 for fn,v in pages.items():
     t,d,b=v[:3]; ex=v[3] if len(v)>3 else ''
     open(f'{OUT}/{fn}','w').write(cleanlinks(phrases(page(fn,t,d,b,ex))))
-open(f'{OUT}/assets/favicon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 46"><rect width="46" height="46" rx="12" fill="#0e63b8"/><path d="M14 30c0 4 4 6 9 6s9-2 9-6-4-5-9-6-9-3-9-7 4-6 9-6 9 2 9 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>')
+# old address of the first icon: Google may still hold it, so it serves the real logo too
+_ico=base64.b64encode(open(f'{OUT}/assets/img/icon-192.png','rb').read()).decode()
+open(f'{OUT}/assets/favicon.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><image width="192" height="192" href="data:image/png;base64,{_ico}"/></svg>')
 INDEXNOW_KEY='358bd514668ebe5b58b85f615e818373'
 open(f'{OUT}/{INDEXNOW_KEY}.txt','w').write(INDEXNOW_KEY)
 _nf=cleanlinks(page('404.html','ไม่พบหน้านี้ | สิราภิวัฒน์ กรุ๊ป','ไม่พบหน้าที่คุณค้นหา','<section class="sec"><div class="wrap" style="text-align:center;padding:60px 0"><p class="lead"><b>404</b></p><h1>ไม่พบหน้าที่คุณค้นหา</h1><p class="lead">ลิงก์อาจถูกย้ายหรือพิมพ์ผิด ลองเริ่มจากหน้าแรก หรือติดต่อเราโดยตรง</p><p><a class="pill p-pri" href="index.html">กลับหน้าแรก</a> <a class="pill p-ghost" href="contact.html">ติดต่อเรา</a></p></div></section>'))
