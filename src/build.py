@@ -114,7 +114,7 @@ SVC=[
   get=['รายการคำนวณอัตราไหลและแรงดันของระบบ','สเปกปั๊ม ท่อ และตู้ควบคุม','ติดตั้ง ทดสอบ และตั้งค่าระบบควบคุม'],
   u=['โรงงาน','อาคารสำนักงาน','หมู่บ้าน','ระบบน้ำดิบ'],
   faq=[('ปั๊มอินเวอร์เตอร์คุ้มไหม?','คุ้มเมื่อความต้องการน้ำขึ้นลงมากในแต่ละวัน เพราะปั๊มลดรอบตามการใช้น้ำจริง แต่ถ้าใช้น้ำคงที่ตลอดเวลา ปั๊มธรรมดาที่เลือกขนาดถูกอาจคุ้มกว่า'),('เปลี่ยนแค่ปั๊มตัวใหม่พอไหม?','ไม่เสมอไป ถ้าต้นเหตุอยู่ที่ท่อเล็กหรือด้านดูดออกแบบไม่ดี เปลี่ยนปั๊มก็ไม่หาย เราจึงตรวจทั้งระบบก่อนแนะนำ')]),
- dict(id='procurement',tt='ขายท่อ HDPE PVC ปั๊มน้ำ เช่าเครื่องเชื่อมท่อ หาดใหญ่ สงขลา',kw='ขายท่อ HDPE ท่อ PVC ปั๊มน้ำ ท่อร้อยสายไฟ อุปกรณ์ประปา เช่าเครื่องเชื่อมท่อ หาดใหญ่ สงขลา',i='box',s='supply',h='จำหน่ายสินค้าและให้เช่าเครื่องมือช่าง',short='สินค้าและเช่าเครื่องมือ',
+ dict(id='procurement',tt='ท่อ HDPE หาดใหญ่ ขายท่อ อุปกรณ์ เช่าเครื่องเชื่อมท่อ สงขลา',kw='ท่อ HDPE หาดใหญ่ สงขลา ขายท่อและอุปกรณ์ประปา เช่าเครื่องเชื่อมท่อ',i='box',s='supply',h='จำหน่ายสินค้าและให้เช่าเครื่องมือช่าง',short='สินค้าและเช่าเครื่องมือ',
   out='วัสดุตรงสเปก ครบในใบเสนอราคาเดียว ส่งถึงหน้างาน',
   p='ท่อ HDPE PVC PPR ท่อร้อยสายไฟ ข้อต่อ วาล์ว ปั๊มน้ำ มาตรวัดน้ำ ถังเก็บน้ำ และเครื่องมือช่าง พร้อมบริการเช่าเครื่องมือ',
   d='จัดหาท่อ ข้อต่อ วาล์ว ปั๊ม และอุปกรณ์ระบบน้ำ ตามสเปกหรือ BOQ ของโครงการ จากผู้ผลิตและผู้จำหน่ายที่เชื่อถือได้ สินค้ามีมาตรฐาน มอก. ตามประเภท พร้อมให้เช่าเครื่องมือช่างและเครื่องเชื่อมท่อสำหรับงานของคุณ ถ้าไม่แน่ใจว่าควรใช้สเปกไหน วิศวกรของเราช่วยเทียบให้ได้',
@@ -123,7 +123,7 @@ SVC=[
   opt=[('ท่อ HDPE','ท่อประปา ท่อน้ำดิบ ท่อฝังดิน และงานในน้ำ','ยืดหยุ่น ไม่เป็นสนิม เชื่อมต่อแบบไม่รั่วได้','ต้องใช้เครื่องเชื่อมเฉพาะ'),('ท่อ PVC','ระบายน้ำ และประปาในอาคาร','ราคาประหยัด หาง่าย','ไม่ทนแดดและแรงกระแทกเท่า HDPE'),('ท่อ PPR','น้ำร้อนและน้ำเย็นในอาคาร','ทนความร้อน ต่อด้วยความร้อนไม่รั่ว','ไม่เหมาะกับท่อขนาดใหญ่'),('ท่อเหล็ก','งานที่ต้องการความแข็งแรงทางกล','แข็งแรง รับแรงภายนอกได้ดี','เป็นสนิมได้ ต้องเคลือบป้องกัน')],
   get=['ใบเสนอราคาแยกรายการตาม BOQ','ข้อมูลสเปกสินค้า สำหรับยื่นอนุมัติวัสดุ','จัดส่งถึงหน้างาน'],
   u=['ผู้รับเหมา','หน่วยงานราชการ','โรงงาน'],
-  faq=[('ช่วยเทียบสเปกให้ได้ไหม ถ้าไม่แน่ใจ?','ได้ ส่ง BOQ หรือรายละเอียดงานมา วิศวกรจะดูว่าชนิดท่อ คลาสแรงดัน และอุปกรณ์เหมาะกับงานหรือไม่ ก่อนเสนอราคา'),('ท่อ HDPE ราคาเท่าไหร่?','ขึ้นกับขนาดท่อ คลาสแรงดัน (PN) จำนวน และระยะส่งของ ส่งรายการหรือ BOQ มา เราจะเสนอราคาแยกรายการให้เทียบได้ทีละรายการ'),('ส่งของถึงหน้างานไหม?','จัดส่งถึงหน้างานได้ แจ้งตำแหน่งโครงการและช่วงเวลาที่ต้องการรับของตอนขอใบเสนอราคา')])]
+  faq=[('ช่วยเทียบสเปกให้ได้ไหม ถ้าไม่แน่ใจ?','ได้ ส่ง BOQ หรือรายละเอียดงานมา วิศวกรจะดูว่าชนิดท่อ คลาสแรงดัน และอุปกรณ์เหมาะกับงานหรือไม่ ก่อนเสนอราคา'),('ซื้อท่อ HDPE แถวหาดใหญ่ ติดต่อที่ไหน?','สำนักงานใหญ่ของเราอยู่ ต.ท่าช้าง อ.บางกล่ำ จ.สงขลา ติดกับหาดใหญ่ โทรหรือส่งรายการท่อมาขอใบเสนอราคาได้ ถ้าต้องการให้เชื่อมหรือวางท่อด้วย แจ้งพร้อมกันได้เลย'),('ท่อ HDPE ราคาเท่าไหร่?','ขึ้นกับขนาดท่อ คลาสแรงดัน (PN) จำนวน และระยะส่งของ ส่งรายการหรือ BOQ มา เราจะเสนอราคาแยกรายการให้เทียบได้ทีละรายการ'),('ส่งของถึงหน้างานไหม?','จัดส่งถึงหน้างานได้ แจ้งตำแหน่งโครงการและช่วงเวลาที่ต้องการรับของตอนขอใบเสนอราคา')])]
 SVC+=[
  dict(id='pipe',tt='รับเดินท่อ PPR PVC ท่อเหล็ก สแตนเลส หาดใหญ่ สงขลา',kw='รับเดินท่อ PPR PVC ท่อเหล็ก ท่อสแตนเลส โรงงาน โรงพยาบาล หาดใหญ่ สงขลา',i='layers',s='weld',h='งานระบบท่อ PPR PVC เหล็ก และสแตนเลส',short='ท่อ PPR PVC เหล็ก สแตนเลส',
   out='เลือกวัสดุท่อให้ตรงกับน้ำ อุณหภูมิ และแรงดันของงาน',
@@ -352,7 +352,7 @@ def page(fn,title,desc,body,extra=''):
 <footer><div class="wrap fgrid">
   <div><h3>สิราภิวัฒน์ กรุ๊ป</h3><p class="slogan">{TAGLINE}</p><p>บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด วิศวกรรมระบบท่อ ระบบน้ำ ดับเพลิง และงานระบบเครื่องกลไฟฟ้า ในภาคใต้ กลุ่มเดียวกับ หจก.นาลานทักษิณก่อสร้าง และไฮโดร ฮาร์ดแวร์</p><div class="tags" style="margin-top:10px">{ftags}</div></div>
   <div><h3>บริการ</h3><ul>{fsvc}</ul></div>
-  <div><h3>สำหรับลูกค้า</h3><ul>{fseg}<li><a href="articles.html">บทความ</a></li><li><a href="knowledge.html">ความรู้ระบบน้ำ</a></li><li><a href="careers.html">ร่วมงานกับเรา</a></li></ul></div>
+  <div><h3>สำหรับลูกค้า</h3><ul>{fseg}<li><a href="service-procurement.html">ท่อ HDPE หาดใหญ่</a></li><li><a href="articles.html">บทความ</a></li><li><a href="knowledge.html">ความรู้ระบบน้ำ</a></li><li><a href="careers.html">ร่วมงานกับเรา</a></li></ul></div>
   <div><h3>ติดต่อ</h3><ul>
     <li><a href="tel:{TEL1}">{PHONE1} ({WHO1})</a></li>
     <li><a href="tel:{PHONE2.replace('-','')}">{PHONE2} ({WHO2})</a></li>
@@ -530,6 +530,7 @@ def artcard(a): return f'<a class="art" href="{a["f"]}">{artcover(a)}<small>{thd
 def artlist(items,h,alt=''):
     if not items: return ''
     return f'<section class="{alt}"><div class="wrap"><div class="eye">ARTICLES</div><h2>{h}</h2><div class="arts">'+''.join(artcard(a) for a in items)+'</div></div></section>'
+HATYAI=f'''<section class="alt" id="hatyai"><div class="wrap"><div class="eye">HDPE HAT YAI</div><h2>ท่อ HDPE หาดใหญ่ ซื้อท่อ เชื่อม และวางท่อ จบในทีมเดียว</h2><p class="sub">สำนักงานใหญ่ของเราอยู่ ต.ท่าช้าง อ.บางกล่ำ จ.สงขลา ติดกับหาดใหญ่ รับจัดหาท่อ HDPE และข้อต่อตาม BOQ ส่งถึงหน้างานในหาดใหญ่ สงขลา และจังหวัดภาคใต้</p><ul class="ticks"><li><b>ซื้อท่อ</b> · ท่อ HDPE PE100 ข้อต่อ วาล์ว และอุปกรณ์ เสนอราคาแยกรายการ <a href="#hdpe">ดูวิธีเลือกคลาสท่อ</a></li><li><b>เชื่อมและวางท่อ</b> · เชื่อมชนและเชื่อมไฟฟ้า ทดสอบแรงดันก่อนส่งมอบ <a href="service-welding.html">บริการเชื่อมท่อ HDPE</a></li><li><b>เช่าเครื่องเชื่อม</b> · สำหรับช่างและผู้รับเหมาที่ติดตั้งเอง</li><li><b>งานจริงในสงขลา</b> · <a href="project-khlong-ngae.html">วางท่อ HDPE ระบบน้ำดับเพลิง สถานีไฟฟ้าคลองแงะ</a></li></ul><p style="margin-top:18px"><a class="pill p-pri" href="tel:{TEL1}">โทร {PHONE1}</a> &nbsp; <a href="{MAPHQ}" target="_blank" rel="noopener">ดูแผนที่สำนักงาน</a></p></div></section>'''
 for s in SVC:
     trail=[('services.html','บริการ'),(sfile(s),s['short'])]
     optt='<div class="tbl"><table><thead><tr><th>ทางเลือก</th><th>เหมาะกับ</th><th>ข้อดี</th><th>ข้อควรรู้</th></tr></thead><tbody>'+''.join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td><td>{d}</td></tr>' for a,b,c,d in s['opt'])+'</tbody></table></div>'
@@ -541,7 +542,7 @@ for s in SVC:
     pages[sfile(s)]=(f'{s.get("tt",s["kw"])} | สิราภิวัฒน์ กรุ๊ป',f'{s["kw"]} โดยทีมวิศวกรในภาคใต้ {s["p"]} โทร {PHONE1}',
      banner(s['kw'],s['d']+' '+AREATXT,trail,s['out'])+f'''
 <section><div class="wrap sd"><div class="sdimg">{photo(WIMG[s["id"]]) if s["id"] in WIMG else scene(s["s"],s["h"],par="xMidYMid meet")}</div><div><div class="eye">COMMON SIGNS</div><h2>อาการที่พบบ่อย</h2><ul class="ticks">{''.join(f"<li>{x}</li>" for x in s["sym"])}</ul><div class="tags" style="margin:0 0 22px">{''.join(f"<span>{x}</span>" for x in s["u"])}</div><a class="pill p-pri" href="contact.html?service={s["id"]}#quote">{svgi("cal")}นัดสำรวจหน้างาน</a></div></div></section>
-{cause}{SUPPLY_HTML+HDPE if s['id']=='procurement' else ''}{'<section class="tight"><div class="wrap"><div class="eye">RECENT WORK</div><h2>ผลงานล่าสุด</h2><ul class="ticks">'+''.join(f'<li><b>{a}</b> · {b}</li>' for a,b in s['recent'])+'</ul><p class="cnote" style="text-align:start">'+CLIENTNOTE+'</p></div></section>' if s.get('recent') else ''}
+{cause}{HATYAI+SUPPLY_HTML+HDPE if s['id']=='procurement' else ''}{'<section class="tight"><div class="wrap"><div class="eye">RECENT WORK</div><h2>ผลงานล่าสุด</h2><ul class="ticks">'+''.join(f'<li><b>{a}</b> · {b}</li>' for a,b in s['recent'])+'</ul><p class="cnote" style="text-align:start">'+CLIENTNOTE+'</p></div></section>' if s.get('recent') else ''}
 <section class="alt"><div class="wrap"><div class="eye">OPTIONS</div><h2>ทางเลือกที่เราพิจารณา</h2><p class="sub">วิศวกรเลือกให้เหมาะกับคุณภาพน้ำ พื้นที่ งบประมาณ และผู้ดูแลระบบของคุณ</p>{optt}</div></section>
 <section><div class="wrap two-col"><div><div class="eye">WHAT YOU GET</div><h2>สิ่งที่คุณได้รับ</h2><ul class="ticks">{''.join(f"<li>{x}</li>" for x in s["get"])}</ul></div><div><div class="eye">HOW WE WORK</div><h2>ขั้นตอน</h2>{steps3()}</div></div></section>
 <section class="alt"><div class="wrap"><div class="eye">FAQ</div><h2>คำถามที่พบบ่อย</h2>{faqblock(s["faq"])}</div></section>
