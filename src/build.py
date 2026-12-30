@@ -465,23 +465,27 @@ dots=''.join(f'<button aria-label="ไปสไลด์ {n+1}"></button>' for n
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'projects.py'),encoding='utf-8').read())
 pages={}
+def ownerlist(): return '<div class="owners">'+''.join(f'<a class="own" href="project-{p["id"]}.html"><img src="assets/img/p/{p["cover"]}-card.jpg" width="800" height="600" loading="lazy" alt="{p["short"]}"><div><small>เจ้าของโครงการ</small><b>{p["client"]}</b><span>{p["short"]}</span><em>จ.{p["prov"]} · {p["period"]}</em></div></a>' for p in PROJ)+'</div>'
 pages['index.html']=('บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด | ระบบท่อ ประปา ดับเพลิง บำบัดน้ำเสีย ภาคใต้','บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด วิศวกรรมระบบท่อและระบบน้ำในภาคใต้ รับวางท่อ HDPE PPR PVC ประปาและปั๊มน้ำ ระบบดับเพลิง บำบัดน้ำเสีย และงานเครื่องกลไฟฟ้า สงขลา สตูล',f'''
+<section class="hometop"><div class="wrap"><div class="eye">สินค้าและบริการ</div><h1>รับเชื่อมและวางท่อ HDPE งานระบบน้ำ และจำหน่ายท่อพร้อมอุปกรณ์</h1><p class="sub">สำหรับฝ่ายจัดซื้อภาคเอกชนและหน่วยงานราชการในภาคใต้ ส่งแบบหรือรายการวัสดุมาเพื่อขอใบเสนอราคาได้</p><div class="cta"><a class="pill p-pri" href="contact.html#quote">{svgi('doc')}ขอใบเสนอราคา</a><a class="pill p-ghost" href="#projects">ดูผลงานและเจ้าของโครงการ ↓</a></div></div></section>
+<section class="alt" id="services"><div class="wrap"><div class="head-row"><div><h2>บริการของเรา</h2></div><a class="pill p-ghost" href="services.html">ดูบริการทั้งหมด →</a></div><div class="gap30"></div>{cards(CORE)}</div></section>
+<!--SUPPLY-->
+<section id="projects"><div class="wrap"><h2>ผลงานและหน่วยงานเจ้าของโครงการ</h2><p class="sub">กดที่โครงการเพื่อดูภาพและขั้นตอนงาน</p>{ownerlist()}<div class="more"><a class="pill p-pri" href="portfolio.html">ดูผลงานทั้งหมด →</a></div></div></section>
+{logowall()}
+<section id="quote-gov"><div class="wrap"><div class="gov"><div><h2>สำหรับช่างและพัสดุหน่วยงาน: สืบราคาเพื่อตั้งงบประมาณ</h2><p>ส่งแบบ ปริมาณงาน สถานที่ และวันที่ต้องใช้ใบเสนอราคา ทางอีเมลหรือฟอร์ม</p><div class="cta"><a class="pill p-pri" href="contact.html#quote">{svgi('doc')}ขอใบเสนอราคา</a><a class="pill p-ghost" href="profile.html">ข้อมูลบริษัท</a></div></div><dl><dt>ชื่อนิติบุคคล</dt><dd>บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด</dd><dt>เลขทะเบียน</dt><dd>0905567008327</dd><dt>สำนักงานใหญ่</dt><dd>{HQ}</dd><dt>อีเมล</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd><dt>โทร</dt><dd><a href="tel:{TEL1}">{PHONE1}</a> ({WHO1})</dd></dl></div></div></section>
 <section class="hero" style="padding:0" aria-label="แบนเนอร์">
   <div class="slides" id="slides">{slides}</div>
   <button class="arr l" id="prev" aria-label="สไลด์ก่อนหน้า">‹</button><button class="arr r" id="next" aria-label="สไลด์ถัดไป">›</button>
   <div class="dots" id="dots">{dots}</div>
   <svg class="wave" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C240 0 480 0 720 22S1200 50 1440 18V50H0z" fill="var(--bg)"/></svg>
 </section>
-<section class="tight stance"><div class="wrap center"><div class="eye">OUR MISSION</div><h1>{TAGLINE}</h1><p class="brandline" style="margin:-4px 0 14px;font-size:.9rem;opacity:.75">— บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด (SIRABHIWAT GROUP)</p><p class="lead2">{STANCE}</p><div class="mis">{''.join(f'<p>{x}</p>' for x in MISSION)}</div></div></section>
+<section class="tight stance"><div class="wrap center"><div class="eye">OUR MISSION</div><h2>{TAGLINE}</h2><p class="brandline" style="margin:-4px 0 14px;font-size:.9rem;opacity:.75">— บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด (SIRABHIWAT GROUP)</p><p class="lead2">{STANCE}</p><div class="mis">{''.join(f'<p>{x}</p>' for x in MISSION)}</div></div></section>
 <section class="alt mf" id="sectors"><div class="wrap center"><div class="eye">WHO WE SERVE</div><h2>คุณดูแลกิจการ เราดูแลระบบน้ำ</h2><p class="sub">เลือกกลุ่มที่ตรงกับคุณ เพื่อดูงานที่เราดูแลให้ได้</p>{sectors()}</div></section>
 <section class="mf" id="symptoms"><div class="wrap center"><div class="eye">COMMON PROBLEMS</div><h2>ปัญหาน้ำที่พบบ่อย</h2><p class="sub">เลือกอาการที่ใกล้เคียงกับหน้างานของคุณ เพื่อดูสาเหตุและแนวทางแก้ไข</p>{symptoms(CORE)}{pull(3,'ระบบน้ำที่ได้รับการดูแลตั้งแต่เริ่มมีอาการ ใช้งานได้ต่อเนื่องและดูแลค่าใช้จ่ายได้ง่ายกว่า เราจึงอยากอยู่กับลูกค้าตั้งแต่วันแรก')}</div></section>
-<section class="alt" id="services"><div class="wrap"><div class="head-row"><div><div class="eye">OUR SERVICES</div><h2>งานหลักของเรา</h2><p class="sub" style="margin-bottom:0">ออกแบบ จัดหา ติดตั้ง และทดสอบ โดยวิศวกรและช่างทีมเดียวกัน</p></div><a class="pill p-ghost" href="services.html">ดูบริการทั้งหมด →</a></div><div class="gap30"></div>{cards(CORE)}</div></section>
 <section class="mf" id="steps"><div class="wrap center"><div class="eye">HOW WE WORK</div><h2>3 ขั้นตอน จบในทีมเดียว</h2><p class="sub">คุณรู้ว่าจะได้อะไรในทุกขั้น และคุยกับทีมเดียวตั้งแต่ต้นจนจบ</p>{steps3()}<div class="more"><a class="pill p-pri" href="contact.html#quote">{svgi('cal')}เริ่มขั้นที่ 1: นัดสำรวจหน้างาน</a></div></div></section>
 {why()}
 <section class="mf" id="aboutus"><div class="wrap about">{collage()}<div><div class="eye">ABOUT US</div><h2>ทีมวิศวกรระบบน้ำ ในพื้นที่ภาคใต้</h2><p class="sub" style="margin-bottom:0">{ABOUT_TXT}</p>{feat()}<p style="margin-top:26px"><a class="pill p-pri" href="about.html">รู้จักเรามากขึ้น →</a></p></div></div></section>
 {group('alt mf')}
-<section id="projects"><div class="wrap center"><div class="eye">OUR PROJECTS</div><h2>ผลงานล่าสุด</h2><p class="sub">กดที่โครงการเพื่อดูภาพและขั้นตอนงาน</p>{proof()}{pjcards(["khlong-ngae","sungai-kolok","bang-lang"])}<div class="more"><a class="pill p-pri" href="portfolio.html">ดูผลงานทั้งหมด →</a></div></div></section>
-{logowall()}
 {band()}''')
 
 pages['about.html']=('เกี่ยวกับเรา: ประวัติ ทีมงาน และผู้บริหาร | สิราภิวัฒน์ กรุ๊ป','ประวัติ ทีมวิศวกรหลายสาขา ผู้บริหาร และกลุ่มบริษัทของเรา สำนักงานใหญ่สงขลา และสาขาสตูล',
@@ -514,6 +518,8 @@ SUPPLY=[('ท่อและข้อต่อ','ท่อ HDPE ท่อ SRPE �
 RENT=['เครื่องเชื่อมท่อ HDPE แบบชน (Butt Fusion) พร้อมเครื่องบันทึกข้อมูลการเชื่อม (Data Logger)','เครื่องเชื่อมท่อแบบข้อต่อไฟฟ้า (Electrofusion)','รถขุด (แม็คโคร)','เครื่องมือและเครื่องจักรอื่นตามงาน สอบถามได้']
 SUPPLY_HTML=f'''<section id="supply"><div class="wrap"><div class="eye">PRODUCTS</div><h2>สินค้าที่เราจำหน่าย</h2><p class="sub">ท่อน้ำ ท่อ HDPE ท่อ PVC ท่อร้อยสายไฟ และระบบปั๊มน้ำ ครบในใบเสนอราคาเดียว คัดจากผู้ผลิตและผู้จำหน่ายที่มีมาตรฐาน</p><div class="cats">{''.join(f'<div><b>{a}</b><p>{b}</p></div>' for a,b in SUPPLY)}</div></div></section>
 <section class="alt" id="rent"><div class="wrap two-col"><div><div class="eye">RENTAL</div><h2>เช่าเครื่องมือช่างและเครื่องจักร</h2><p class="sub">สำหรับผู้รับเหมาและเจ้าของงานที่ต้องการเครื่องมือเฉพาะงาน เช่าเป็นรายวันหรือรายโครงการ พร้อมแนะนำการใช้งาน โทรถามรายการที่พร้อมให้เช่าได้เลย</p><a class="pill p-pri" href="contact.html?service=procurement#quote">{svgi('doc')}สอบถามการเช่า</a></div><div><ul class="ticks">{''.join(f'<li>{x}</li>' for x in RENT)}</ul></div></div></section>'''
+HOMESUP='<section id="goods"><div class="wrap"><h2>สินค้าที่จำหน่าย</h2><div class="goods">'+''.join(f'<a href="products.html#supply"><b>{a}</b><span>{b}</span></a>' for a,b in SUPPLY)+'</div><p class="cnote">มี<a href="products.html#srpe">ท่อ SRPE</a> และ<a href="products.html">เครื่องมือให้เช่า</a> ดูรายละเอียดที่หน้าสินค้า</p></div></section>'
+pages['index.html']=(*pages['index.html'][:2],pages['index.html'][2].replace('<!--SUPPLY-->',HOMESUP),*pages['index.html'][3:])
 import datetime as _dt
 TODAY_ISO=_dt.date.today().isoformat()
 def thdate(d):
