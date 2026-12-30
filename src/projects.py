@@ -5,7 +5,9 @@
 # ข้อมูลอยู่ใน content/projects.json (แก้ที่ไฟล์นั้น หรือแก้ผ่านหลังบ้าน) hide=true ซ่อนจากเว็บ
 import json as _json,os as _os
 _C=_os.path.join(_os.path.dirname(_os.path.abspath(globals().get('__file__','src/_'))),'..','content')
-PROJ=[p for p in _json.load(open(_os.path.join(_C,'projects.json'),encoding='utf-8')) if not p.get('hide')]
+_ALL=_json.load(open(_os.path.join(_C,'projects.json'),encoding='utf-8'))
+PROJ=[p for p in _ALL if not p.get('hide')]
+HIDDEN=[p['id'] for p in _ALL if p.get('hide')]
 PJ={p['id']:p for p in PROJ}
 def pfile(p): return f'project-{p["id"]}.html'
 def pjfig(n,cap,place,cls='pc'):
