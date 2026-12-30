@@ -48,6 +48,17 @@ if(f){
   mail()});
  $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('cp').textContent='คัดลอกแล้ว'}catch(err){$('cp').textContent='คัดลอกไม่ได้ กรุณาเลือกข้อความด้านบนเอง'}});
  show(0,false);
+ // รายการขอราคาจากหน้าสินค้า (assets/products.js): เติมลงช่องรายละเอียดให้ ลูกค้าแก้ได้ก่อนส่ง
+ if(sv==='procurement'){
+  let l=[];try{l=JSON.parse(localStorage.getItem('sbq'))||[]}catch(e){}
+  const d=$('d');
+  if(l.length&&!d.value.trim()){
+   d.value='ขอราคาสินค้า\n'+l.map((o,i)=>`${i+1}. ${o.n}${o.s?' '+o.s:''}${o.q?' จำนวน '+o.q:''}`).join('\n');d.rows=Math.min(12,l.length+2);
+   const n=[...f.querySelectorAll('input[name=need]')].find(o=>o.value==='ขอใบเสนอราคา');if(n)n.checked=true;
+   const p=document.createElement('p');p.className='pd-note';p.textContent=`แนบรายการสินค้า ${l.length} รายการแล้ว ดูหรือแก้ได้ในช่องด้านล่าง`;f.prepend(p);show(1,false);
+   new MutationObserver(()=>{if(!$('sent').hidden){p.remove();try{localStorage.removeItem('sbq')}catch(e){}}}).observe($('sent'),{attributes:true,attributeFilter:['hidden']});
+  }
+ }
 }
 // apply form
 const ap=$('ap');

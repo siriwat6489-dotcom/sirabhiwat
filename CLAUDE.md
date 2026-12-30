@@ -5,6 +5,7 @@
 - `src/build.py` = ค่าคงที่บริษัท (บรรทัดต้น ๆ: BASE, PHONE, HQ, MAPHQ, FORM_URL), รายการบริการ `SVC`, แม่แบบทุกหน้า, sitemap, llms.txt
   ค้นด้วย `grep -n` ก่อนแล้วอ่านเฉพาะช่วงบรรทัด ไม่ต้องอ่านทั้งไฟล์
 - ข้อความที่แก้บ่อยอยู่ใน `content/*.json`: `projects` (ผลงาน), `articles` (บทความ), `jobs` (ตำแหน่งงาน), `contact` (เบอร์ อีเมล LINE) แก้ที่นี่ ไม่ต้องแตะ Python
+- สินค้า: แก้ที่ `content/products.json` (หมวด > สินค้า > มาตรฐาน/ขนาด, `hide:true` = ซ่อน) ได้หน้า `products` และ `product-<หมวด>` เอง; `src/products.py` = แม่แบบ, `src/prodart.py` = ภาพวาด, `assets/products.js` = ค้นหาและรายการขอราคา (ส่งต่อเข้าฟอร์มติดต่อ); ห้ามใส่ราคา ชื่อร้าน ชื่อผู้ผลิต
 - `src/articles.py`, `src/projects.py` = ตัวอ่าน JSON เหล่านั้น (ต่อท้าย `ART.append(...)` แบบเดิมยังได้ แล้วรัน `python3 -I tools/backoffice.py absorb` ย้ายเข้า JSON)
 - `tools/backoffice.py` + `.github/workflows/backoffice.yml` = รับงานที่อนุมัติจากหลังบ้าน (ไม่ทำงานจนกว่าจะตั้ง `BACKOFFICE_URL`)
 - รูป: `assets/img/` (ยาวสุด 1280px q70-72, ลบ EXIF/GPS, `-card.jpg` = 800x600)
