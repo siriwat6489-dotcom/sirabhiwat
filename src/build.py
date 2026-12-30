@@ -378,13 +378,15 @@ def banner(title,sub,trail,eye=''):
 <svg class="wave" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C240 0 480 0 720 22S1200 50 1440 18V50H0z" fill="var(--bg)"/></svg></section>'''
 
 SPHOTO={'welding':'p/1161','pipe':'p/0560','pump':'p/1473','fire':'p/1516','mep':'p/0409','cooling':'p/1695','pontoon':'p/0421','construction':'p/pea1','procurement':'p/1366'}
+# รูปบนการ์ดบริการ: ใช้คนละรูปกับรูปปกโครงการ หน้าแรกจะได้ไม่มีรูปซ้ำ
+CPHOTO={'welding':'p/0162','pipe':'p/1115','pump':'p/0059','fire':'p/1516','mep':'p/0177','cooling':'p/0903','pontoon':'p/0416','construction':'p/pea2'}
 def cardimg(s):
-    w=SPHOTO.get(s['id'])
-    if not w: return scene(s["s"],s["h"])
-    t=next((x for x in WORKS if x[1]==w),None) or WIMG['pump']
-    p=projof(w)
-    return plink(w,f'<img src="assets/img/{w}-card.jpg" width="800" height="600" loading="lazy" alt="{t[2]} {t[3]} ผลงานบริษัท สิราภิวัฒน์ กรุ๊ป"><span class="cr">{t[3]}{" · ดูโครงการ →" if p else ""}</span>')
-def card(s): return f'<article class="sc"><a href="{sfile(s)}" class="cover" aria-label="{s["h"]}"></a><div class="im">{cardimg(s)}{ico(s["i"])}</div><div class="tx"><h3>{s["short"]}</h3><p>{s["p"]}</p><span class="more-l">ดูรายละเอียด →</span></div></article>'
+    w=CPHOTO.get(s['id']) or SPHOTO.get(s['id'])
+    p=w and projof(w)
+    if not p: return scene(s["s"],s["h"])
+    n=w.split('/')[-1]; cap=next(x[1] for x in p['photos'] if x[0]==n)  # ชื่อภาพและชื่องานมาจากโครงการเจ้าของรูปเสมอ
+    return plink(w,f'<img src="assets/img/{w}-card.jpg" width="800" height="600" loading="lazy" alt="{cap} {p["place"]} ผลงานบริษัท สิราภิวัฒน์ กรุ๊ป"><span class="cr">ภาพ: {p["place"]} →</span>')
+def card(s): return f'<article class="sc"><a href="{sfile(s)}" class="cover" aria-label="{s["h"]}"></a><div class="im">{cardimg(s)}</div><div class="tx"><h3>{s["short"]}</h3><p>{s["p"]}</p><span class="more-l">ดูรายละเอียด →</span></div></article>'
 def cards(ids=None): return '<div class="cards">'+''.join(card(SV[i]) for i in (ids or [s['id'] for s in SVCW]))+'</div>'
 def segcards(): return '<div class="segs">'+''.join(f'<a class="seg" href="{g["f"]}">{ico(g["i"])}<span><b>{g["h"]}</b><small>{g["head"]}</small></span><span class="go" aria-hidden="true">→</span></a>' for g in SEG)+'</div>'
 SYMCAT=[('ระบบท่อ','weld',[('welding',0),('pipe',0)]),('ประปาและปั๊มน้ำ','pump',[('pump',0),('pump',1)]),('ระบบดับเพลิง','flame',[('fire',0),('fire',2)]),('น้ำเสียและน้ำทิ้ง','drop',[('treatment',0),('treatment',1)]),('ไฟฟ้าและตู้ควบคุม','bolt',[('mep',0),('mep',2)]),('ทุ่นและท่าเรือ','float',[('pontoon',0),('pontoon',3)])]
