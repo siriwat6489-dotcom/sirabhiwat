@@ -362,7 +362,7 @@ def page(fn,title,desc,body,extra=''):
   </ul></div>
 </div>
 <div class="copy">© 2026 บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด · เลขทะเบียนนิติบุคคล 0905567008327</div></footer>
-<div class="fab" aria-label="ติดต่อเรา"><a class="fab-ln" href="{LINE_URL}" target="_blank" rel="noopener" aria-label="แอดไลน์ {LINE_ID}" data-t="แอดไลน์ {LINE_ID}">{LINE_SVG.format(30)}</a><a class="fab-tel" href="tel:{TEL1}" aria-label="โทร {PHONE1}" data-t="โทร {PHONE1} ({WHO1})">{svgi('phone',26)}</a></div>
+<div class="fab" aria-label="ติดต่อเรา"><a class="fab-ln" href="{LINE_URL}" target="_blank" rel="noopener" aria-label="แอดไลน์บริษัท" data-t="แอดไลน์บริษัท">{LINE_SVG.format(30)}</a><a class="fab-tel" href="tel:{TEL1}" aria-label="โทร {PHONE1}" data-t="โทร {PHONE1} ({WHO1})">{svgi('phone',26)}</a></div>
 <a class="totop" href="#" aria-label="กลับขึ้นด้านบน">↑</a>
 <nav class="mbar" aria-label="ติดต่อด่วน"><a href="tel:{TEL1}">{svgi('phone')}<span>โทร</span></a><a href="{LINE_URL}" target="_blank" rel="noopener" class="ln">{LINE_SVG.format(18)}<span>LINE</span></a><a class="go" href="contact.html#quote">{svgi('doc')}<span>ขอใบเสนอราคา</span></a></nav>
 <script src="assets/site.js"></script>
@@ -685,6 +685,7 @@ pages['careers.html']=('ร่วมงาน สมัครงาน ฝึก
 typebtn=''.join(f'<label class="opt"><input type="radio" name="t" value="{s["id"]}" required>{ico(s["i"])}<span>{s["short"]}</span></label>' for s in SVC)+f'<label class="opt"><input type="radio" name="t" value="other">{ico("search")}<span>ยังไม่แน่ใจ / อื่น ๆ</span></label>'
 provopt=''.join(f'<option>{p}</option>' for p in PROV)+'<option>จังหวัดอื่น</option>'
 cinfo=''.join(f'<div>{ico(k)}<p><small>{s}</small>{p}</p></div>' for k,s,p in [('phone','โทร',f'<a href="tel:{PHONE1.replace("-","")}">{PHONE1}</a> {WHO1}<br><a href="tel:{PHONE2.replace("-","")}">{PHONE2}</a> {WHO2}'),('mail','อีเมล',f'<a href="mailto:{EMAIL}">{EMAIL}</a>'),('pin','สำนักงานใหญ่',f'{HQ}<br><a href="{MAPHQ}" target="_blank" rel="noopener">เปิดแผนที่ →</a>'),('pin','สาขาสตูล',f'{BR}<br><a href="{MAPBR}" target="_blank" rel="noopener">เปิดแผนที่ →</a>')])
+cinfo=f'<p><a class="pill p-line" href="{LINE_URL}" target="_blank" rel="noopener">{LINE_SVG.format(18)}แอดไลน์บริษัท</a><br><small>เรื่องด่วน ทักไลน์ได้เลย</small></p>'+cinfo
 pages['contact.html']=('ติดต่อ ขอใบเสนอราคา นัดสำรวจหน้างาน | สิราภิวัฒน์ กรุ๊ป',f'ติดต่อ บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด ขอใบเสนอราคาหรือนัดสำรวจหน้างานระบบน้ำ สำนักงานใหญ่สงขลา สาขาสตูล โทร {PHONE1}',
  banner('เล่าปัญหาหน้างาน ให้เราฟัง','ขอใบเสนอราคา นัดสำรวจหน้างาน หรือปรึกษาก่อนก็ได้ ใช้เวลากรอกประมาณ 1 นาที',[('contact.html','ติดต่อ')],'ติดต่อเรา')+f'''
 <section id="quote"><div class="wrap qgrid">
