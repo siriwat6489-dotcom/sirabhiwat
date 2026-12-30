@@ -265,7 +265,7 @@ GFAQ=[('สิราภิวัฒน์ กรุ๊ป ให้บริก�
 PEOPLE=''.join(f'<g transform="translate({x} 300)"><circle cy="-62" r="11" fill="#e3b58e"/><path d="M-12 -74h24v-6a12 8 0 0 0-24 0z" fill="{"#fff" if i==1 else "#ffb020"}"/><rect x="-14" y="-50" width="28" height="36" rx="6" fill="#ff7a1a"/><rect x="-14" y="-38" width="28" height="4" fill="#e8eef4"/><rect x="-12" y="-14" width="10" height="14" fill="#1c2b3a"/><rect x="2" y="-14" width="10" height="14" fill="#1c2b3a"/></g>' for i,x in enumerate([90,250,410]))
 TANKS=''.join(f'<rect x="{40+i*150}" y="150" width="120" height="150" rx="10" fill="#13457a"/><rect x="{40+i*150}" y="200" width="120" height="100" fill="#2aa6d6" opacity=".85"/><ellipse cx="{100+i*150}" cy="150" rx="60" ry="12" fill="#1d5a96"/>' for i in range(3))
 ABOUTIMG=f'<svg viewBox="0 0 520 400" role="img" aria-label="ภาพวาดทีมงานที่โรงบำบัดน้ำ"><rect width="520" height="400" fill="#0a2d57"/><rect y="300" width="520" height="100" fill="#082545"/>{TANKS}<path d="M160 270h30M310 270h30" stroke="#111" stroke-width="10"/>{PEOPLE}</svg>'
-def collage(): return f'<div class="collage"><div class="main"><img src="assets/img/work-sungaikolok-pond.jpg" width="1600" height="1200" loading="lazy" alt="ทีมงาน สิราภิวัฒน์ กรุ๊ป ติดตั้งทุ่นลอยน้ำ HDPE กลางบ่อน้ำดิบ โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส"><span class="cr">โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส</span></div><div class="small"><img src="assets/img/work-sungaikolok-team-card.jpg" width="800" height="600" loading="lazy" alt="ทีมช่าง สิราภิวัฒน์ กรุ๊ป เตรียมเชื่อมท่อ HDPE โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส"></div><div class="tag"><b>2 สาขา</b><span>สงขลา · สตูล</span></div></div>'
+def collage(): return f'<div class="collage"><div class="main"><a href="project-sungai-kolok.html"><img src="assets/img/work-sungaikolok-pond.jpg" width="1600" height="1200" loading="lazy" alt="ทีมงาน สิราภิวัฒน์ กรุ๊ป ติดตั้งทุ่นลอยน้ำ HDPE กลางบ่อน้ำดิบ โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส"></a><span class="cr">โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส</span></div><div class="small"><a href="project-sungai-kolok.html"><img src="assets/img/work-sungaikolok-team-card.jpg" width="800" height="600" loading="lazy" alt="ทีมช่าง สิราภิวัฒน์ กรุ๊ป เตรียมเชื่อมท่อ HDPE โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส"></a></div><div class="tag"><b>2 สาขา</b><span>สงขลา · สตูล</span></div></div>'
 
 def ldj(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False)+'</script>'
 def url(fn): return BASE+('' if fn=='index.html' else (fn[:-5] if fn.endswith('.html') else fn))
@@ -382,7 +382,8 @@ def cardimg(s):
     w=SPHOTO.get(s['id'])
     if not w: return scene(s["s"],s["h"])
     t=next((x for x in WORKS if x[1]==w),None) or WIMG['pump']
-    return f'<img src="assets/img/{w}-card.jpg" width="800" height="600" loading="lazy" alt="{t[2]} {t[3]} ผลงานบริษัท สิราภิวัฒน์ กรุ๊ป"><span class="cr">{t[3]}</span>'
+    p=projof(w)
+    return plink(w,f'<img src="assets/img/{w}-card.jpg" width="800" height="600" loading="lazy" alt="{t[2]} {t[3]} ผลงานบริษัท สิราภิวัฒน์ กรุ๊ป"><span class="cr">{t[3]}{" · ดูโครงการ →" if p else ""}</span>')
 def card(s): return f'<article class="sc"><a href="{sfile(s)}" class="cover" aria-label="{s["h"]}"></a><div class="im">{cardimg(s)}{ico(s["i"])}</div><div class="tx"><span class="kick">{s["short"]}</span><h3>{s["out"]}</h3><p>{s["p"]}</p><span class="more-l">ดูรายละเอียด →</span></div></article>'
 def cards(ids=None): return '<div class="cards">'+''.join(card(SV[i]) for i in (ids or [s['id'] for s in SVCW]))+'</div>'
 def segcards(): return '<div class="segs">'+''.join(f'<a class="seg" href="{g["f"]}">{ico(g["i"])}<span><b>{g["h"]}</b><small>{g["head"]}</small></span><span class="go" aria-hidden="true">→</span></a>' for g in SEG)+'</div>'
@@ -419,11 +420,11 @@ def works(n=None,filters=False,only=None):
     if filters:
         cats=list(dict.fromkeys(c for c,*_ in WORKS))
         f='<div class="filters" id="filters" role="group" aria-label="กรองตามประเภทงาน"><button class="on" data-f="all" aria-pressed="true">ทั้งหมด</button>'+''.join(f'<button data-f="{c}" aria-pressed="false">{wcat(c)}</button>' for c in cats)+'</div>'
-    g=''.join(f'<figure class="pc" data-cat="{c}"><a href="assets/img/{im}.jpg" target="_blank" rel="noopener" aria-label="ดูรูปใหญ่: {h} {pl}"><img src="assets/img/{im}-card.jpg" width="800" height="600" loading="lazy" alt="{h} {pl} ผลงานบริษัท สิราภิวัฒน์ กรุ๊ป"></a><span class="chip">{wcat(c)}</span><figcaption class="cap"><h3>{h}</h3><p>{credit(pl)}</p></figcaption></figure>' for c,im,h,pl,_ in items)
+    g=''.join(f'<figure class="pc" data-cat="{c}">{plink(im,f'<img src="assets/img/{im}-card.jpg" width="800" height="600" loading="lazy" alt="{h} {pl} ผลงานบริษัท สิราภิวัฒน์ กรุ๊ป">')}<span class="chip">{wcat(c)}</span><figcaption class="cap"><h3>{h}</h3><p>{credit(pl)}</p></figcaption></figure>' for c,im,h,pl,_ in items)
     return f+f'<div class="pgrid" id="pgrid" style="text-align:start">{g}</div>'
 def photo(w,cls=''):
     c,im,h,pl,_=w
-    return f'<figure class="ph {cls}"><img src="assets/img/{im}.jpg" loading="lazy" alt="{h} {pl} ผลงานบริษัท สิราภิวัฒน์ กรุ๊ป"><figcaption>{credit(pl)}</figcaption></figure>'
+    return f'<figure class="ph {cls}">{plink(im,f'<img src="assets/img/{im}.jpg" loading="lazy" alt="{h} {pl} ผลงานบริษัท สิราภิวัฒน์ กรุ๊ป">')}<figcaption>{plink(im,credit(pl)+(" · ดูโครงการ →" if projof(im) else ""),"caplink")}</figcaption></figure>'
 def band(h='เล่าปัญหาหน้างานให้เราฟัง',p='บอกเราว่าน้ำของคุณมีปัญหาอะไร ทีมงานจะติดต่อกลับเพื่อสอบถามรายละเอียดและนัดสำรวจหน้างาน',svc=''):
     q=f'?service={svc}' if svc else ''
     return f'''<section class="band"><div class="wrap">
@@ -460,28 +461,42 @@ RS='พระบาทสมเด็จพระบรมชนกาธิเ�
 SLIDES=[('drop','ศาสตร์พระราชา','ต้องมีน้ำบริโภค น้ำใช้ น้ำเพื่อการเพาะปลูก เพราะว่าชีวิตอยู่ที่นั่น ถ้ามีน้ำคนอยู่ได้ ถ้าไม่มีน้ำคนอยู่ไม่ได้','พระราชดำรัส '+RS+'|17 มีนาคม 2529','เราน้อมนำแนวพระราชดำรัสมาเป็นโจทย์ของทุกงาน เพื่อให้โรงงาน โรงพยาบาล หน่วยงาน และชุมชนในภาคใต้ มีน้ำใช้อย่างทั่วถึง','services.html','ดูบริการทั้งหมด'),
  ('weld','ศาสตร์พระราชา','การพัฒนาแหล่งน้ำนั้น ในหลักใหญ่ ก็คือการควบคุมน้ำให้ได้ดังประสงค์ทั้งปริมาณและคุณภาพ','พระราชดำรัส '+RS+'|11 ธันวาคม 2538','เราวัดปริมาณน้ำและตรวจคุณภาพน้ำก่อนออกแบบ และทดสอบแรงดันก่อนส่งมอบทุกงาน','service-welding.html','ดูงานระบบท่อ HDPE'),
  ('team','ศาสตร์พระราชา','เข้าใจ เข้าถึง พัฒนา','หลักการทรงงาน '+RS,'เราทำความเข้าใจโจทย์และหน้างาน พูดคุยกับทุกคนที่เกี่ยวข้อง แล้ววางแผนให้ทุกฝ่ายเห็นตรงกันก่อนเริ่มงาน','about.html#management','ดูวิธีบริหารงาน')]
-slides=''.join(f'<div class="slide ph" role="group" aria-roledescription="สไลด์" aria-label="{n+1} จาก {len(SLIDES)}"><img class="bgp" src="assets/img/{HEROIMG[n][0]}.jpg" alt="" {'fetchpriority="high"' if n==0 else 'loading="lazy"'}><span class="hcr">{HEROIMG[n][1]}</span><div class="wrap"><blockquote class="rq"><p>“{q}”</p><cite>{c.replace("|","<br>")}</cite></blockquote><p>{p}</p><div class="cta"><a class="pill p-pri" href="contact.html#quote">{svgi("cal")}นัดสำรวจหน้างาน</a><a class="pill p-out" href="{lk}">{lt} →</a></div></div></div>' for n,(i,b,q,c,p,lk,lt) in enumerate(SLIDES))
+slides=''.join(f'<div class="slide ph" role="group" aria-roledescription="สไลด์" aria-label="{n+1} จาก {len(SLIDES)}"><img class="bgp" src="assets/img/{HEROIMG[n][0]}.jpg" alt="" {'fetchpriority="high"' if n==0 else 'loading="lazy"'}><a class="hcr" href="project-{["sungai-kolok","bang-lang","khlong-ngae"][n]}.html">{HEROIMG[n][1]} · ดูโครงการ →</a><div class="wrap"><blockquote class="rq"><p>“{q}”</p><cite>{c.replace("|","<br>")}</cite></blockquote><p>{p}</p><div class="cta"><a class="pill p-pri" href="contact.html#quote">{svgi("cal")}นัดสำรวจหน้างาน</a><a class="pill p-out" href="{lk}">{lt} →</a></div></div></div>' for n,(i,b,q,c,p,lk,lt) in enumerate(SLIDES))
 dots=''.join(f'<button aria-label="ไปสไลด์ {n+1}"></button>' for n in range(len(SLIDES)))
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'projects.py'),encoding='utf-8').read())
 pages={}
+def projof(im):
+    n=im.split('/')[-1]
+    if im.startswith('p/'):
+        return next((p for p in PROJ if n==p['cover'] or any(n==x[0] for x in p['photos']) or any(n==x[2] for x in p['steps'])),None)
+    pl=next((w[3] for w in WORKS if w[1]==im),'')
+    return next((p for p in PROJ if pl and pl==p['place']),None)
+def plink(im,inner,cls='imgl'):
+    p=projof(im)
+    return f'<a class="{cls}" href="{pfile(p)}" aria-label="ดูโครงการ {p["short"]}">{inner}</a>' if p else inner
+def byproject(): return ''.join(f'<div class="pjg"><div class="head-row"><div><h3>{p["short"]}</h3><p>เจ้าของโครงการ: {p["client"]} · จ.{p["prov"]}</p></div><a class="pill p-ghost" href="{pfile(p)}">ดูโครงการ ({len(p["photos"])} ภาพ) →</a></div><div class="pjg-row">'+''.join(f'<a href="{pfile(p)}"><img src="assets/img/p/{n}-card.jpg" width="800" height="600" loading="lazy" alt="{c} {p["place"]} ผลงานบริษัท สิราภิวัฒน์ กรุ๊ป"></a>' for n,c in p['photos'][:4])+'</div></div>' for p in PROJ)
+def ownerlist(): return '<div class="owners">'+''.join(f'<a class="own" href="project-{p["id"]}.html"><img src="assets/img/p/{p["cover"]}-card.jpg" width="800" height="600" loading="lazy" alt="{p["short"]}"><div><small>เจ้าของโครงการ</small><b>{p["client"]}</b><span>{p["short"]}</span><em>จ.{p["prov"]} · {p["period"]}</em></div></a>' for p in PROJ)+'</div>'
 pages['index.html']=('บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด | ระบบท่อ ประปา ดับเพลิง บำบัดน้ำเสีย ภาคใต้','บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด วิศวกรรมระบบท่อและระบบน้ำในภาคใต้ รับวางท่อ HDPE PPR PVC ประปาและปั๊มน้ำ ระบบดับเพลิง บำบัดน้ำเสีย และงานเครื่องกลไฟฟ้า สงขลา สตูล',f'''
+<section class="hometop"><div class="wrap"><div class="eye">สินค้าและบริการ</div><h1>รับเชื่อมและวางท่อ HDPE งานระบบน้ำ และจำหน่ายท่อพร้อมอุปกรณ์</h1><p class="sub">สำหรับฝ่ายจัดซื้อภาคเอกชนและหน่วยงานราชการในภาคใต้ ส่งแบบหรือรายการวัสดุมาเพื่อขอใบเสนอราคาได้</p><div class="cta"><a class="pill p-pri" href="contact.html#quote">{svgi('doc')}ขอใบเสนอราคา</a><a class="pill p-ghost" href="#projects">ดูผลงานและเจ้าของโครงการ ↓</a></div></div></section>
+<section class="alt" id="services"><div class="wrap"><div class="head-row"><div><h2>บริการของเรา</h2></div><a class="pill p-ghost" href="services.html">ดูบริการทั้งหมด →</a></div><div class="gap30"></div>{cards(CORE)}</div></section>
+<!--SUPPLY-->
+<section id="projects"><div class="wrap"><h2>ผลงานและหน่วยงานเจ้าของโครงการ</h2><p class="sub">กดที่โครงการเพื่อดูภาพและขั้นตอนงาน</p>{ownerlist()}<div class="more"><a class="pill p-pri" href="portfolio.html">ดูผลงานทั้งหมด →</a></div></div></section>
+{logowall()}
+<section id="quote-gov"><div class="wrap"><div class="gov"><div><h2>สำหรับช่างและพัสดุหน่วยงาน: สืบราคาเพื่อตั้งงบประมาณ</h2><p>ส่งแบบ ปริมาณงาน สถานที่ และวันที่ต้องใช้ใบเสนอราคา ทางอีเมลหรือฟอร์ม</p><div class="cta"><a class="pill p-pri" href="contact.html#quote">{svgi('doc')}ขอใบเสนอราคา</a><a class="pill p-ghost" href="profile.html">ข้อมูลบริษัท</a></div></div><dl><dt>ชื่อนิติบุคคล</dt><dd>บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด</dd><dt>เลขทะเบียน</dt><dd>0905567008327</dd><dt>สำนักงานใหญ่</dt><dd>{HQ}</dd><dt>อีเมล</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd><dt>โทร</dt><dd><a href="tel:{TEL1}">{PHONE1}</a> ({WHO1})</dd></dl></div></div></section>
 <section class="hero" style="padding:0" aria-label="แบนเนอร์">
   <div class="slides" id="slides">{slides}</div>
   <button class="arr l" id="prev" aria-label="สไลด์ก่อนหน้า">‹</button><button class="arr r" id="next" aria-label="สไลด์ถัดไป">›</button>
   <div class="dots" id="dots">{dots}</div>
   <svg class="wave" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C240 0 480 0 720 22S1200 50 1440 18V50H0z" fill="var(--bg)"/></svg>
 </section>
-<section class="tight stance"><div class="wrap center"><div class="eye">OUR MISSION</div><h1>{TAGLINE}</h1><p class="brandline" style="margin:-4px 0 14px;font-size:.9rem;opacity:.75">— บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด (SIRABHIWAT GROUP)</p><p class="lead2">{STANCE}</p><div class="mis">{''.join(f'<p>{x}</p>' for x in MISSION)}</div></div></section>
+<section class="tight stance"><div class="wrap center"><div class="eye">OUR MISSION</div><h2>{TAGLINE}</h2><p class="brandline" style="margin:-4px 0 14px;font-size:.9rem;opacity:.75">— บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด (SIRABHIWAT GROUP)</p><p class="lead2">{STANCE}</p><div class="mis">{''.join(f'<p>{x}</p>' for x in MISSION)}</div></div></section>
 <section class="alt mf" id="sectors"><div class="wrap center"><div class="eye">WHO WE SERVE</div><h2>คุณดูแลกิจการ เราดูแลระบบน้ำ</h2><p class="sub">เลือกกลุ่มที่ตรงกับคุณ เพื่อดูงานที่เราดูแลให้ได้</p>{sectors()}</div></section>
 <section class="mf" id="symptoms"><div class="wrap center"><div class="eye">COMMON PROBLEMS</div><h2>ปัญหาน้ำที่พบบ่อย</h2><p class="sub">เลือกอาการที่ใกล้เคียงกับหน้างานของคุณ เพื่อดูสาเหตุและแนวทางแก้ไข</p>{symptoms(CORE)}{pull(3,'ระบบน้ำที่ได้รับการดูแลตั้งแต่เริ่มมีอาการ ใช้งานได้ต่อเนื่องและดูแลค่าใช้จ่ายได้ง่ายกว่า เราจึงอยากอยู่กับลูกค้าตั้งแต่วันแรก')}</div></section>
-<section class="alt" id="services"><div class="wrap"><div class="head-row"><div><div class="eye">OUR SERVICES</div><h2>งานหลักของเรา</h2><p class="sub" style="margin-bottom:0">ออกแบบ จัดหา ติดตั้ง และทดสอบ โดยวิศวกรและช่างทีมเดียวกัน</p></div><a class="pill p-ghost" href="services.html">ดูบริการทั้งหมด →</a></div><div class="gap30"></div>{cards(CORE)}</div></section>
 <section class="mf" id="steps"><div class="wrap center"><div class="eye">HOW WE WORK</div><h2>3 ขั้นตอน จบในทีมเดียว</h2><p class="sub">คุณรู้ว่าจะได้อะไรในทุกขั้น และคุยกับทีมเดียวตั้งแต่ต้นจนจบ</p>{steps3()}<div class="more"><a class="pill p-pri" href="contact.html#quote">{svgi('cal')}เริ่มขั้นที่ 1: นัดสำรวจหน้างาน</a></div></div></section>
 {why()}
 <section class="mf" id="aboutus"><div class="wrap about">{collage()}<div><div class="eye">ABOUT US</div><h2>ทีมวิศวกรระบบน้ำ ในพื้นที่ภาคใต้</h2><p class="sub" style="margin-bottom:0">{ABOUT_TXT}</p>{feat()}<p style="margin-top:26px"><a class="pill p-pri" href="about.html">รู้จักเรามากขึ้น →</a></p></div></div></section>
 {group('alt mf')}
-<section id="projects"><div class="wrap center"><div class="eye">OUR PROJECTS</div><h2>ผลงานล่าสุด</h2><p class="sub">กดที่โครงการเพื่อดูภาพและขั้นตอนงาน</p>{proof()}{pjcards(["khlong-ngae","sungai-kolok","bang-lang"])}<div class="more"><a class="pill p-pri" href="portfolio.html">ดูผลงานทั้งหมด →</a></div></div></section>
-{logowall()}
 {band()}''')
 
 pages['about.html']=('เกี่ยวกับเรา: ประวัติ ทีมงาน และผู้บริหาร | สิราภิวัฒน์ กรุ๊ป','ประวัติ ทีมวิศวกรหลายสาขา ผู้บริหาร และกลุ่มบริษัทของเรา สำนักงานใหญ่สงขลา และสาขาสตูล',
@@ -514,6 +529,8 @@ SUPPLY=[('ท่อและข้อต่อ','ท่อ HDPE ท่อ SRPE �
 RENT=['เครื่องเชื่อมท่อ HDPE แบบชน (Butt Fusion) พร้อมเครื่องบันทึกข้อมูลการเชื่อม (Data Logger)','เครื่องเชื่อมท่อแบบข้อต่อไฟฟ้า (Electrofusion)','รถขุด (แม็คโคร)','เครื่องมือและเครื่องจักรอื่นตามงาน สอบถามได้']
 SUPPLY_HTML=f'''<section id="supply"><div class="wrap"><div class="eye">PRODUCTS</div><h2>สินค้าที่เราจำหน่าย</h2><p class="sub">ท่อน้ำ ท่อ HDPE ท่อ PVC ท่อร้อยสายไฟ และระบบปั๊มน้ำ ครบในใบเสนอราคาเดียว คัดจากผู้ผลิตและผู้จำหน่ายที่มีมาตรฐาน</p><div class="cats">{''.join(f'<div><b>{a}</b><p>{b}</p></div>' for a,b in SUPPLY)}</div></div></section>
 <section class="alt" id="rent"><div class="wrap two-col"><div><div class="eye">RENTAL</div><h2>เช่าเครื่องมือช่างและเครื่องจักร</h2><p class="sub">สำหรับผู้รับเหมาและเจ้าของงานที่ต้องการเครื่องมือเฉพาะงาน เช่าเป็นรายวันหรือรายโครงการ พร้อมแนะนำการใช้งาน โทรถามรายการที่พร้อมให้เช่าได้เลย</p><a class="pill p-pri" href="contact.html?service=procurement#quote">{svgi('doc')}สอบถามการเช่า</a></div><div><ul class="ticks">{''.join(f'<li>{x}</li>' for x in RENT)}</ul></div></div></section>'''
+HOMESUP='<section id="goods"><div class="wrap"><h2>สินค้าที่จำหน่าย</h2><div class="goods">'+''.join(f'<a href="products.html#supply"><b>{a}</b><span>{b}</span></a>' for a,b in SUPPLY)+'</div><p class="cnote">มี<a href="products.html#srpe">ท่อ SRPE</a> และ<a href="products.html">เครื่องมือให้เช่า</a> ดูรายละเอียดที่หน้าสินค้า</p></div></section>'
+pages['index.html']=(*pages['index.html'][:2],pages['index.html'][2].replace('<!--SUPPLY-->',HOMESUP),*pages['index.html'][3:])
 import datetime as _dt
 TODAY_ISO=_dt.date.today().isoformat()
 def thdate(d):
@@ -602,7 +619,7 @@ pages['portfolio.html']=('ผลงานระบบท่อ HDPE ระบบ
  banner('ผลงานของเรา','กดที่โครงการเพื่อดูภาพหน้างาน ขั้นตอนงาน และข้อมูลโครงการ',[('portfolio.html','ผลงาน')],'ผลงาน')+f'''
 <section><div class="wrap">{proof()}{pjcards()}</div></section>
 <section class="alt"><div class="wrap"><div class="eye">PROJECT LIST</div><h2>ตารางผลงานที่มีภาพประกอบ</h2><p class="sub">ผลงานอื่นของกลุ่มบริษัทดูได้ที่รายชื่อหน่วยงานด้านล่าง</p>{pjtable()}</div></section>
-<section><div class="wrap"><div class="eye">PHOTO GALLERY</div><h2>ภาพผลงานแยกตามประเภทงาน</h2>{works(filters=True)}<p class="center sub" style="margin:26px auto 0">ผลงานของสิราภิวัฒน์ กรุ๊ป ลงภาพโดยได้รับอนุญาตจากเจ้าของโครงการ กดที่ภาพเพื่อดูรูปใหญ่</p></div></section>
+<section><div class="wrap"><div class="eye">PHOTO GALLERY</div><h2>ภาพผลงานรายโครงการ</h2>{byproject()}<p class="center sub" style="margin:26px auto 0">ผลงานของสิราภิวัฒน์ กรุ๊ป ลงภาพโดยได้รับอนุญาตจากเจ้าของโครงการ กดที่ภาพเพื่อดูโครงการ</p></div></section>
 {clients('alt')}
 {band()}''',crumbs_ld([('portfolio.html','ผลงาน')])+ldj({"@context":"https://schema.org","@type":"ItemList","name":"ผลงาน บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","itemListElement":[{"@type":"ListItem","position":i+1,"url":url(pfile(p)),"name":p['h']} for i,p in enumerate(PROJ)]}))
 for p in PROJ:
@@ -724,7 +741,7 @@ _SN=[('300 – 600','SN4, SN6, SN8, SN10, SN12.5, SN16'),('700','SN4, SN6, SN8, 
 HATYAI=f'''<section class="alt" id="hatyai"><div class="wrap"><div class="eye">HDPE HAT YAI</div><h2>ท่อ HDPE หาดใหญ่ ซื้อท่อ เชื่อม และวางท่อ จบในทีมเดียว</h2><p class="sub">สำนักงานใหญ่ของเราอยู่ ต.ท่าช้าง อ.บางกล่ำ จ.สงขลา ติดกับหาดใหญ่ รับจัดหาท่อ HDPE และข้อต่อตาม BOQ ส่งถึงหน้างานในหาดใหญ่ สงขลา และจังหวัดภาคใต้</p><ul class="ticks"><li><b>ซื้อท่อ</b> · ท่อ HDPE PE100 ข้อต่อ วาล์ว และอุปกรณ์ เสนอราคาแยกรายการ <a href="#hdpe">ดูวิธีเลือกคลาสท่อ</a></li><li><b>เชื่อมและวางท่อ</b> · เชื่อมชนและเชื่อมไฟฟ้า ทดสอบแรงดันก่อนส่งมอบ <a href="service-welding.html">บริการเชื่อมท่อ HDPE</a></li><li><b>เช่าเครื่องเชื่อม</b> · สำหรับช่างและผู้รับเหมาที่ติดตั้งเอง</li><li><b>งานจริงในสงขลา</b> · <a href="project-khlong-ngae.html">วางท่อ HDPE ระบบน้ำดับเพลิง สถานีไฟฟ้าคลองแงะ</a></li></ul><p style="margin-top:18px"><a class="pill p-pri" href="tel:{TEL1}">โทร {PHONE1}</a> &nbsp; <a href="{MAPHQ}" target="_blank" rel="noopener">ดูแผนที่สำนักงาน</a></p></div></section>'''
 _PSV=SV['procurement']
 _PPH=[('p/1556','ท่อประปาและท่อระบายน้ำ','กปภ. สาขาเกาะสมุย'),('p/1366','เครื่องสูบน้ำที่จัดหาใหม่','กฟผ. บางลาง'),('work-sungaikolok-valve','ประตูน้ำบนแนวท่อ HDPE','โรงไฟฟ้าสุไหงโก-ลก')]
-_PHOTOS='<div class="arts">'+''.join(f'<figure class="art"><span class="cov"><img src="assets/img/{w}-card.jpg" width="800" height="600" loading="lazy" alt="{t} งาน{pl} ผลงานบริษัท สิราภิวัฒน์ กรุ๊ป"></span><b>{t}</b><small>จากงาน {pl}</small></figure>' for w,t,pl in _PPH)+'</div>'
+_PHOTOS='<div class="arts">'+''.join(f'<figure class="art"><span class="cov">{plink(w,f'<img src="assets/img/{w}-card.jpg" width="800" height="600" loading="lazy" alt="{t} งาน{pl} ผลงานบริษัท สิราภิวัฒน์ กรุ๊ป">')}</span><b>{t}</b><small>จากงาน {pl}</small></figure>' for w,t,pl in _PPH)+'</div>'
 _JUMP=''.join(f'<a class="pill p-ghost" href="#{a}">{t}</a>' for a,t in [('supply','สินค้าทุกหมวด'),('srpe','ท่อ SRPE'),('hdpe','ท่อ HDPE'),('rent','เช่าเครื่องมือ')])
 pages['products.html']=(f'{_PSV["tt"]} | สิราภิวัฒน์ กรุ๊ป',f'ท่อ HDPE หาดใหญ่ สงขลา ซื้อท่อ เชื่อม วางท่อ {_PSV["p"]} โทร {PHONE1}',
 banner('ท่อ HDPE หาดใหญ่ สินค้าและเช่าเครื่องมือ',_PSV['out'],[('products.html','สินค้า')])+f"""
