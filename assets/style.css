@@ -735,3 +735,6 @@ html.navopen .fab{display:none}
 .pjg-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}.pjg-row img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
 @media(max-width:760px){.pjg-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .collage .main>a,.collage .small>a{display:block;height:100%}a.hcr{color:inherit;text-decoration:underline;z-index:3}
+.logo b{white-space:nowrap}@media(max-width:1280px){.logo b{font-size:18px}}
+@media(max-width:380px){.logo b{font-size:15px}.logo{gap:6px}.logo small{font-size:10px}}
+.gov dd{overflow-wrap:anywhere}@media(max-width:380px){.gov dl{grid-template-columns:1fr;gap:0}.gov dd{margin-bottom:8px}}
