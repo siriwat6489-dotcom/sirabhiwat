@@ -267,7 +267,9 @@ def collage(): return f'<div class="collage"><div class="main"><a href="project-
 
 def ldj(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False)+'</script>'
 def url(fn): return BASE+('' if fn=='index.html' else (fn[:-5] if fn.endswith('.html') else fn))
-def cleanlinks(h): return re.sub(r'(href|action)="(?![a-z]+:|/|#)([\w\-]+)\.html([?#][^"]*)?"',lambda m:f'{m.group(1)}="'+('./' if m.group(2)=='index' else m.group(2))+(m.group(3) or '')+'"',h)
+def cleanlinks(h):
+    for i in HIDDEN: h=h.replace(f'href="project-{i}.html"','href="portfolio.html"')   # งานที่ซ่อน: ลิงก์ชี้ไปหน้าผลงาน
+    return re.sub(r'(href|action)="(?![a-z]+:|/|#)([\w\-]+)\.html([?#][^"]*)?"',lambda m:f'{m.group(1)}="'+('./' if m.group(2)=='index' else m.group(2))+(m.group(3) or '')+'"',h)
 ORG={"@context":"https://schema.org","@type":"LocalBusiness","@id":BASE+"#org","name":"บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด","alternateName":["SIRABHIWAT GROUP CO., LTD.","สิราภิวัฒน์ กรุ๊ป"],"slogan":TAGLINE,"url":BASE,"logo":BASE+"assets/img/logo-full.png","image":[BASE+"assets/img/work-sungaikolok.jpg",BASE+"assets/img/work-khlongngae.jpg",BASE+"assets/img/work-banglang.jpg"],"email":EMAIL,"telephone":intl(PHONE1),"foundingDate":"2024-10-29","taxID":"0905567008327",
  "description":"รับออกแบบและติดตั้งระบบบำบัดน้ำ ระบบน้ำหล่อเย็น ทุ่นลอยน้ำ HDPE เชื่อมท่อ HDPE ระบบปั๊มน้ำ และจัดหาท่อกับอุปกรณ์ระบบน้ำ ในสงขลา สตูล และภาคใต้",
  "address":{"@type":"PostalAddress","streetAddress":"333 หมู่ที่ 11 ต.ท่าช้าง","addressLocality":"อ.บางกล่ำ","addressRegion":"สงขลา","postalCode":"90110","addressCountry":"TH"},
@@ -773,8 +775,9 @@ _ico=base64.b64encode(open(f'{OUT}/assets/img/icon-192.png','rb').read()).decode
 open(f'{OUT}/assets/favicon.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><image width="192" height="192" href="data:image/png;base64,{_ico}"/></svg>')
 INDEXNOW_KEY='358bd514668ebe5b58b85f615e818373'
 open(f'{OUT}/{INDEXNOW_KEY}.txt','w').write(INDEXNOW_KEY)
-# โครงการที่ถอดออก: ลิงก์เก่าพาไปหน้าผลงาน
-open(f'{OUT}/project-samui-knockdown.html','w').write(f'<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>ย้ายไปหน้าผลงาน</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=portfolio"><link rel="canonical" href="{url("portfolio.html")}"></head><body><a href="portfolio">ผลงานของเรา</a></body></html>')
+# โครงการที่ซ่อน: ลิงก์เก่าพาไปหน้าผลงาน
+for i in HIDDEN:
+    open(f'{OUT}/project-{i}.html','w').write(f'<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>ย้ายไปหน้าผลงาน</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=portfolio"><link rel="canonical" href="{url("portfolio.html")}"></head><body><a href="portfolio">ผลงานของเรา</a></body></html>')
 # ลิงก์เก่า service-procurement ย้ายมาหน้าสินค้า
 open(f'{OUT}/service-procurement.html','w').write(f'<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>ย้ายไปหน้าสินค้า</title><meta http-equiv="refresh" content="0; url=products"><link rel="canonical" href="{url("products.html")}"></head><body><a href="products">ไปหน้าสินค้า</a></body></html>')
 _nf=cleanlinks(page('404.html','ไม่พบหน้านี้ | สิราภิวัฒน์ กรุ๊ป','ไม่พบหน้าที่คุณค้นหา','<section class="sec"><div class="wrap" style="text-align:center;padding:60px 0"><p class="lead"><b>404</b></p><h1>ไม่พบหน้าที่คุณค้นหา</h1><p class="lead">ลิงก์อาจถูกย้ายหรือพิมพ์ผิด ลองเริ่มจากหน้าแรก หรือติดต่อเราโดยตรง</p><p><a class="pill p-pri" href="index.html">กลับหน้าแรก</a> <a class="pill p-ghost" href="contact.html">ติดต่อเรา</a></p></div></section>'))
