@@ -20,5 +20,5 @@ def pjrelated(svc,title='ผลงานที่เกี่ยวข้อง'
     if not items: return ''
     return f'<section><div class="wrap"><div class="eye">PROJECTS</div><h2>{title}</h2>{pjcards([p["id"] for p in items[:3]])}</div></section>'
 # ตัวเลขยืนยันได้ (ใช้ซ้ำหลายหน้า แก้ที่เดียว)
-PROOF=[('ท่อ HDPE 110–250 มม.','ขนาดท่อที่วางและเชื่อมในสถานีไฟฟ้าคลองแงะ','khlong-ngae'),('สถานีสูบน้ำลอยน้ำ','ทุ่นลอยและเครื่องสูบน้ำ โรงไฟฟ้าสุไหงโก-ลก','sungai-kolok'),('ท่อน้ำหล่อเย็น HDPE','เปลี่ยนท่อเดิมในอาคารที่เปิดให้บริการ','centara-hatyai')]
+PROOF=[('ท่อ HDPE 110–250 มม.','ขนาดท่อที่วางและเชื่อมในสถานีไฟฟ้าคลองแงะ','khlong-ngae'),('สถานีสูบน้ำลอยน้ำ','ทุ่นลอยและเครื่องสูบน้ำ โรงไฟฟ้า Prize of Wood','sungai-kolok'),('ท่อน้ำหล่อเย็น HDPE','เปลี่ยนท่อเดิมในอาคารที่เปิดให้บริการ','centara-hatyai')]
 def proof(): return '<div class="proof">'+''.join(f'<a href="{pfile(PJ[i])}"><b>{a}</b><span>{b}</span><small>ดูผลงาน →</small></a>' for a,b,i in PROOF if i in PJ)+'</div>'
