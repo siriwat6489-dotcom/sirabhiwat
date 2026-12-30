@@ -117,7 +117,7 @@ SVC=[
  dict(id='procurement',tt='ท่อ HDPE หาดใหญ่ ขายท่อ อุปกรณ์ เช่าเครื่องเชื่อมท่อ สงขลา',kw='ขายท่อ HDPE ท่อ PVC ปั๊มน้ำ ท่อร้อยสายไฟ อุปกรณ์ประปา เช่าเครื่องเชื่อมท่อ หาดใหญ่ สงขลา',i='box',s='supply',h='จำหน่ายสินค้าและให้เช่าเครื่องมือช่าง',short='สินค้าและเช่าเครื่องมือ',
   out='วัสดุตรงสเปก ครบในใบเสนอราคาเดียว ส่งถึงหน้างาน',
   p='ท่อ HDPE PVC PPR ท่อร้อยสายไฟ ข้อต่อ วาล์ว ปั๊มน้ำ มาตรวัดน้ำ ถังเก็บน้ำ และเครื่องมือช่าง พร้อมบริการเช่าเครื่องมือ',
-  d='จัดหาท่อ ข้อต่อ วาล์ว ปั๊ม และอุปกรณ์ระบบน้ำ ตามสเปกหรือ BOQ ของโครงการ จากผู้ผลิตและผู้จำหน่ายที่เชื่อถือได้ สินค้ามีมาตรฐาน มอก. ตามประเภท พร้อมให้เช่าเครื่องมือช่างและเครื่องเชื่อมท่อสำหรับงานของคุณ ถ้าไม่แน่ใจว่าควรใช้สเปกไหน วิศวกรของเราช่วยเทียบให้ได้',
+  d='จัดหาท่อ ข้อต่อ วาล์ว ปั๊ม และอุปกรณ์ระบบน้ำ ตามสเปกหรือ BOQ ของโครงการ ระบุมาตรฐานและขนาดชัดเจนทุกรายการ พร้อมให้เช่าเครื่องมือช่างและเครื่องเชื่อมท่อสำหรับงานของคุณ ถ้าไม่แน่ใจว่าควรใช้สเปกไหน วิศวกรของเราช่วยเทียบให้ได้',
   sym=['ต้องการของตรงสเปกตาม BOQ หรือ TOR','ของหลายรายการ ต้องซื้อหลายร้าน','ต้องส่งของถึงหน้างานต่างจังหวัด','ไม่แน่ใจว่าควรเลือกท่อชนิดหรือคลาสไหน'],
   cause=[],
   opt=[('ท่อ HDPE','ท่อประปา ท่อน้ำดิบ ท่อฝังดิน และงานในน้ำ','ยืดหยุ่น ไม่เป็นสนิม เชื่อมต่อแบบไม่รั่วได้','ต้องใช้เครื่องเชื่อมเฉพาะ'),('ท่อ PVC','ระบายน้ำ และประปาในอาคาร','ราคาประหยัด หาง่าย','ไม่ทนแดดและแรงกระแทกเท่า HDPE'),('ท่อ PPR','น้ำร้อนและน้ำเย็นในอาคาร','ทนความร้อน ต่อด้วยความร้อนไม่รั่ว','ไม่เหมาะกับท่อขนาดใหญ่'),('ท่อเหล็ก','งานที่ต้องการความแข็งแรงทางกล','แข็งแรง รับแรงภายนอกได้ดี','เป็นสนิมได้ ต้องเคลือบป้องกัน')],
@@ -283,7 +283,7 @@ WEBSITE=ldj({"@context":"https://schema.org","@type":"WebSite","@id":BASE+"#webs
 
 MENU=[('services.html','บริการ',[(sfile(s),s['short']) for s in SVCW]),
  ('customers.html','สำหรับลูกค้า',[(g['f'],g['h']) for g in SEG]),
- ('products.html','สินค้า',[('products.html#supply','สินค้าที่จำหน่าย'),('products.html#srpe','ท่อ SRPE'),('products.html#hdpe','ท่อ HDPE'),('products.html#rent','เช่าเครื่องมือและเครื่องจักร')]),('portfolio.html','ผลงาน',[]),('knowledge.html','ความรู้',[('articles.html','บทความ'),('knowledge.html#glossary','ศัพท์ช่างและคำถามที่พบบ่อย')]),('about.html','เกี่ยวกับเรา',[('about.html','เรื่องราวของเรา'),('about.html#board','ทำเนียบผู้บริหาร'),('profile.html','ข้อมูลบริษัท (Company Profile)')]),('careers.html','ร่วมงาน',[]),('contact.html','ติดต่อ',[])]
+ ('products.html','สินค้า',[(f'product-{c["id"]}.html',c['h']) for c in content('products')['cats'] if not c.get('hide')]+[('products.html#srpe','ท่อลอนเสริมเหล็ก SRPE'),('products.html#rent','เช่าเครื่องมือและเครื่องจักร')]),('portfolio.html','ผลงาน',[]),('knowledge.html','ความรู้',[('articles.html','บทความ'),('knowledge.html#glossary','ศัพท์ช่างและคำถามที่พบบ่อย')]),('about.html','เกี่ยวกับเรา',[('about.html','เรื่องราวของเรา'),('about.html#board','ทำเนียบผู้บริหาร'),('profile.html','ข้อมูลบริษัท (Company Profile)')]),('careers.html','ร่วมงาน',[]),('contact.html','ติดต่อ',[])]
 def section_of(fn):
     if fn.startswith('article'): return 'knowledge.html'
     for h,t,kids in MENU:
@@ -526,12 +526,10 @@ pages['services.html']=('บริการระบบน้ำครบวง�
 {band()}''',crumbs_ld([('services.html','บริการ')]))
 
 HDPE_ROWS=[('PN6','SDR 26','งานแรงดันต่ำ ท่อระบายน้ำที่มีแรงดัน'),('PN8','SDR 21','ท่อจ่ายน้ำแรงดันต่ำถึงปานกลาง'),('PN10','SDR 17','ท่อประปาและท่อจ่ายน้ำทั่วไป'),('PN12.5','SDR 13.6','ท่อส่งน้ำที่แรงดันสูงขึ้น'),('PN16','SDR 11','ท่อส่งน้ำจากปั๊ม ท่อแรงดันสูง'),('PN20','SDR 9','งานแรงดันสูงมาก')]
-HDPE=f'''<section id="hdpe"><div class="wrap two-col"><div><div class="eye">HDPE PIPE</div><h2>ซื้อท่อ HDPE เลือกคลาสไหนดี?</h2><p class="sub">ท่อ HDPE เกรด PE100 แบ่งคลาสตามแรงดันใช้งาน (PN เป็นบาร์ ที่ 20 องศาเซลเซียส) ยิ่ง PN สูง ผนังท่อยิ่งหนา ค่า SDR คือขนาดท่อหารด้วยความหนาผนัง ยิ่ง SDR ต่ำ ท่อยิ่งหนา</p><p class="sub">เลือกคลาสจากแรงดันใช้งานรวมแรงกระแทกของน้ำ ส่งแรงดันและอัตราไหลมา วิศวกรช่วยเลือกให้ได้ ขนาดและคลาสที่จัดหาได้ขึ้นกับสต็อก สอบถามก่อนสั่งได้</p><a class="pill p-pri" href="contact.html?service=procurement#quote">{svgi('doc')}ขอราคาท่อ HDPE</a></div><div class="tbl"><table><thead><tr><th>คลาส (PE100)</th><th>SDR</th><th>งานที่เหมาะ</th></tr></thead><tbody>'''+''.join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{d}</td></tr>' for a,b,d in HDPE_ROWS)+'</tbody></table></div></div></section>'
-SUPPLY=[('ท่อและข้อต่อ','ท่อ HDPE ท่อ SRPE ท่อ PVC ท่อ PPR ท่อเหล็ก ข้อต่อทุกชนิด'),('ท่อร้อยสายไฟ','ท่อ HDPE ท่อ PVC และท่อเหล็กร้อยสาย พร้อมอุปกรณ์'),('ปั๊มน้ำ','ปั๊มอาคาร ปั๊มอุตสาหกรรม ปั๊มจุ่ม และอะไหล่'),('วาล์วและมาตรวัดน้ำ','ประตูน้ำ วาล์วกันกลับ มาตรวัดน้ำ'),('ถังเก็บน้ำและถังบำบัด','ถังเก็บน้ำ ถังบำบัดน้ำเสียสำเร็จรูป'),('อุปกรณ์ประปาและก๊อกน้ำ','ก๊อกน้ำ สปริงเกอร์ อุปกรณ์ประปาทั่วไป'),('อุปกรณ์เหล็กหล่อ','ฝาบ่อ ข้อต่อ และอุปกรณ์เหล็กหล่อ'),('เครื่องมือและอุปกรณ์ช่าง','เครื่องมือช่าง อุปกรณ์เชื่อม และวัสดุสิ้นเปลือง')]
+HDPE=f'''<section id="hdpe"><div class="wrap two-col"><div><div class="eye">HDPE PIPE</div><h2>ซื้อท่อ HDPE เลือกคลาสไหนดี?</h2><p class="sub">ท่อ HDPE เกรด PE100 แบ่งคลาสตามแรงดันใช้งาน (PN เป็นบาร์ ที่ 20 องศาเซลเซียส) ยิ่ง PN สูง ผนังท่อยิ่งหนา ค่า SDR คือขนาดท่อหารด้วยความหนาผนัง ยิ่ง SDR ต่ำ ท่อยิ่งหนา</p><p class="sub">เลือกคลาสจากแรงดันใช้งานรวมแรงกระแทกของน้ำ ส่งแรงดันและอัตราไหลมา วิศวกรช่วยเลือกให้ได้ ขนาดและคลาสที่จัดหาได้ขึ้นกับสต็อก สอบถามก่อนสั่งได้</p><a class="pill p-pri" href="product-hdpe.html">ดูขนาดท่อและข้อต่อ HDPE</a></div><div class="tbl"><table><thead><tr><th>คลาส (PE100)</th><th>SDR</th><th>งานที่เหมาะ</th></tr></thead><tbody>'''+''.join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{d}</td></tr>' for a,b,d in HDPE_ROWS)+'</tbody></table></div></div></section>'
 RENT=['เครื่องเชื่อมท่อ HDPE แบบชน (Butt Fusion) พร้อมเครื่องบันทึกข้อมูลการเชื่อม (Data Logger)','เครื่องเชื่อมท่อแบบข้อต่อไฟฟ้า (Electrofusion)','รถขุด (แม็คโคร)','เครื่องมือและเครื่องจักรอื่นตามงาน สอบถามได้']
-SUPPLY_HTML=f'''<section id="supply"><div class="wrap"><div class="eye">PRODUCTS</div><h2>สินค้าที่เราจำหน่าย</h2><p class="sub">ท่อน้ำ ท่อ HDPE ท่อ PVC ท่อร้อยสายไฟ และระบบปั๊มน้ำ ครบในใบเสนอราคาเดียว คัดจากผู้ผลิตและผู้จำหน่ายที่มีมาตรฐาน</p><div class="cats">{''.join(f'<div><b>{a}</b><p>{b}</p></div>' for a,b in SUPPLY)}</div></div></section>
-<section class="alt" id="rent"><div class="wrap two-col"><div><div class="eye">RENTAL</div><h2>เช่าเครื่องมือช่างและเครื่องจักร</h2><p class="sub">สำหรับผู้รับเหมาและเจ้าของงานที่ต้องการเครื่องมือเฉพาะงาน เช่าเป็นรายวันหรือรายโครงการ พร้อมแนะนำการใช้งาน โทรถามรายการที่พร้อมให้เช่าได้เลย</p><a class="pill p-pri" href="contact.html?service=procurement#quote">{svgi('doc')}สอบถามการเช่า</a></div><div><ul class="ticks">{''.join(f'<li>{x}</li>' for x in RENT)}</ul></div></div></section>'''
-HOMESUP='<section id="goods"><div class="wrap"><h2>สินค้าที่จำหน่าย</h2><div class="goods">'+''.join(f'<a href="products.html#supply"><b>{a}</b><span>{b}</span></a>' for a,b in SUPPLY)+'</div><p class="cnote">มี<a href="products.html#srpe">ท่อ SRPE</a> และ<a href="products.html">เครื่องมือให้เช่า</a> ดูรายละเอียดที่หน้าสินค้า</p></div></section>'
+RENT_HTML=f'''<section class="alt" id="rent"><div class="wrap two-col"><div><div class="eye">RENTAL</div><h2>เช่าเครื่องมือช่างและเครื่องจักร</h2><p class="sub">สำหรับผู้รับเหมาและเจ้าของงานที่ต้องการเครื่องมือเฉพาะงาน เช่าเป็นรายวันหรือรายโครงการ พร้อมแนะนำการใช้งาน โทรถามรายการที่พร้อมให้เช่าได้เลย</p><a class="pill p-pri" href="contact.html?service=procurement#quote">{svgi('doc')}สอบถามการเช่า</a></div><div><ul class="ticks">{''.join(f'<li>{x}</li>' for x in RENT)}</ul></div></div></section>'''
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'products.py'),encoding='utf-8').read())
 pages['index.html']=(*pages['index.html'][:2],pages['index.html'][2].replace('<!--SUPPLY-->',HOMESUP),*pages['index.html'][3:])
 import datetime as _dt
 TODAY_ISO=_dt.date.today().isoformat()
@@ -561,7 +559,7 @@ for s in SVCW:
     pages[sfile(s)]=(f'{s.get("tt",s["kw"])} | สิราภิวัฒน์ กรุ๊ป',f'{s["kw"]} โดยทีมวิศวกรในภาคใต้ {s["p"]} โทร {PHONE1}',
      banner(s['kw'],s['d']+' '+AREATXT,trail,s['out'])+f'''
 <section><div class="wrap sd"><div class="sdimg">{photo(WIMG[s["id"]]) if s["id"] in WIMG else scene(s["s"],s["h"],par="xMidYMid meet")}</div><div><div class="eye">COMMON SIGNS</div><h2>อาการที่พบบ่อย</h2><ul class="ticks">{''.join(f"<li>{x}</li>" for x in s["sym"])}</ul><div class="tags" style="margin:0 0 22px">{''.join(f"<span>{x}</span>" for x in s["u"])}</div><a class="pill p-pri" href="contact.html?service={s["id"]}#quote">{svgi("cal")}นัดสำรวจหน้างาน</a></div></div></section>
-{cause}{SUPPLY_HTML+HDPE if s['id']=='procurement' else ''}{'<section class="tight"><div class="wrap"><div class="eye">RECENT WORK</div><h2>ผลงานล่าสุด</h2><ul class="ticks">'+''.join(f'<li><b>{a}</b> · {b}</li>' for a,b in s['recent'])+'</ul><p class="cnote" style="text-align:start">'+CLIENTNOTE+'</p></div></section>' if s.get('recent') else ''}
+{cause}{'<section class="tight"><div class="wrap"><div class="eye">RECENT WORK</div><h2>ผลงานล่าสุด</h2><ul class="ticks">'+''.join(f'<li><b>{a}</b> · {b}</li>' for a,b in s['recent'])+'</ul><p class="cnote" style="text-align:start">'+CLIENTNOTE+'</p></div></section>' if s.get('recent') else ''}
 <section class="alt"><div class="wrap"><div class="eye">OPTIONS</div><h2>ทางเลือกที่เราพิจารณา</h2><p class="sub">วิศวกรเลือกให้เหมาะกับคุณภาพน้ำ พื้นที่ งบประมาณ และผู้ดูแลระบบของคุณ</p>{optt}</div></section>
 <section><div class="wrap two-col"><div><div class="eye">WHAT YOU GET</div><h2>สิ่งที่คุณได้รับ</h2><ul class="ticks">{''.join(f"<li>{x}</li>" for x in s["get"])}</ul></div><div><div class="eye">HOW WE WORK</div><h2>ขั้นตอน</h2>{steps3()}</div></div></section>
 <section class="alt"><div class="wrap"><div class="eye">FAQ</div><h2>คำถามที่พบบ่อย</h2>{faqblock(s["faq"])}</div></section>
@@ -743,20 +741,17 @@ _SRPEDIA='<svg viewBox="0 0 640 300" role="img" aria-label="ภาพวาด�
 _SN=[('300 – 600','SN4, SN6, SN8, SN10, SN12.5, SN16'),('700','SN4, SN6, SN8, SN10'),('800 – 1,000','SN4, SN6, SN8, SN10, SN12.5'),('1,200 – 2,600','SN4, SN6, SN8, SN10'),('2,800 – 3,000','SN4, SN6, SN8')]
 HATYAI=f'''<section class="alt" id="hatyai"><div class="wrap"><div class="eye">HDPE HAT YAI</div><h2>ท่อ HDPE หาดใหญ่ ซื้อท่อ เชื่อม และวางท่อ จบในทีมเดียว</h2><p class="sub">สำนักงานใหญ่ของเราอยู่ ต.ท่าช้าง อ.บางกล่ำ จ.สงขลา ติดกับหาดใหญ่ รับจัดหาท่อ HDPE และข้อต่อตาม BOQ ส่งถึงหน้างานในหาดใหญ่ สงขลา และจังหวัดภาคใต้</p><ul class="ticks"><li><b>ซื้อท่อ</b> · ท่อ HDPE PE100 ข้อต่อ วาล์ว และอุปกรณ์ เสนอราคาแยกรายการ <a href="#hdpe">ดูวิธีเลือกคลาสท่อ</a></li><li><b>เชื่อมและวางท่อ</b> · เชื่อมชนและเชื่อมไฟฟ้า ทดสอบแรงดันก่อนส่งมอบ <a href="service-welding.html">บริการเชื่อมท่อ HDPE</a></li><li><b>เช่าเครื่องเชื่อม</b> · สำหรับช่างและผู้รับเหมาที่ติดตั้งเอง</li><li><b>งานจริงในสงขลา</b> · <a href="project-khlong-ngae.html">วางท่อ HDPE ระบบน้ำดับเพลิง สถานีไฟฟ้าคลองแงะ</a></li></ul><p style="margin-top:18px"><a class="pill p-pri" href="tel:{TEL1}">โทร {PHONE1}</a> &nbsp; <a href="{MAPHQ}" target="_blank" rel="noopener">ดูแผนที่สำนักงาน</a></p></div></section>'''
 _PSV=SV['procurement']
-_PPH=[('p/dma1','บ่อมาตรวัดน้ำ DMA','กปภ. สาขาหาดใหญ่'),('p/1366','เครื่องสูบน้ำที่จัดหาใหม่','กฟผ. บางลาง'),('work-sungaikolok-valve','ประตูน้ำบนแนวท่อ HDPE','โรงไฟฟ้า Prize of Wood')]
-_PHOTOS='<div class="arts">'+''.join(f'<figure class="art"><span class="cov">{plink(w,f'<img src="assets/img/{w}-card.jpg" width="800" height="600" loading="lazy" alt="{t} งาน{pl} ผลงานบริษัท สิราภิวัฒน์ กรุ๊ป">')}</span><b>{t}</b><small>จากงาน {pl}</small></figure>' for w,t,pl in _PPH)+'</div>'
-_JUMP=''.join(f'<a class="pill p-ghost" href="#{a}">{t}</a>' for a,t in [('supply','สินค้าทุกหมวด'),('srpe','ท่อ SRPE'),('hdpe','ท่อ HDPE'),('rent','เช่าเครื่องมือ')])
+_JUMP=''.join(f'<a class="pill p-ghost" href="#{a}">{t}</a>' for a,t in [('supply','สินค้าทุกหมวด'),('hdpe','เลือกคลาสท่อ HDPE'),('srpe','ท่อ SRPE'),('rent','เช่าเครื่องมือ')])
 pages['products.html']=(f'{_PSV["tt"]} | สิราภิวัฒน์ กรุ๊ป',f'ท่อ HDPE หาดใหญ่ สงขลา ซื้อท่อ เชื่อม วางท่อ {_PSV["p"]} โทร {PHONE1}',
 banner('ท่อ HDPE หาดใหญ่ สินค้าและเช่าเครื่องมือ',_PSV['out'],[('products.html','สินค้า')])+f"""
 <section class="tight"><div class="wrap center"><p>{_JUMP}</p></div></section>
-"""+HATYAI+SUPPLY_HTML.split('<section class="alt" id="rent">')[0]+f"""
-<section><div class="wrap">{_PHOTOS}</div></section>
-<section class="alt" id="srpe"><div class="wrap two-col"><div><div class="eye">SRPE PIPE</div><h2>ท่อลอนพอลิเอทิลีนเสริมเหล็ก (SRPE)</h2><p class="sub">ผนังท่อเป็นพอลิเอทิลีน มีเหล็กรูปตัววีเสริมอยู่ในลอน</p><ul class="ticks"><li>ขนาดระบุ 300 ถึง 3,000 มม.</li><li>ความยาวมาตรฐานท่อนละ 6, 12 และ 15 ม.</li><li>มาตรฐานตามเอกสารผู้ผลิต: มอก.2764 และ ASTM F2435-15</li></ul><a class="pill p-pri" href="contact.html?service=procurement#quote">{svgi('doc')}ขอราคาท่อ SRPE</a></div><div>{_SRPEDIA}</div></div></section>
+"""+SUPPLY_HTML+HATYAI+HDPE+f"""
+<section class="alt" id="srpe"><div class="wrap two-col"><div><div class="eye">SRPE PIPE</div><h2>ท่อลอนพอลิเอทิลีนเสริมเหล็ก (SRPE)</h2><p class="sub">ผนังท่อเป็นพอลิเอทิลีน มีเหล็กรูปตัววีเสริมอยู่ในลอน</p><ul class="ticks"><li>ขนาดระบุ 300 ถึง 3,000 มม.</li><li>ความยาวมาตรฐานท่อนละ 6, 12 และ 15 ม.</li><li>มาตรฐานที่ระบุในเอกสารสินค้า: มอก.2764 และ ASTM F2435-15</li></ul><a class="pill p-pri" href="contact.html?service=procurement#quote">{svgi('doc')}ขอราคาท่อ SRPE</a></div><div>{_SRPEDIA}</div></div></section>
 <section class="alt"><div class="wrap center"><h2>ท่ออ่อนตัวรับน้ำหนักอย่างไร</h2><p class="sub">เมื่อมีน้ำหนักรถหรือดินกดจากด้านบน ท่อลอนจะเปลี่ยนรูปเล็กน้อยแล้วถ่ายแรงออกสู่ดินรอบข้าง ต่างจากท่อคอนกรีตซึ่งเป็นโครงสร้างแข็ง รับแรงที่ตัวท่อและรอยต่อเป็นหลัก ถ้าดินทรุดไม่เท่ากันอาจเกิดรอยร้าวหรือรอยต่อแยกตัว</p></div></section>
 <section><div class="wrap center"><h2>ขนาดและชั้นรับแรงกด (SN)</h2><div class="tbl"><table><thead><tr><th>ขนาดระบุ (มม.)</th><th>ชั้นรับแรงกดที่มีในเอกสาร</th></tr></thead><tbody>{''.join(f'<tr><td><b>{a}</b></td><td>{b}</td></tr>' for a,b in _SN)}</tbody></table></div><p class="cnote">ชั้นและขนาดที่จัดหาได้ สอบถามก่อนสั่ง</p></div></section>
-"""+HDPE+'<section class="alt" id="rent">'+SUPPLY_HTML.split('<section class="alt" id="rent">')[1]+f"""
+"""+RENT_HTML+f"""
 <section><div class="wrap center"><h2>คำถามที่พบบ่อย</h2>{faqblock(_PSV['faq'])}</div></section>
-"""+band('ต้องการสินค้าหรือเช่าเครื่องมือ','ส่งรายการหรือ BOQ มาให้เรา ทีมงานจะติดต่อกลับพร้อมใบเสนอราคา'),faq_ld(_PSV['faq']))
+"""+band('ต้องการสินค้าหรือเช่าเครื่องมือ','ส่งรายการหรือ BOQ มาให้เรา ทีมงานจะติดต่อกลับพร้อมใบเสนอราคา',svc='procurement')+PD_JS,faq_ld(_PSV['faq']))
 
 def _wrapph(txt):
     parts=re.split(r'(\s+)',txt)
@@ -803,6 +798,8 @@ open(f'{OUT}/llms.txt','w').write(f'''# บริษัท สิราภิว
 
 ## บริการ
 '''+''.join(f'- [{x["h"]}]({url(sfile(x))}): {x["d"]}\n' for x in SVC)+'''
+## สินค้า (ขนาดและมาตรฐาน ขอใบเสนอราคาได้)
+'''+''.join(f'- [{c["h"]}]({url(cfile(c))}): '+', '.join(i['name'] for i in c['items'])+'\n' for c in PCATS)+'''
 ## สำหรับลูกค้าแต่ละกลุ่ม
 '''+''.join(f'- [{g["h"]}]({url(g["f"])}): {g["head"]}\n' for g in SEG)+f'''
 ## ผลงาน (มีภาพหน้างาน)
