@@ -211,7 +211,7 @@ ENGS=[('โยธา','ฐานราก โครงสร้าง งาน�
 EXECS=[dict(n='นายสิรภพ โอภาโส',pos='กรรมการผู้จัดการ',ed=['ปริญญาโท รัฐประศาสนศาสตรมหาบัณฑิต มหาวิทยาลัยรามคำแหง สาขาวิทยบริการเฉลิมพระเกียรติ จังหวัดตรัง','ปริญญาตรี เศรษฐศาสตรบัณฑิต คณะเศรษฐศาสตร์ มหาวิทยาลัยสงขลานครินทร์ วิทยาเขตหาดใหญ่','กำลังศึกษา นิติศาสตรบัณฑิต มหาวิทยาลัยรามคำแหง'])]
 CLIENTS={'รัฐวิสาหกิจ':['การประปาส่วนภูมิภาค เขต 3 เขต 4 เขต 5 และเขต 9','การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย เขื่อนรัชชประภา','การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย เขื่อนบางลาง','สถานีไฟฟ้าคลองแงะ จ.สงขลา','การไฟฟ้าส่วนภูมิภาคจังหวัดสตูล','การประปาส่วนภูมิภาค สาขาเกาะสมุย'],
  'ภาครัฐ':['โรงพยาบาลควนโดน จ.สตูล','โรงพยาบาลป่าตอง จ.ภูเก็ต','ธนาคารแห่งประเทศไทย','มหาวิทยาลัยราชภัฏสงขลา วิทยาเขตสตูล','วิทยาลัยการอาชีพนาทวี','โครงการชลประทานพังงา','ศูนย์วิจัยและพัฒนาการเกษตรสุราษฎร์ธานี','ที่ทำการปกครองอำเภอสิเกา จ.ตรัง','เทศบาลนครนครศรีธรรมราช','เทศบาลนครภูเก็ต','เทศบาลเมืองควนลัง','เทศบาลตำบลคึกคัก','เทศบาลตำบลคลองขุด','องค์การบริหารส่วนตำบลอีก 8 แห่ง'],
- 'เอกชน':['โรงพยาบาลกรุงเทพหาดใหญ่','โรงแรมเซ็นทารา หาดใหญ่','โรงไฟฟ้าชีวมวลเทพา','โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส','บจก.ไพร์ซ ออฟ วู้ด กรีน เอนเนอร์จี','โรงน้ำแข็ง อ.ละงู จ.สตูล']}
+ 'เอกชน':['โรงพยาบาลกรุงเทพหาดใหญ่','โรงแรมเซ็นทารา หาดใหญ่','โรงไฟฟ้าชีวมวลเทพา','โรงไฟฟ้า Prize of Wood อ.แว้ง จ.นราธิวาส','บจก.ไพร์ซ ออฟ วู้ด กรีน เอนเนอร์จี','โรงน้ำแข็ง อ.ละงู จ.สตูล']}
 CLIENTS={k:CLIENTS[k] for k in ['เอกชน','ภาครัฐ','รัฐวิสาหกิจ']}
 CLIENTNOTE='รวมงานของบริษัทในกลุ่ม (SB และ NTC) ตั้งแต่ปี 2564 ตามสัญญาและใบสั่งจ้าง'
 SECTORS=[('เอกชน','PRIVATE','layers','โรงงาน โรงไฟฟ้าเอกชน โรงพยาบาลเอกชน โรงแรม และกิจการ',[('โรงงานอุตสาหกรรมและนิคมอุตสาหกรรม','for-factory.html'),('โรงไฟฟ้าเอกชน เช่น โรงไฟฟ้าชีวมวล','for-restricted-site.html'),('โรงพยาบาลเอกชน โรงแรม และอาคาร','for-hospital-building.html'),('รีสอร์ท ท่าเรือ และฟาร์ม','for-resort-farm.html'),('ผู้รับเหมาหลักและผู้ออกแบบ','for-contractor.html')]),
@@ -219,29 +219,27 @@ SECTORS=[('เอกชน','PRIVATE','layers','โรงงาน โรงไ�
  ('รัฐวิสาหกิจ','STATE ENTERPRISE','bolt','การประปา การไฟฟ้า เขื่อน และสถานีไฟฟ้า',[('การประปา: ท่อจ่ายน้ำ มาตรวัดน้ำ และสถานีผลิตน้ำ','for-government.html'),('การไฟฟ้าฝ่ายผลิต: เขื่อนและโรงไฟฟ้า','for-restricted-site.html'),('การไฟฟ้าส่วนภูมิภาค: สถานีไฟฟ้าและอาคาร','for-restricted-site.html')])]
 SEGREF={'hospital':['โรงพยาบาลกรุงเทพหาดใหญ่','โรงพยาบาลควนโดน จ.สตูล','โรงพยาบาลป่าตอง จ.ภูเก็ต','โรงแรมเซ็นทารา หาดใหญ่'],
  'government':['การประปาส่วนภูมิภาค เขต 3 เขต 4 เขต 5 และเขต 9','เทศบาลนครนครศรีธรรมราช','เทศบาลนครภูเก็ต','เทศบาลเมืองควนลัง','โครงการชลประทานพังงา','องค์การบริหารส่วนตำบลหลายแห่งในภาคใต้'],
- 'restricted':['การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย เขื่อนรัชชประภา','การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย เขื่อนบางลาง','สถานีไฟฟ้าคลองแงะ จ.สงขลา','โรงไฟฟ้าชีวมวลเทพา','โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส'],
+ 'restricted':['การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย เขื่อนรัชชประภา','การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย เขื่อนบางลาง','สถานีไฟฟ้าคลองแงะ จ.สงขลา','โรงไฟฟ้าชีวมวลเทพา','โรงไฟฟ้า Prize of Wood อ.แว้ง จ.นราธิวาส'],
  'factory':['บจก.ไพร์ซ ออฟ วู้ด กรีน เอนเนอร์จี','โรงน้ำแข็ง อ.ละงู จ.สตูล','โรงไฟฟ้าชีวมวลเทพา']}
 # ผลงานจริง (คุณวินยืนยัน 13 ธ.ค. 2569: ลูกค้าอนุญาตให้ลงรูป แต่ต้องระบุว่าเป็นงานของที่ไหน)
 WORKS=[('welding','p/1161','เชื่อมท่อ HDPE แบบชนด้วยความร้อน พร้อมบันทึกค่า','สถานีไฟฟ้าคลองแงะ จ.สงขลา','ทีมช่างเตรียมเครื่องเชื่อมท่อ HDPE แบบชนในสถานีไฟฟ้า พร้อมบันทึกค่าการเชื่อมด้วย data logger'),
- ('pontoon','p/0421','สถานีสูบน้ำลอยน้ำบนทุ่น HDPE','โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส','แนวท่อบนทุ่นลอย HDPE กลางบ่อน้ำดิบ'),
+ ('pontoon','p/0421','สถานีสูบน้ำลอยน้ำบนทุ่น HDPE','โรงไฟฟ้า Prize of Wood อ.แว้ง จ.นราธิวาส','แนวท่อบนทุ่นลอย HDPE กลางบ่อน้ำดิบ'),
  ('cooling','p/1695','ท่อน้ำหล่อเย็น HDPE บนดาดฟ้า','โรงแรมเซ็นทารา หาดใหญ่ จ.สงขลา','เปลี่ยนท่อน้ำหล่อเย็นจากท่อเหล็กเป็นท่อ HDPE ต่อเข้าหอผึ่งเย็น'),
  ('fire','p/1516','หัวจ่ายน้ำดับเพลิงแล้วเสร็จ','สถานีไฟฟ้าคลองแงะ จ.สงขลา','หัวจ่ายน้ำดับเพลิงบนแนวท่อ HDPE ใต้ดิน หน้าลานอุปกรณ์ไฟฟ้าแรงสูง'),
  ('pump','p/1473','ติดตั้งเครื่องสูบน้ำทดแทน','กฟผ. บางลาง จ.ยะลา','เครื่องสูบน้ำชุดใหม่ในโรงสูบน้ำ'),
- ('construction','p/1546','อาคารน็อคดาวน์ 2 ชั้น','กปภ. สาขาเกาะสมุย จ.สุราษฎร์ธานี','อาคารสำเร็จรูป 2 ชั้น พร้อมระบบประปาและลานคอนกรีต'),
  ('pipe','p/0560','วางท่อ HDPE ในเขตสถานีไฟฟ้า','สถานีไฟฟ้าคลองแงะ จ.สงขลา','ทีมงานวางท่อ HDPE ลงร่องภายในลานอุปกรณ์ไฟฟ้าแรงสูง'),
  ('pontoon','p/1461','ทางเดินทุ่นลอยสู่โรงสูบน้ำลอยน้ำ','กฟผ. บางลาง จ.ยะลา','ตรวจเช็กเครื่องสูบน้ำบนโรงสูบน้ำลอยน้ำกลางอ่างเก็บน้ำ'),
  ('welding','p/1645','ข้องอ HDPE พร้อมวาล์วในห้องเครื่อง','โรงแรมเซ็นทารา หาดใหญ่ จ.สงขลา','ข้องอ HDPE ที่เชื่อมประกอบเอง ต่อเข้าระบบเดิม'),
- ('mep','p/0409','ตู้ควบคุมเครื่องสูบน้ำ','โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส','ตู้ควบคุมเครื่องสูบน้ำของระบบน้ำดิบ'),
+ ('mep','p/0409','ตู้ควบคุมเครื่องสูบน้ำ','โรงไฟฟ้า Prize of Wood อ.แว้ง จ.นราธิวาส','ตู้ควบคุมเครื่องสูบน้ำของระบบน้ำดิบ'),
  ('pump','p/0055','จุดสูบน้ำดิบริมแม่น้ำ','โรงน้ำแข็ง อ.ละงู จ.สตูล','จุดสูบน้ำดิบและแนวท่อเข้าโรงงาน'),
  ('procurement','p/1366','จัดหาเครื่องสูบน้ำชุดใหม่','กฟผ. บางลาง จ.ยะลา','เครื่องสูบน้ำชุดใหม่ก่อนติดตั้ง'),
- ('pipe','p/1556','เดินท่อประปาและท่อระบายน้ำอาคาร','กปภ. สาขาเกาะสมุย จ.สุราษฎร์ธานี','ท่อประปาและท่อระบายน้ำระหว่างอาคารน็อคดาวน์'),
- ('pontoon','work-sungaikolok','ทุ่นลอยน้ำ HDPE และท่อสูบน้ำดิบ','โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส','ทุ่นลอยน้ำ HDPE รองรับท่อสูบน้ำดิบกลางบ่อ พร้อมเชื่อมท่อ HDPE แบบชนด้วยความร้อนบนฝั่ง'),
- ('welding','work-sungaikolok-weld','เชื่อมท่อ HDPE แบบชนด้วยความร้อน','โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส','เชื่อมท่อ HDPE แบบชนด้วยความร้อนในพื้นที่โรงไฟฟ้า ก่อนวางลงแนวท่อ'),
- ('welding','work-sungaikolok-valve','ติดตั้งประตูน้ำบนแนวท่อ HDPE','โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส','ติดตั้งประตูน้ำและข้อต่อบนแนวท่อ HDPE ที่ฝังดิน'),
- ('welding','work-sungaikolok-tie','เชื่อมต่อท่อใหม่เข้ากับระบบเดิม','โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส','เชื่อมต่อท่อ HDPE ใหม่เข้ากับวาล์วและท่อเดิมของระบบ'),
- ('pontoon','work-sungaikolok-float','ทุ่นลอยพร้อมโครงรองรับเครื่องสูบน้ำดิบ','โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส','ประกอบทุ่นลอยและโครงรองรับเครื่องสูบน้ำดิบ ก่อนนำลงน้ำ'),
- ('pontoon','work-sungaikolok-pond','ทุ่นลอยน้ำ HDPE กลางบ่อน้ำดิบ','โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส','ทีมงานประกอบและยึดทุ่นลอยน้ำ HDPE สำหรับเครื่องสูบน้ำดิบกลางบ่อ'),
- ('welding','work-sungaikolok-team','ทีมช่างเตรียมเชื่อมท่อ HDPE','โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส','ทีมช่างเตรียมท่อ HDPE และเครื่องเชื่อมก่อนเชื่อมแบบชนด้วยความร้อน'),
+ ('pontoon','work-sungaikolok','ทุ่นลอยน้ำ HDPE และท่อสูบน้ำดิบ','โรงไฟฟ้า Prize of Wood อ.แว้ง จ.นราธิวาส','ทุ่นลอยน้ำ HDPE รองรับท่อสูบน้ำดิบกลางบ่อ พร้อมเชื่อมท่อ HDPE แบบชนด้วยความร้อนบนฝั่ง'),
+ ('welding','work-sungaikolok-weld','เชื่อมท่อ HDPE แบบชนด้วยความร้อน','โรงไฟฟ้า Prize of Wood อ.แว้ง จ.นราธิวาส','เชื่อมท่อ HDPE แบบชนด้วยความร้อนในพื้นที่โรงไฟฟ้า ก่อนวางลงแนวท่อ'),
+ ('welding','work-sungaikolok-valve','ติดตั้งประตูน้ำบนแนวท่อ HDPE','โรงไฟฟ้า Prize of Wood อ.แว้ง จ.นราธิวาส','ติดตั้งประตูน้ำและข้อต่อบนแนวท่อ HDPE ที่ฝังดิน'),
+ ('welding','work-sungaikolok-tie','เชื่อมต่อท่อใหม่เข้ากับระบบเดิม','โรงไฟฟ้า Prize of Wood อ.แว้ง จ.นราธิวาส','เชื่อมต่อท่อ HDPE ใหม่เข้ากับวาล์วและท่อเดิมของระบบ'),
+ ('pontoon','work-sungaikolok-float','ทุ่นลอยพร้อมโครงรองรับเครื่องสูบน้ำดิบ','โรงไฟฟ้า Prize of Wood อ.แว้ง จ.นราธิวาส','ประกอบทุ่นลอยและโครงรองรับเครื่องสูบน้ำดิบ ก่อนนำลงน้ำ'),
+ ('pontoon','work-sungaikolok-pond','ทุ่นลอยน้ำ HDPE กลางบ่อน้ำดิบ','โรงไฟฟ้า Prize of Wood อ.แว้ง จ.นราธิวาส','ทีมงานประกอบและยึดทุ่นลอยน้ำ HDPE สำหรับเครื่องสูบน้ำดิบกลางบ่อ'),
+ ('welding','work-sungaikolok-team','ทีมช่างเตรียมเชื่อมท่อ HDPE','โรงไฟฟ้า Prize of Wood อ.แว้ง จ.นราธิวาส','ทีมช่างเตรียมท่อ HDPE และเครื่องเชื่อมก่อนเชื่อมแบบชนด้วยความร้อน'),
  ('pump','work-banglang','ระบบปั๊มน้ำและท่อในห้องปั๊ม','กฟผ. บางลาง จ.ยะลา','งานระบบปั๊มน้ำ วาล์ว และท่อในห้องปั๊ม'),
  ('pump','work-centara','ปรับปรุงท่อและวาล์วห้องปั๊ม','โรงแรมเซ็นทารา หาดใหญ่ จ.สงขลา','งานเชื่อมต่อท่อและวาล์วในห้องปั๊มของอาคาร พร้อมตรวจรอยเชื่อม'),
  ('welding','work-khlongngae','วางและเชื่อมท่อ HDPE','สถานีไฟฟ้าคลองแงะ จ.สงขลา','ทีมวิศวกรตรวจหน้างานในสถานีไฟฟ้า งานเชื่อมท่อมีบันทึกค่าการเชื่อมด้วยเครื่องบันทึกข้อมูล'),
@@ -265,7 +263,7 @@ GFAQ=[('สิราภิวัฒน์ กรุ๊ป ให้บริก�
 PEOPLE=''.join(f'<g transform="translate({x} 300)"><circle cy="-62" r="11" fill="#e3b58e"/><path d="M-12 -74h24v-6a12 8 0 0 0-24 0z" fill="{"#fff" if i==1 else "#ffb020"}"/><rect x="-14" y="-50" width="28" height="36" rx="6" fill="#ff7a1a"/><rect x="-14" y="-38" width="28" height="4" fill="#e8eef4"/><rect x="-12" y="-14" width="10" height="14" fill="#1c2b3a"/><rect x="2" y="-14" width="10" height="14" fill="#1c2b3a"/></g>' for i,x in enumerate([90,250,410]))
 TANKS=''.join(f'<rect x="{40+i*150}" y="150" width="120" height="150" rx="10" fill="#13457a"/><rect x="{40+i*150}" y="200" width="120" height="100" fill="#2aa6d6" opacity=".85"/><ellipse cx="{100+i*150}" cy="150" rx="60" ry="12" fill="#1d5a96"/>' for i in range(3))
 ABOUTIMG=f'<svg viewBox="0 0 520 400" role="img" aria-label="ภาพวาดทีมงานที่โรงบำบัดน้ำ"><rect width="520" height="400" fill="#0a2d57"/><rect y="300" width="520" height="100" fill="#082545"/>{TANKS}<path d="M160 270h30M310 270h30" stroke="#111" stroke-width="10"/>{PEOPLE}</svg>'
-def collage(): return f'<div class="collage"><div class="main"><a href="project-sungai-kolok.html"><img src="assets/img/work-sungaikolok-pond.jpg" width="1600" height="1200" loading="lazy" alt="ทีมงาน สิราภิวัฒน์ กรุ๊ป ติดตั้งทุ่นลอยน้ำ HDPE กลางบ่อน้ำดิบ โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส"></a><span class="cr">โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส</span></div><div class="small"><a href="project-sungai-kolok.html"><img src="assets/img/work-sungaikolok-team-card.jpg" width="800" height="600" loading="lazy" alt="ทีมช่าง สิราภิวัฒน์ กรุ๊ป เตรียมเชื่อมท่อ HDPE โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส"></a></div><div class="tag"><b>2 สาขา</b><span>สงขลา · สตูล</span></div></div>'
+def collage(): return f'<div class="collage"><div class="main"><a href="project-sungai-kolok.html"><img src="assets/img/work-sungaikolok-pond.jpg" width="1600" height="1200" loading="lazy" alt="ทีมงาน สิราภิวัฒน์ กรุ๊ป ติดตั้งทุ่นลอยน้ำ HDPE กลางบ่อน้ำดิบ โรงไฟฟ้า Prize of Wood อ.แว้ง จ.นราธิวาส"></a><span class="cr">โรงไฟฟ้า Prize of Wood อ.แว้ง จ.นราธิวาส</span></div><div class="small"><a href="project-sungai-kolok.html"><img src="assets/img/work-sungaikolok-team-card.jpg" width="800" height="600" loading="lazy" alt="ทีมช่าง สิราภิวัฒน์ กรุ๊ป เตรียมเชื่อมท่อ HDPE โรงไฟฟ้า Prize of Wood อ.แว้ง จ.นราธิวาส"></a></div><div class="tag"><b>2 สาขา</b><span>สงขลา · สตูล</span></div></div>'
 
 def ldj(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False)+'</script>'
 def url(fn): return BASE+('' if fn=='index.html' else (fn[:-5] if fn.endswith('.html') else fn))
@@ -377,7 +375,7 @@ def banner(title,sub,trail,eye=''):
     return f'''<section class="pbanner"><div class="wrap"><nav class="crumb" aria-label="คุณอยู่ที่">{links}</nav>{e}<h1>{title}</h1><p>{sub}</p></div>
 <svg class="wave" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C240 0 480 0 720 22S1200 50 1440 18V50H0z" fill="var(--bg)"/></svg></section>'''
 
-SPHOTO={'welding':'p/1161','pipe':'p/0560','pump':'p/1473','fire':'p/1516','mep':'p/0409','cooling':'p/1695','pontoon':'p/0421','construction':'p/1546','procurement':'p/1366'}
+SPHOTO={'welding':'p/1161','pipe':'p/0560','pump':'p/1473','fire':'p/1516','mep':'p/0409','cooling':'p/1695','pontoon':'p/0421','construction':'p/pea1','procurement':'p/1366'}
 def cardimg(s):
     w=SPHOTO.get(s['id'])
     if not w: return scene(s["s"],s["h"])
@@ -456,12 +454,12 @@ def storyline(): return '<ol class="tl">'+''.join(f'<li><b>{a}</b><p>{b}</p></li
 SAFETY='เจ้าหน้าที่ความปลอดภัยในการทำงาน (จป.) ครบ 3 ระดับ คือ จป.หัวหน้างาน จป.เทคนิค และ จป.บริหาร'
 ABOUT_TXT='สิราภิวัฒน์ กรุ๊ป ออกแบบ ติดตั้ง และดูแลระบบท่อและระบบน้ำให้โรงงาน โรงพยาบาล โรงไฟฟ้า หน่วยงาน และกิจการในภาคใต้ ตั้งแต่ระบบท่อ HDPE PPR PVC เหล็กและสแตนเลส ระบบประปาและปั๊มน้ำ ระบบดับเพลิง ระบบบำบัดน้ำเสีย งานเครื่องกลไฟฟ้า ไปจนถึงงานก่อสร้างที่มาคู่กัน โดยทีมวิศวกรและช่างที่ดูแลงานตั้งแต่วันสำรวจจนถึงวันส่งมอบ'
 
-HEROIMG=[('p/hero-0421','โรงไฟฟ้าสุไหงโก-ลก จ.นราธิวาส'),('p/hero-1461','กฟผ. บางลาง จ.ยะลา'),('p/hero-1058','สถานีไฟฟ้าคลองแงะ จ.สงขลา')]
+HEROIMG=[('p/hero-0421','โรงไฟฟ้า Prize of Wood อ.แว้ง จ.นราธิวาส'),('p/hero-1461','กฟผ. บางลาง จ.ยะลา'),('p/hero-1058','สถานีไฟฟ้าคลองแงะ จ.สงขลา')]
 RS='พระบาทสมเด็จพระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดชมหาราช บรมนาถบพิตร'
-SLIDES=[('drop','ศาสตร์พระราชา','ต้องมีน้ำบริโภค น้ำใช้ น้ำเพื่อการเพาะปลูก เพราะว่าชีวิตอยู่ที่นั่น ถ้ามีน้ำคนอยู่ได้ ถ้าไม่มีน้ำคนอยู่ไม่ได้','พระราชดำรัส '+RS+'|17 มีนาคม 2529','เราน้อมนำแนวพระราชดำรัสมาเป็นโจทย์ของทุกงาน เพื่อให้โรงงาน โรงพยาบาล หน่วยงาน และชุมชนในภาคใต้ มีน้ำใช้อย่างทั่วถึง','services.html','ดูบริการทั้งหมด'),
- ('weld','ศาสตร์พระราชา','การพัฒนาแหล่งน้ำนั้น ในหลักใหญ่ ก็คือการควบคุมน้ำให้ได้ดังประสงค์ทั้งปริมาณและคุณภาพ','พระราชดำรัส '+RS+'|11 ธันวาคม 2538','เราวัดปริมาณน้ำและตรวจคุณภาพน้ำก่อนออกแบบ และทดสอบแรงดันก่อนส่งมอบทุกงาน','service-welding.html','ดูงานระบบท่อ HDPE'),
- ('team','ศาสตร์พระราชา','เข้าใจ เข้าถึง พัฒนา','หลักการทรงงาน '+RS,'เราทำความเข้าใจโจทย์และหน้างาน พูดคุยกับทุกคนที่เกี่ยวข้อง แล้ววางแผนให้ทุกฝ่ายเห็นตรงกันก่อนเริ่มงาน','about.html#management','ดูวิธีบริหารงาน')]
-slides=''.join(f'<div class="slide ph" role="group" aria-roledescription="สไลด์" aria-label="{n+1} จาก {len(SLIDES)}"><img class="bgp" src="assets/img/{HEROIMG[n][0]}.jpg" alt="" {'fetchpriority="high"' if n==0 else 'loading="lazy"'}><a class="hcr" href="project-{["sungai-kolok","bang-lang","khlong-ngae"][n]}.html">{HEROIMG[n][1]} · ดูโครงการ →</a><div class="wrap"><blockquote class="rq"><p>“{q}”</p><cite>{c.replace("|","<br>")}</cite></blockquote><p>{p}</p><div class="cta"><a class="pill p-pri" href="contact.html#quote">{svgi("cal")}นัดสำรวจหน้างาน</a><a class="pill p-out" href="{lk}">{lt} →</a></div></div></div>' for n,(i,b,q,c,p,lk,lt) in enumerate(SLIDES))
+SLIDES=[('ออกแบบจากหน้างานจริง ติดตั้งตามแบบ ทดสอบก่อนส่งมอบ','เราสำรวจหน้างานและวัดปริมาณน้ำก่อนออกแบบ เพื่อให้ระบบพอดีกับการใช้งานของโรงงาน โรงพยาบาล หน่วยงาน และชุมชนในภาคใต้','services.html','ดูบริการทั้งหมด'),
+ ('งานท่อที่ตรวจสอบได้ ตั้งแต่รอยเชื่อมจนถึงวันส่งมอบ','เชื่อมท่อด้วยเครื่องตามขั้นตอน และทดสอบแรงดันก่อนส่งมอบงาน','service-welding.html','ดูงานระบบท่อ HDPE'),
+ ('วางแผนชัดเจน ดูแลครบตั้งแต่วันสำรวจถึงวันส่งมอบ','เราทำความเข้าใจโจทย์ พูดคุยกับทุกคนที่เกี่ยวข้อง แล้ววางแผนให้ทุกฝ่ายเห็นตรงกันก่อนเริ่มงาน','about.html#management','ดูวิธีบริหารงาน')]
+slides=''.join(f'<div class="slide ph" role="group" aria-roledescription="สไลด์" aria-label="{n+1} จาก {len(SLIDES)}"><img class="bgp" src="assets/img/{HEROIMG[n][0]}.jpg" alt="" {'fetchpriority="high"' if n==0 else 'loading="lazy"'}><a class="hcr" href="project-{["sungai-kolok","bang-lang","khlong-ngae"][n]}.html">{HEROIMG[n][1]} · ดูโครงการ →</a><div class="wrap"><div class="rq"><p>{q}</p></div><p>{p}</p><div class="cta"><a class="pill p-pri" href="contact.html#quote">{svgi("cal")}นัดสำรวจหน้างาน</a><a class="pill p-out" href="{lk}">{lt} →</a></div></div></div>' for n,(q,p,lk,lt) in enumerate(SLIDES))
 dots=''.join(f'<button aria-label="ไปสไลด์ {n+1}"></button>' for n in range(len(SLIDES)))
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'projects.py'),encoding='utf-8').read())
@@ -476,7 +474,7 @@ def plink(im,inner,cls='imgl'):
     p=projof(im)
     return f'<a class="{cls}" href="{pfile(p)}" aria-label="ดูโครงการ {p["short"]}">{inner}</a>' if p else inner
 def byproject(): return ''.join(f'<div class="pjg"><div class="head-row"><div><h3>{p["short"]}</h3><p>เจ้าของโครงการ: {p["client"]} · จ.{p["prov"]}</p></div><a class="pill p-ghost" href="{pfile(p)}">ดูโครงการ ({len(p["photos"])} ภาพ) →</a></div><div class="pjg-row">'+''.join(f'<a href="{pfile(p)}"><img src="assets/img/p/{n}-card.jpg" width="800" height="600" loading="lazy" alt="{c} {p["place"]} ผลงานบริษัท สิราภิวัฒน์ กรุ๊ป"></a>' for n,c in p['photos'][:4])+'</div></div>' for p in PROJ)
-def ownerlist(): return '<div class="owners">'+''.join(f'<a class="own" href="project-{p["id"]}.html"><img src="assets/img/p/{p["cover"]}-card.jpg" width="800" height="600" loading="lazy" alt="{p["short"]}"><div><small>เจ้าของโครงการ</small><b>{p["client"]}</b><span>{p["short"]}</span><em>จ.{p["prov"]} · {p["period"]}</em></div></a>' for p in PROJ)+'</div>'
+def ownerlist(): return '<div class="owners">'+''.join(f'<a class="own" href="project-{p["id"]}.html"><img src="assets/img/p/{p["cover"]}-card.jpg" width="800" height="600" loading="lazy" alt="{p["short"]}"><div><small>เจ้าของโครงการ</small><b>{p["client"]}</b><span>{p["short"]}</span><em>{" · ".join(x for x in ["จ."+p["prov"],p["period"]] if x)}</em></div></a>' for p in PROJ)+'</div>'
 pages['index.html']=('บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด | ระบบท่อ ประปา ดับเพลิง บำบัดน้ำเสีย ภาคใต้','บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด วิศวกรรมระบบท่อและระบบน้ำในภาคใต้ รับวางท่อ HDPE PPR PVC ประปาและปั๊มน้ำ ระบบดับเพลิง บำบัดน้ำเสีย และงานเครื่องกลไฟฟ้า สงขลา สตูล',f'''
 <section class="hometop"><div class="wrap"><div class="eye">สินค้าและบริการ</div><h1>รับเชื่อมและวางท่อ HDPE งานระบบน้ำ และจำหน่ายท่อพร้อมอุปกรณ์</h1><p class="sub">สำหรับฝ่ายจัดซื้อภาคเอกชนและหน่วยงานราชการในภาคใต้ ส่งแบบหรือรายการวัสดุมาเพื่อขอใบเสนอราคาได้</p><div class="cta"><a class="pill p-pri" href="contact.html#quote">{svgi('doc')}ขอใบเสนอราคา</a><a class="pill p-ghost" href="#projects">ดูผลงานและเจ้าของโครงการ ↓</a></div></div></section>
 <section class="alt" id="services"><div class="wrap"><div class="head-row"><div><h2>บริการของเรา</h2></div><a class="pill p-ghost" href="services.html">ดูบริการทั้งหมด →</a></div><div class="gap30"></div>{cards(CORE)}</div></section>
@@ -615,7 +613,7 @@ pages['profile.html']=('ข้อมูลบริษัท Company Profile | �
 <h2 id="p11">11. ติดต่อ</h2><p>{HQ} · โทร <a href="tel:{TEL1}">{PHONE1}</a> · อีเมล <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 </div></section>
 {band()}''',crumbs_ld([('about.html','เกี่ยวกับเรา'),('profile.html','ข้อมูลบริษัท')]))
-pages['portfolio.html']=('ผลงานระบบท่อ HDPE ระบบน้ำ ปั๊ม ดับเพลิง ภาคใต้ | สิราภิวัฒน์ กรุ๊ป','ผลงานของ บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด ปี 2569: ท่อน้ำดับเพลิง HDPE สถานีไฟฟ้าคลองแงะ สถานีสูบน้ำลอยน้ำ โรงไฟฟ้าสุไหงโก-ลก เปลี่ยนเครื่องสูบน้ำ กฟผ. บางลาง ท่อน้ำหล่อเย็น HDPE โรงแรม และอื่น ๆ พร้อมภาพหน้างานทุกขั้น',
+pages['portfolio.html']=('ผลงานระบบท่อ HDPE ระบบน้ำ ปั๊ม ดับเพลิง ภาคใต้ | สิราภิวัฒน์ กรุ๊ป','ผลงานของ บริษัท สิราภิวัฒน์ กรุ๊ป จำกัด ปี 2569: ท่อน้ำดับเพลิง HDPE สถานีไฟฟ้าคลองแงะ สถานีสูบน้ำลอยน้ำ โรงไฟฟ้า Prize of Wood เปลี่ยนเครื่องสูบน้ำ กฟผ. บางลาง ท่อน้ำหล่อเย็น HDPE โรงแรม และอื่น ๆ พร้อมภาพหน้างานทุกขั้น',
  banner('ผลงานของเรา','กดที่โครงการเพื่อดูภาพหน้างาน ขั้นตอนงาน และข้อมูลโครงการ',[('portfolio.html','ผลงาน')],'ผลงาน')+f'''
 <section><div class="wrap">{proof()}{pjcards()}</div></section>
 <section class="alt"><div class="wrap"><div class="eye">PROJECT LIST</div><h2>ตารางผลงานที่มีภาพประกอบ</h2><p class="sub">ผลงานอื่นของกลุ่มบริษัทดูได้ที่รายชื่อหน่วยงานด้านล่าง</p>{pjtable()}</div></section>
@@ -626,11 +624,11 @@ for p in PROJ:
     trail=[('portfolio.html','ผลงาน'),(pfile(p),p['short'])]
     sv='<span class="ftags">'+''.join(f'<a href="{sfile(SV[x])}">{SV[x]["short"]}</a>' for x in p['svc'])+'</span>'
     fval=lambda b:'<ol class="flist">'+''.join(f'<li>{x}</li>' for x in b)+'</ol>' if isinstance(b,list) else b
-    facts='<div class="tbl"><table class="facts"><tbody>'+''.join(f'<tr><th scope="row">{a}</th><td>{fval(b)}</td></tr>' for a,b in [('ผู้ว่าจ้าง / เจ้าของพื้นที่',p['client']),('สถานที่',p['place']),('ช่วงเวลา',p['period']),('สถานะ',p['status'])]+p['facts']+[('งานที่เกี่ยวข้อง',sv)])+'</tbody></table></div>'
+    facts='<div class="tbl"><table class="facts"><tbody>'+''.join(f'<tr><th scope="row">{a}</th><td>{fval(b)}</td></tr>' for a,b in [('ผู้ว่าจ้าง / เจ้าของพื้นที่',p['client']),('สถานที่',p['place']),('ช่วงเวลา',p['period']),('สถานะ',p['status'])]+p['facts']+[('งานที่เกี่ยวข้อง',sv)] if b)+'</tbody></table></div>'
     tl='<ol class="tl">'+''.join(f'<li><small>{d}</small><b>{t}</b>'+(f'<img src="assets/img/p/{n}-card.jpg" width="800" height="600" loading="lazy" alt="{t} {p["place"]}">' if n else '')+'</li>' for d,t,n in p['steps'])+'</ol>'
     gal='<div class="pgrid gal">'+''.join(pjfig(n,c,p['place']) for n,c in p['photos'])+''.join(f'<figure class="pc"><a href="assets/img/{w[1]}.jpg" target="_blank" rel="noopener" aria-label="ดูรูปใหญ่: {w[2]}"><img src="assets/img/{w[1]}-card.jpg" width="800" height="600" loading="lazy" alt="{w[2]} {w[3]} ผลงานบริษัท สิราภิวัฒน์ กรุ๊ป"></a><figcaption class="cap"><h3>{w[2]}</h3><p>{credit(w[3])}</p></figcaption></figure>' for w in WORKS if w[1] in p.get('extra',[]))+'</div>'
     others=[x['id'] for x in PROJ if x['id']!=p['id'] and set(x['svc'])&set(p['svc'])][:3] or [x['id'] for x in PROJ if x['id']!=p['id']][:3]
-    pld=ldj({"@context":"https://schema.org","@type":"CreativeWork","name":p['h'],"description":p['sum'],"url":url(pfile(p)),"creator":{"@id":BASE+"#org"},"locationCreated":{"@type":"Place","name":p['place']},"dateCreated":p['year'] and '2026',"image":[{"@type":"ImageObject","contentUrl":BASE+f"assets/img/p/{n}.jpg","caption":c,"creditText":credit(p['place']),**imgmeta()} for n,c in p['photos'][:6]]})
+    pld=ldj({"@context":"https://schema.org","@type":"CreativeWork","name":p['h'],"description":p['sum'],"url":url(pfile(p)),"creator":{"@id":BASE+"#org"},"locationCreated":{"@type":"Place","name":p['place']},**({"dateCreated":"2026"} if p['year'] else {}),"image":[{"@type":"ImageObject","contentUrl":BASE+f"assets/img/p/{n}.jpg","caption":c,"creditText":credit(p['place']),**imgmeta()} for n,c in p['photos'][:6]]})
     pages[pfile(p)]=(f'{p.get("tt") or p["short"]} | ผลงาน สิราภิวัฒน์ กรุ๊ป',f'{p["h"]} {p["sum"][:110]}',
      banner(p['h'],p['sum'],trail,p['status'])+f'''
 <section><div class="wrap sd"><div class="sdimg"><figure class="ph"><img src="assets/img/p/{p["cover"]}.jpg" alt="{p["photos"][0][1]} {p["place"]}"><figcaption>{credit(p["place"])}</figcaption></figure></div><div><div class="eye">PROJECT FACTS</div><h2>ข้อมูลโครงการ</h2>{facts}</div></div></section>
@@ -740,7 +738,7 @@ _SRPEDIA='<svg viewBox="0 0 640 300" role="img" aria-label="ภาพวาด�
 _SN=[('300 – 600','SN4, SN6, SN8, SN10, SN12.5, SN16'),('700','SN4, SN6, SN8, SN10'),('800 – 1,000','SN4, SN6, SN8, SN10, SN12.5'),('1,200 – 2,600','SN4, SN6, SN8, SN10'),('2,800 – 3,000','SN4, SN6, SN8')]
 HATYAI=f'''<section class="alt" id="hatyai"><div class="wrap"><div class="eye">HDPE HAT YAI</div><h2>ท่อ HDPE หาดใหญ่ ซื้อท่อ เชื่อม และวางท่อ จบในทีมเดียว</h2><p class="sub">สำนักงานใหญ่ของเราอยู่ ต.ท่าช้าง อ.บางกล่ำ จ.สงขลา ติดกับหาดใหญ่ รับจัดหาท่อ HDPE และข้อต่อตาม BOQ ส่งถึงหน้างานในหาดใหญ่ สงขลา และจังหวัดภาคใต้</p><ul class="ticks"><li><b>ซื้อท่อ</b> · ท่อ HDPE PE100 ข้อต่อ วาล์ว และอุปกรณ์ เสนอราคาแยกรายการ <a href="#hdpe">ดูวิธีเลือกคลาสท่อ</a></li><li><b>เชื่อมและวางท่อ</b> · เชื่อมชนและเชื่อมไฟฟ้า ทดสอบแรงดันก่อนส่งมอบ <a href="service-welding.html">บริการเชื่อมท่อ HDPE</a></li><li><b>เช่าเครื่องเชื่อม</b> · สำหรับช่างและผู้รับเหมาที่ติดตั้งเอง</li><li><b>งานจริงในสงขลา</b> · <a href="project-khlong-ngae.html">วางท่อ HDPE ระบบน้ำดับเพลิง สถานีไฟฟ้าคลองแงะ</a></li></ul><p style="margin-top:18px"><a class="pill p-pri" href="tel:{TEL1}">โทร {PHONE1}</a> &nbsp; <a href="{MAPHQ}" target="_blank" rel="noopener">ดูแผนที่สำนักงาน</a></p></div></section>'''
 _PSV=SV['procurement']
-_PPH=[('p/1556','ท่อประปาและท่อระบายน้ำ','กปภ. สาขาเกาะสมุย'),('p/1366','เครื่องสูบน้ำที่จัดหาใหม่','กฟผ. บางลาง'),('work-sungaikolok-valve','ประตูน้ำบนแนวท่อ HDPE','โรงไฟฟ้าสุไหงโก-ลก')]
+_PPH=[('p/dma1','บ่อมาตรวัดน้ำ DMA','กปภ. สาขาหาดใหญ่'),('p/1366','เครื่องสูบน้ำที่จัดหาใหม่','กฟผ. บางลาง'),('work-sungaikolok-valve','ประตูน้ำบนแนวท่อ HDPE','โรงไฟฟ้า Prize of Wood')]
 _PHOTOS='<div class="arts">'+''.join(f'<figure class="art"><span class="cov">{plink(w,f'<img src="assets/img/{w}-card.jpg" width="800" height="600" loading="lazy" alt="{t} งาน{pl} ผลงานบริษัท สิราภิวัฒน์ กรุ๊ป">')}</span><b>{t}</b><small>จากงาน {pl}</small></figure>' for w,t,pl in _PPH)+'</div>'
 _JUMP=''.join(f'<a class="pill p-ghost" href="#{a}">{t}</a>' for a,t in [('supply','สินค้าทุกหมวด'),('srpe','ท่อ SRPE'),('hdpe','ท่อ HDPE'),('rent','เช่าเครื่องมือ')])
 pages['products.html']=(f'{_PSV["tt"]} | สิราภิวัฒน์ กรุ๊ป',f'ท่อ HDPE หาดใหญ่ สงขลา ซื้อท่อ เชื่อม วางท่อ {_PSV["p"]} โทร {PHONE1}',
@@ -775,6 +773,8 @@ _ico=base64.b64encode(open(f'{OUT}/assets/img/icon-192.png','rb').read()).decode
 open(f'{OUT}/assets/favicon.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><image width="192" height="192" href="data:image/png;base64,{_ico}"/></svg>')
 INDEXNOW_KEY='358bd514668ebe5b58b85f615e818373'
 open(f'{OUT}/{INDEXNOW_KEY}.txt','w').write(INDEXNOW_KEY)
+# โครงการที่ถอดออก: ลิงก์เก่าพาไปหน้าผลงาน
+open(f'{OUT}/project-samui-knockdown.html','w').write(f'<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>ย้ายไปหน้าผลงาน</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=portfolio"><link rel="canonical" href="{url("portfolio.html")}"></head><body><a href="portfolio">ผลงานของเรา</a></body></html>')
 # ลิงก์เก่า service-procurement ย้ายมาหน้าสินค้า
 open(f'{OUT}/service-procurement.html','w').write(f'<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>ย้ายไปหน้าสินค้า</title><meta http-equiv="refresh" content="0; url=products"><link rel="canonical" href="{url("products.html")}"></head><body><a href="products">ไปหน้าสินค้า</a></body></html>')
 _nf=cleanlinks(page('404.html','ไม่พบหน้านี้ | สิราภิวัฒน์ กรุ๊ป','ไม่พบหน้าที่คุณค้นหา','<section class="sec"><div class="wrap" style="text-align:center;padding:60px 0"><p class="lead"><b>404</b></p><h1>ไม่พบหน้าที่คุณค้นหา</h1><p class="lead">ลิงก์อาจถูกย้ายหรือพิมพ์ผิด ลองเริ่มจากหน้าแรก หรือติดต่อเราโดยตรง</p><p><a class="pill p-pri" href="index.html">กลับหน้าแรก</a> <a class="pill p-ghost" href="contact.html">ติดต่อเรา</a></p></div></section>'))
