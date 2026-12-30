@@ -761,3 +761,4 @@ html.navopen .fab{display:none}
 .pd-cats{grid-template-columns:1fr;gap:10px}.pd-cat{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:start}.pd-cat .pd-pic{padding:6px}.pd-cat ul{display:none}
 .pd-bar{bottom:calc(76px + env(safe-area-inset-bottom))}.pd-on .totop,.pd-on .fab{display:none}}
 @media print{.pd-bar,.pd-nav,.pd-find{display:none!important}}
+.goods b .tw{font-size:inherit;color:inherit}
