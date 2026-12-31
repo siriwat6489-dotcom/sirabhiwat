@@ -31,8 +31,7 @@ OTHER=['ปั๊มน้ำและอะไหล่','ถังเก็บ
 def _hit(c,i): return f'<li data-k="{_q(" | ".join([i["name"],i["en"],c["h"],*i["std"],_sizetext(i),i.get("keys","") or ""]).lower())}"><a href="{cfile(c)}#{i["id"]}"><b>{i["name"]}</b><span>{c["h"]}</span></a></li>'
 def _catcard(c):
     return f'''<div class="pd-cat"><a class="pd-pic" href="{cfile(c)}" tabindex="-1" aria-hidden="true">{art(c['art'])}</a><div><h3><a href="{cfile(c)}">{c['h']}</a></h3><ul>{''.join(f'<li><a href="{cfile(c)}#{i["id"]}">{i["name"]}</a></li>' for i in c['items'][:5])}</ul><a class="pd-all" href="{cfile(c)}">ดูทั้ง {len(c['items'])} รายการ →</a></div></div>'''
-SUPPLY_HTML=f'''<section id="supply"><div class="wrap"><div class="eye">PRODUCTS</div><h2>สินค้าที่เราจำหน่าย</h2><p class="sub">ดูขนาดและมาตรฐานได้ทุกรายการ แตะเลือกสิ่งที่ต้องใช้ แล้วส่งขอใบเสนอราคาในครั้งเดียว</p>
+SUPPLY_HTML=f'''<section id="supply"><div class="wrap"><h2>สินค้าที่เราจำหน่าย</h2><p class="sub">ดูขนาดและมาตรฐานได้ทุกรายการ แตะเลือกสิ่งที่ต้องใช้ แล้วส่งขอใบเสนอราคาในครั้งเดียว</p>
 <div class="pd-find" hidden><label for="pdq">ค้นหาสินค้า</label><input id="pdq" type="search" autocomplete="off" placeholder="เช่น HDPE 160, ประตูน้ำ, มอก. 982"><p id="pdn" role="status"></p><ul id="pdr" hidden>{''.join(_hit(c,i) for c in PCATS for i in c['items'])}</ul></div>
 <div class="pd-cats">{''.join(_catcard(c) for c in PCATS)}</div>
 <p class="pd-other"><b>สินค้าอื่นที่จัดหาได้</b> {' · '.join(OTHER)} <a href="{QUOTE_URL}">ส่งรายการมาถามได้</a></p></div></section>'''
-HOMESUP='<section id="goods"><div class="wrap"><h2>สินค้าที่จำหน่าย</h2><div class="goods">'+''.join(f'<a href="{cfile(c)}"><b>{c["h"]}</b><span>{c["lead"]}</span></a>' for c in PCATS)+'</div><p class="cnote">มี<a href="products.html#srpe">ท่อ SRPE</a> และ<a href="products.html#rent">เครื่องมือให้เช่า</a> ดูรายละเอียดที่หน้าสินค้า</p></div></section>'
