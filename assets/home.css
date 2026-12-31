@@ -152,7 +152,8 @@
 .hm .h-st b{flex:none;width:52px;height:52px;border-radius:50%;background:var(--j);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:600}
 .hm .h-st p{font-size:16px}
 .hm .h-mis .h-w{gap:56px}
-.hm .h-mis img{border-radius:28px}
+.hm .h-mis img{border-radius:28px;aspect-ratio:1.25;object-fit:cover}
+.hm .h-im{display:flex;flex:1 1 0;min-height:300px}.hm .h-im img{flex:1 1 auto;height:100%;min-height:0}
 .hm .h-kn{text-decoration:none;display:flex;flex-direction:column;gap:14px}
 .hm .h-kn h3{font-size:19px;line-height:1.5}
 .hm .h-rd{margin-top:auto;font-weight:600;color:var(--t)}
@@ -183,6 +184,7 @@
  .hm .h-tb{grid-template-columns:repeat(3,1fr);gap:6px;padding:10px}
  .hm .h-tb button{flex-direction:column;text-align:center;gap:6px;padding:10px 4px;border-radius:16px;font-size:14.5px;line-height:1.35;justify-content:flex-start}
  .hm .h-tp img,.hm .h-tp .h-dr{height:auto;flex:none;min-height:0;aspect-ratio:1.5}
+ .hm .h-im{flex:none;min-height:0}
  .hm .h-tp article>div{padding:16px 18px 20px}
  .hm .h-tp h3{font-size:21px}
  .hm .h-tp .h-cta{display:grid;grid-template-columns:1fr 1fr}

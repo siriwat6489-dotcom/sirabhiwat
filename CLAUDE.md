@@ -8,6 +8,9 @@
 - สินค้า: แก้ที่ `content/products.json` (หมวด > สินค้า > มาตรฐาน/ขนาด, `hide:true` = ซ่อน) ได้หน้า `products` และ `product-<หมวด>` เอง; `src/products.py` = แม่แบบ, `src/prodart.py` = ภาพวาด, `assets/products.js` = ค้นหาและรายการขอราคา (ส่งต่อเข้าฟอร์มติดต่อ); ห้ามใส่ราคา ชื่อร้าน ชื่อผู้ผลิต
 - `src/articles.py`, `src/projects.py` = ตัวอ่าน JSON เหล่านั้น (ต่อท้าย `ART.append(...)` แบบเดิมยังได้ แล้วรัน `python3 -I tools/backoffice.py absorb` ย้ายเข้า JSON)
 - `tools/backoffice.py` + `.github/workflows/backoffice.yml` = รับงานที่อนุมัติจากหลังบ้าน (ไม่ทำงานจนกว่าจะตั้ง `BACKOFFICE_URL`)
+- หน้าแรก: `src/home.py` (เนื้อหา), `assets/home.css` (คลาสขึ้นต้น `h-`), `assets/home.js`, แผนที่ `src/map-south.json`; สีและปุ่มของทั้งเว็บ = ท้ายไฟล์ `assets/style.css` หัวข้อ "ธีมแบบรวม"
+- คำไทยตกบรรทัดกลางคำ: เพิ่มคำใน `src/thaiwrap.py` แล้ว build ใหม่
+- ฉบับทดลองให้ดูก่อนขึ้นเว็บจริง: `python3 -I tools/preview.py <โฟลเดอร์>`; รูปแชร์ลิงก์ของบริษัทวาดจาก `tools/og-company.html`
 - รูป: `assets/img/` (ยาวสุด 1280px q70-72, ลบ EXIF/GPS, `-card.jpg` = 800x600)
 - รูปตัวอย่างตอนแชร์ลิงก์: `assets/img/og/` สร้างด้วย `python3 tools/ogimg.py <เลขรูป>` เมื่อเปลี่ยนรูปปกหน้าผลงาน/บริการ/บทความ
 - ลิงก์ภายในเขียน `xxx.html` ได้ ระบบแปลงเป็นแบบไม่มี .html ให้เอง; ห้ามลบไฟล์ `CNAME`
