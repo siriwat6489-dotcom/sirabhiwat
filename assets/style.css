@@ -887,3 +887,5 @@ footer .copy{color:var(--mute);border-color:var(--line)}
  .mbar{background:#fff;box-shadow:0 -1px 0 var(--line)}
  .mbar a,.mbar a.ln{color:var(--navy)}.mbar a.ln svg path:last-child{fill:#fff}.mbar a.go{color:#1d1406}
 }
+.ln-box .ln-ok{font-weight:600;color:var(--pri)}.ln-main{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0}
+.ln-main .pill{flex:1 1 140px;min-width:0;padding:0 14px;justify-content:center;text-decoration:none}.ln-box .ln-row .pill{flex:1 1 0;min-width:0;width:auto;margin:0;padding:0 10px;justify-content:center}
