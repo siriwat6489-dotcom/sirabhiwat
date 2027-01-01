@@ -1,6 +1,38 @@
 // remember where the visitor came from (utm or referrer), sent with the form in the 'page' field
 (()=>{try{if(sessionStorage.getItem('src'))return;const q=new URLSearchParams(location.search);let r=['utm_source','utm_medium','utm_campaign'].map(k=>q.get(k)).filter(Boolean).join('/');if(!r&&document.referrer){const h=new URL(document.referrer).hostname;if(h!==location.hostname)r=h}sessionStorage.setItem('src',(r||'direct').slice(0,80))}catch(e){}})();
 const srcTag=()=>{try{return ' | มาจาก: '+(sessionStorage.getItem('src')||'direct')}catch(e){return ''}};
+// ส่งรายการเข้า LINE บริษัท: เปิดกล่องที่คัดลอกรายการให้ก่อน แล้วค่อยกดเปิดแชต
+// LINE อาจไม่พิมพ์ข้อความให้ (ยังไม่เป็นเพื่อน, เปิดจากในแอปอื่น) ลูกค้าจึงต้องวางเองได้เสมอ
+// LINE บนคอมไม่รองรับลิงก์เปิดแชตพร้อมข้อความ: https://developers.line.biz/en/docs/messaging-api/using-line-url-scheme
+// plain=true คือปุ่มแอดไลน์ทั่วไป: มีรายการค้างอยู่ให้เปิดกล่อง ไม่มีก็พาไปเพิ่มเพื่อนตามเดิม
+window.quoteList=()=>{try{return (JSON.parse(localStorage.getItem('sbq'))||[]).map((o,i)=>`${i+1}. ${o.n}${o.s?' '+o.s:''}${o.q?' จำนวน '+o.q:''}`).join('\n')}catch(e){return ''}};
+window.lineBtn=(a,get,plain)=>{const b=document.body.dataset;
+ if(!plain){a.href='#';a.setAttribute('role','button');a.removeAttribute('target')}
+ a.addEventListener('click',e=>{const t=get();if(!t){if(!plain)e.preventDefault();return}
+  e.preventDefault();
+  const phone=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
+  const copy=()=>{try{return navigator.clipboard.writeText(t)}catch(x){return Promise.reject(x)}};
+  const el=(n,x,c)=>{const y=document.createElement(n);if(x)y.textContent=x;if(c)y.className=c;return y};
+  const link=(x,h,c)=>{const y=el('a',x,c);y.href=h;y.rel='noopener';return y};
+  const d=el('dialog','','ln-box'),ta=el('textarea'),ok=el('p','กำลังคัดลอกข้อความ...','ln-ok'),ol=el('ol'),row=el('div','','ln-row'),cp=el('button','คัดลอกอีกครั้ง','pill p-ghost'),cl=el('button','ปิด','pill p-ghost');
+  const done=()=>{ok.textContent='คัดลอกรายการให้แล้ว'},fail=()=>{ok.textContent='คัดลอกอัตโนมัติไม่ได้ กรุณาเลือกข้อความด้านล่างแล้วคัดลอก';ta.focus();ta.select()};
+  ta.value=t;ta.readOnly=true;ta.rows=5;ta.setAttribute('aria-label','ข้อความที่จะส่งทาง LINE');
+  d.append(el('h3','ส่งรายการทาง LINE'),ok);
+  if(phone){
+   let q=encodeURIComponent(t);if(q.length>5000)q=encodeURIComponent('ขอราคาตามรายการ (วางข้อความที่คัดลอกไว้ต่อจากนี้)');
+   const main=el('div','','ln-main'),chat=link('2. เปิดแชตบริษัท','https://line.me/R/oaMessage/'+encodeURIComponent(b.line)+'/?'+q,'pill p-line');
+   chat.addEventListener('click',()=>{copy().catch(()=>{})});
+   main.append(link('1. เพิ่มเพื่อน',b.lineAdd,'pill p-ghost'),chat);
+   ol.append(el('li','ยังไม่เป็นเพื่อน กด “เพิ่มเพื่อน” แล้วกลับมาที่หน้านี้'),el('li','กด “เปิดแชตบริษัท” แล้วกดส่ง'),el('li','ถ้าช่องพิมพ์ว่าง ให้แตะค้างที่ช่องพิมพ์ แล้วกด “วาง”'));
+   d.append(main,ol,ta);
+  }else{
+   if(b.lineQr){const img=el('img');img.src=b.lineQr;img.alt='QR เพิ่มเพื่อน LINE บริษัท';img.width=img.height=180;d.append(img)}
+   ol.append(el('li','สแกน QR ด้วยมือถือ เพื่อเพิ่มเพื่อน LINE บริษัท (ถ้าเป็นเพื่อนแล้ว ข้ามได้)'),el('li','เปิดแชตบริษัทใน LINE บนคอม วางข้อความ (Ctrl+V) แล้วกดส่ง'));
+   d.append(ol,ta);
+  }
+  cp.type=cl.type='button';row.append(cl,cp);cp.onclick=()=>copy().then(done,fail);cl.onclick=()=>d.close();d.addEventListener('close',()=>d.remove());
+  d.append(row);document.body.append(d);d.showModal();d.scrollTop=0;copy().then(done,fail);
+ })};
 {
 const $=id=>document.getElementById(id);
 const post=(u,d)=>fetch(u,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)});
@@ -48,14 +80,18 @@ if(f){
   mail()});
  $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('cp').textContent='คัดลอกแล้ว'}catch(err){$('cp').textContent='คัดลอกไม่ได้ กรุณาเลือกข้อความด้านบนเอง'}});
  show(0,false);
+ // ปุ่มส่งทาง LINE ในฟอร์มขอราคา: ต้องเลือกประเภทงานก่อน ชื่อกับเบอร์ไม่บังคับ เพราะแชตบอกตัวตนอยู่แล้ว
+ f.querySelectorAll('.ln-send').forEach(a=>lineBtn(a,()=>{if(!ok(0)){show(0,true);return ''}return text().split('\n').filter(x=>!/: -?$/.test(x)).join('\n')}));
  // รายการขอราคาจากหน้าสินค้า (assets/products.js): เติมลงช่องรายละเอียดให้ ลูกค้าแก้ได้ก่อนส่ง
  if(sv==='procurement'){
   let l=[];try{l=JSON.parse(localStorage.getItem('sbq'))||[]}catch(e){}
   const d=$('d');
   if(l.length&&!d.value.trim()){
-   d.value='ขอราคาสินค้า\n'+l.map((o,i)=>`${i+1}. ${o.n}${o.s?' '+o.s:''}${o.q?' จำนวน '+o.q:''}`).join('\n');d.rows=Math.min(12,l.length+2);
+   d.value='ขอราคาสินค้า\n'+quoteList();d.rows=Math.min(12,l.length+2);
    const n=[...f.querySelectorAll('input[name=need]')].find(o=>o.value==='ขอใบเสนอราคา');if(n)n.checked=true;
    const p=document.createElement('p');p.className='pd-note';p.textContent=`แนบรายการสินค้า ${l.length} รายการแล้ว ดูหรือแก้ได้ในช่องด้านล่าง`;f.prepend(p);show(1,false);
+   const msg=()=>text().split('\n').filter(x=>!/: -?$/.test(x)).join('\n');
+   document.querySelectorAll('a[href^="https://lin.ee/"]:not(.ln-send)').forEach(a=>lineBtn(a,()=>quoteList()?msg():'',true));
    new MutationObserver(()=>{if(!$('sent').hidden){p.remove();try{localStorage.removeItem('sbq')}catch(e){}}}).observe($('sent'),{attributes:true,attributeFilter:['hidden']});
   }
  }
