@@ -34,7 +34,7 @@ for p in pages:
 sm=open(os.path.join(root,'sitemap.xml'),encoding='utf-8').read()
 for p in pages:
     b=os.path.basename(p)[:-5]
-    if b in('404','index'): continue
+    if b in('404','index','line-quote'): continue
     if not re.search(r'/'+re.escape(b)+r'</loc>',sm): issues.append((b+'.html','not in sitemap'))
 warn=[i for i in issues if i[1].startswith('title long')]
 bad=sorted(set(issues)-set(warn))

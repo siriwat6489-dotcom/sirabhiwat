@@ -35,6 +35,7 @@ function draw(){
   x.type='button';x.setAttribute('aria-label','ลบ '+t.textContent);x.addEventListener('click',()=>{list.splice(i,1);save();(pan.querySelector('button')||tog).focus()});d.append(t,p,x);return d}));
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.pd-chip');if(!b)return;const c=b.closest('.pd-card').dataset,i=list.findIndex(o=>same(o,c.id,b.dataset.s));if(i<0)list.push({id:c.id,n:c.n,s:b.dataset.s,q:''});else list.splice(i,1);save()});
+go.addEventListener('click',()=>goForm('procurement',''));
 const again=()=>{load();draw()};addEventListener('storage',again);addEventListener('pageshow',e=>{if(e.persisted)again()});
 draw();
 })();
