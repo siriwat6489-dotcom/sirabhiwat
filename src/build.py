@@ -61,6 +61,8 @@ def intl(p): return '+66'+p.replace('-','')[1:]
 # LINE Official: ไอดีมาจาก content/contact.json (ไอดีปัจจุบันใช้ลิงก์ย่อ lin.ee เดิม)
 LINE_ID=CT.get('line') or '@620zdzrg'
 LINE_URL='https://lin.ee/YwKJ702' if LINE_ID=='@620zdzrg' else 'https://line.me/R/ti/p/'+LINE_ID.replace('@','%40')
+# QR เพิ่มเพื่อนเป็นไฟล์ที่วาดไว้ของลิงก์ lin.ee ปัจจุบัน ถ้าเปลี่ยนบัญชี LINE ต้องวาดใหม่
+LINE_QR='assets/img/line-qr.png' if LINE_ID=='@620zdzrg' else ''
 LINE_SVG='<svg viewBox="0 0 24 24" width="{0}" height="{0}" aria-hidden="true"><path fill="currentColor" d="M12 2.5C6.5 2.5 2 6.1 2 10.6c0 4 3.6 7.4 8.4 8 .3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6.1c1.5-1.6 2.2-3.2 2.2-4.9C22 6.1 17.5 2.5 12 2.5z"/><path fill="#06C755" d="M7.9 12.9H6.1V9.2a.5.5 0 0 0-1 0v4.2c0 .3.2.5.5.5h2.3a.5.5 0 0 0 0-1zm1.9-3.7a.5.5 0 0 0-1 0v4.2a.5.5 0 0 0 1 0zm4.5 0a.5.5 0 0 0-1 0v2.6l-2.1-2.9a.5.5 0 0 0-.9.3v4.2a.5.5 0 0 0 1 0v-2.6l2.1 2.9a.5.5 0 0 0 .9-.3zm3.7 2.6a.5.5 0 0 0 0-1h-1.8v-.6h1.8a.5.5 0 0 0 0-1h-2.3a.5.5 0 0 0-.5.5v4.2c0 .3.2.5.5.5h2.3a.5.5 0 0 0 0-1h-1.8v-.6z"/></svg>'
 HQ='333 หมู่ที่ 11 ต.ท่าช้าง อ.บางกล่ำ จ.สงขลา 90110'
 BR='55/5 หมู่ที่ 2 ต.ทุ่งบุหลัง อ.ทุ่งหว้า จ.สตูล 91120'
@@ -350,7 +352,7 @@ def page(fn,title,desc,body,extra=''):
 <link rel="stylesheet" href="assets/style.css">{'<link rel="stylesheet" href="assets/home.css">' if fn=="index.html" else ""}
 {LD if fn in ("index.html","contact.html","about.html") else ""}{WEBSITE if fn=="index.html" else ""}{extra}
 </head>
-<body class="pg-{fn[:-5]}">
+<body class="pg-{fn[:-5]}" data-line="{LINE_ID}" data-line-add="{LINE_URL}" data-line-qr="{LINE_QR}">
 <a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
 <header><div class="wrap">
   <a class="logo" href="index.html" aria-label="สิราภิวัฒน์ กรุ๊ป หน้าแรก">
@@ -678,9 +680,10 @@ pages['contact.html']=('ติดต่อ ขอใบเสนอราคา 
       <div class="two"><label>ชื่อผู้ติดต่อ<input id="n" required autocomplete="name"></label><label>เบอร์โทร<input id="p" required inputmode="tel" autocomplete="tel"></label></div>
       <div class="two"><label>บริษัท หรือหน่วยงาน <small>(ไม่บังคับ)</small><input id="c" autocomplete="organization"></label><label>เวลาที่สะดวกให้โทรกลับ<select id="tm"><option>เวลาไหนก็ได้</option><option>ช่วงเช้า</option><option>ช่วงบ่าย</option><option>หลังเลิกงาน</option></select></label></div>
       {CONSENT}<p class="err" id="e3" hidden>กรุณากรอกชื่อ เบอร์โทร และติ๊กยินยอมให้เก็บข้อมูล</p>
-      <div class="nav"><button class="pill p-ghost" type="button" data-back>← ย้อนกลับ</button><button class="pill p-pri" type="submit">{svgi('mail')}ส่งข้อมูล</button></div></fieldset>
-    <div class="done" id="done" hidden tabindex="-1"><h3>เกือบเสร็จแล้ว</h3><p>เครื่องของคุณจะเปิดแอปอีเมลพร้อมข้อความ กดส่งในแอปอีเมลเพื่อให้ข้อมูลถึงเรา ถ้าอีเมลไม่เปิด ให้คัดลอกข้อความด้านล่างแล้วส่งมาที่ {EMAIL} หรือโทร {PHONE1}</p><div id="out"></div><button class="pill p-ghost" type="button" id="cp">คัดลอกข้อความ</button><p><b>ขั้นต่อไป:</b> ทีมงานจะโทรกลับเพื่อสอบถามรายละเอียด และนัดวันสำรวจหน้างาน</p></div>
-    <div class="done" id="sent" hidden tabindex="-1"><h3>ได้รับข้อมูลแล้ว ขอบคุณครับ</h3><p>ทีมงานจะโทรกลับเพื่อสอบถามรายละเอียด และนัดวันสำรวจหน้างาน ถ้ามีรูปหน้างาน แบบ หรือ BOQ ส่งมาเพิ่มได้ที่ {EMAIL} หรือโทร {PHONE1}</p></div>
+      <div class="nav"><button class="pill p-ghost" type="button" data-back>← ย้อนกลับ</button><button class="pill p-pri" type="submit">{svgi('mail')}ส่งข้อมูล</button></div>
+      <p class="ln-alt">หรือส่งรายการเข้า LINE บริษัทเอง <a class="pill p-line ln-send" href="{LINE_URL}">ส่งทาง LINE</a></p></fieldset>
+    <div class="done" id="done" hidden tabindex="-1"><h3>เกือบเสร็จแล้ว</h3><p>เครื่องของคุณจะเปิดแอปอีเมลพร้อมข้อความ กดส่งในแอปอีเมลเพื่อให้ข้อมูลถึงเรา ถ้าอีเมลไม่เปิด ให้คัดลอกข้อความด้านล่างแล้วส่งมาที่ {EMAIL} หรือโทร {PHONE1}</p><div id="out"></div><button class="pill p-ghost" type="button" id="cp">คัดลอกข้อความ</button><p><b>ขั้นต่อไป:</b> ทีมงานจะโทรกลับเพื่อสอบถามรายละเอียด และนัดวันสำรวจหน้างาน</p><p><a class="pill p-line ln-send" href="{LINE_URL}">ส่งทาง LINE แทน</a></p></div>
+    <div class="done" id="sent" hidden tabindex="-1"><h3>ได้รับข้อมูลแล้ว ขอบคุณครับ</h3><p>ทีมงานจะโทรกลับเพื่อสอบถามรายละเอียด และนัดวันสำรวจหน้างาน ถ้ามีรูปหน้างาน แบบ หรือ BOQ ส่งมาเพิ่มได้ที่ {EMAIL} หรือโทร {PHONE1}</p><p><a class="pill p-line ln-send" href="{LINE_URL}">ส่งรายการเดียวกันทาง LINE ด้วย</a></p></div>
   </form>
   <div><h2>หรือคุยกับเราโดยตรง</h2><div class="cinfo">{cinfo}</div></div>
 </div></section>

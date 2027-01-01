@@ -1,6 +1,26 @@
 // remember where the visitor came from (utm or referrer), sent with the form in the 'page' field
 (()=>{try{if(sessionStorage.getItem('src'))return;const q=new URLSearchParams(location.search);let r=['utm_source','utm_medium','utm_campaign'].map(k=>q.get(k)).filter(Boolean).join('/');if(!r&&document.referrer){const h=new URL(document.referrer).hostname;if(h!==location.hostname)r=h}sessionStorage.setItem('src',(r||'direct').slice(0,80))}catch(e){}})();
 const srcTag=()=>{try{return ' | มาจาก: '+(sessionStorage.getItem('src')||'direct')}catch(e){return ''}};
+// ส่งรายการเข้า LINE บริษัท: มือถือเปิดแชตบริษัทพร้อมข้อความ (ลูกค้ากดส่งเอง) คอมคัดลอกข้อความแล้วแสดง QR เพิ่มเพื่อน
+// LINE บนคอมไม่รองรับลิงก์เปิดแชตพร้อมข้อความ: https://developers.line.biz/en/docs/messaging-api/using-line-url-scheme
+window.lineBtn=(a,get)=>{const b=document.body.dataset;
+ a.href=b.lineAdd;a.rel='noopener';
+ a.addEventListener('click',e=>{const t=get();if(!t){e.preventDefault();return}
+  const copy=()=>{try{return navigator.clipboard.writeText(t)}catch(x){return Promise.reject(x)}};
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent))){
+   copy().catch(()=>{});let q=encodeURIComponent(t);
+   if(q.length>5000)q=encodeURIComponent('ขอราคาตามรายการ (วางข้อความที่คัดลอกไว้ต่อจากนี้)');
+   a.href='https://line.me/R/oaMessage/'+encodeURIComponent(b.line)+'/?'+q;return}
+  e.preventDefault();
+  const el=(n,x)=>{const y=document.createElement(n);if(x)y.textContent=x;return y},d=el('dialog'),ta=el('textarea'),ok=el('p','กำลังคัดลอกข้อความ...'),ol=el('ol'),row=el('div'),cp=el('button','คัดลอกอีกครั้ง'),cl=el('button','ปิด'),img=el('img');
+  d.className='ln-box';ta.value=t;ta.readOnly=true;ta.rows=7;ta.setAttribute('aria-label','ข้อความที่จะส่งทาง LINE');
+  img.src=b.lineQr;img.alt='QR เพิ่มเพื่อน LINE บริษัท';img.width=img.height=180;
+  ol.append(el('li','สแกน QR ด้วยมือถือ เพื่อเพิ่มเพื่อน LINE บริษัท (ถ้าเป็นเพื่อนแล้ว ข้ามได้)'),el('li','เปิดแชตบริษัทใน LINE บนคอม วางข้อความ (Ctrl+V) แล้วกดส่ง'));
+  const done=()=>{ok.textContent='คัดลอกข้อความให้แล้ว'},fail=()=>{ok.textContent='คัดลอกอัตโนมัติไม่ได้ กรุณาเลือกข้อความด้านล่างแล้วคัดลอก';ta.select()};
+  cp.type=cl.type='button';cp.className='pill p-pri';cl.className='pill p-ghost';row.className='ln-row';row.append(cl,cp);
+  cp.onclick=()=>copy().then(done,fail);cl.onclick=()=>d.close();d.addEventListener('close',()=>d.remove());
+  d.append(el('h3','ส่งรายการทาง LINE'),ok,img,ol,ta,row);document.body.append(d);d.showModal();copy().then(done,fail);
+ })};
 {
 const $=id=>document.getElementById(id);
 const post=(u,d)=>fetch(u,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)});
@@ -48,6 +68,8 @@ if(f){
   mail()});
  $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('cp').textContent='คัดลอกแล้ว'}catch(err){$('cp').textContent='คัดลอกไม่ได้ กรุณาเลือกข้อความด้านบนเอง'}});
  show(0,false);
+ // ปุ่มส่งทาง LINE ในฟอร์มขอราคา: ต้องเลือกประเภทงานก่อน ชื่อกับเบอร์ไม่บังคับ เพราะแชตบอกตัวตนอยู่แล้ว
+ f.querySelectorAll('.ln-send').forEach(a=>lineBtn(a,()=>{if(!ok(0)){show(0,true);return ''}return text().split('\n').filter(x=>!/: -?$/.test(x)).join('\n')}));
  // รายการขอราคาจากหน้าสินค้า (assets/products.js): เติมลงช่องรายละเอียดให้ ลูกค้าแก้ได้ก่อนส่ง
  if(sv==='procurement'){
   let l=[];try{l=JSON.parse(localStorage.getItem('sbq'))||[]}catch(e){}

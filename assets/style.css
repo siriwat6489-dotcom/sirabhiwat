@@ -861,3 +861,12 @@ footer a:hover{text-decoration:underline}
 .wrap>p.jump:has(>.pill){display:grid;grid-template-columns:1fr 1fr;gap:10px}.jump .pill{margin:0;min-width:0;width:100%;padding-inline:10px}
 .pjtx p.cl{display:none}
 }
+
+/* ส่งรายการเข้า LINE */
+.ln-alt{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 0;color:var(--mute);font-size:14.5px}
+.ln-box{border:0;border-radius:var(--r);padding:22px;width:calc(100vw - 32px);max-width:420px;max-height:92vh;box-sizing:border-box;background:var(--card);color:var(--ink);text-align:center}
+.ln-box::backdrop{background:#0a1f1ecc}.ln-box h3{margin:0 0 6px}.ln-box p{margin:0 0 8px}.ln-box ol{text-align:start;margin:8px 0;padding-inline-start:22px;font-size:15px}
+.ln-box textarea{width:100%;box-sizing:border-box;font:14px/1.6 Anuphan,sans-serif;border:1px solid var(--line);border-radius:12px;padding:10px;resize:vertical}
+.ln-row{display:flex;justify-content:center;gap:10px;margin-top:12px}
+@media(max-width:600px){.pd-row{flex-wrap:wrap;justify-content:center}.pd-row .pd-tog{width:100%}.pd-row .pill{flex:1 1 140px;min-width:0;padding:0 10px}}
+.pd-tog{white-space:nowrap}

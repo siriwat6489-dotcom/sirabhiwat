@@ -18,7 +18,9 @@ if(q){
 const bar=el('div','pd-bar'),pan=el('div','pd-pan'),row=el('div','pd-row'),tog=el('button','pd-tog'),go=el('a','pill p-pri','ขอใบเสนอราคา');
 bar.setAttribute('role','region');bar.setAttribute('aria-label','รายการขอราคา');tog.type='button';tog.setAttribute('aria-expanded','false');pan.hidden=true;go.href='contact?service=procurement#quote';
 if(location.protocol==='file:'||/\.html$/.test(location.pathname))go.href='contact.html?service=procurement#quote';
-row.append(tog,go);bar.append(pan,row);document.body.append(bar);
+const ln=el('a','pill p-line','ส่งทาง LINE');
+lineBtn(ln,()=>'สอบถามราคาสินค้า (จากเว็บไซต์)\n'+list.map((o,i)=>`${i+1}. ${o.n}${o.s?' '+o.s:''}${o.q?' จำนวน '+o.q:''}`).join('\n')+'\n\nชื่อ / หน่วยงาน: ');
+row.append(tog,ln,go);bar.append(pan,row);document.body.append(bar);
 tog.addEventListener('click',()=>{pan.hidden=!pan.hidden;tog.setAttribute('aria-expanded',!pan.hidden);draw()});
 const same=(o,id,s)=>o.id===id&&o.s===s;
 function draw(){
