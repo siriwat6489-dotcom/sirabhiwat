@@ -5,7 +5,7 @@
 import os,re,sys,glob,shutil
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT=sys.argv[1]
 pages={os.path.basename(f)[:-5] for f in glob.glob(ROOT+'/*.html')}-{'404'}
-BAR='<div style="background:#ffbe1a;color:#1d1a08;font:500 14px/1.5 Anuphan,sans-serif;text-align:center;padding:6px 16px">ฉบับทดลอง ยังไม่ขึ้นเว็บจริง และฟอร์มยังไม่ส่งข้อมูล</div>'
+BAR='<div style="background:#f7941d;color:#1d1406;font:500 14px/1.5 Anuphan,sans-serif;text-align:center;padding:6px 16px">ฉบับทดลอง ยังไม่ขึ้นเว็บจริง และฟอร์มยังไม่ส่งข้อมูล</div>'
 SEARCH='<meta name="claude:search" content="Trial copy of a Thai pipe and water system company website, before going live. All pages can be opened: services, products, projects with photos, articles, careers and contact. Dark green header, yellow rounded buttons, white cards.">'
 JS="""<script>addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();const b=e.target.querySelector('[type=submit]');if(b)b.textContent='ฉบับทดลอง ยังไม่ส่งข้อมูล'},true)</script>"""
 def link(m):
