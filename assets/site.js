@@ -6,10 +6,15 @@ const srcTag=()=>{try{return ' | มาจาก: '+(sessionStorage.getItem('src
 // LINE บนคอมไม่รองรับลิงก์เปิดแชตพร้อมข้อความ: https://developers.line.biz/en/docs/messaging-api/using-line-url-scheme
 // plain=true คือปุ่มแอดไลน์ทั่วไป: มีรายการค้างอยู่ให้เปิดกล่อง ไม่มีก็พาไปเพิ่มเพื่อนตามเดิม
 window.quoteList=()=>{try{return (JSON.parse(localStorage.getItem('sbq'))||[]).map((o,i)=>`${i+1}. ${o.n}${o.s?' '+o.s:''}${o.q?' จำนวน '+o.q:''}`).join('\n')}catch(e){return ''}};
+// จำประเภทงานและช่องทางที่เลือกไว้ ให้ฟอร์มในหน้าติดต่อหยิบไปใช้ครั้งเดียว
+window.goForm=(service,via)=>{try{sessionStorage.setItem('sbgo',JSON.stringify({service,via}))}catch(e){}};
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-via]');if(a)goForm('',a.dataset.via)});
 window.lineBtn=(a,get,plain)=>{const b=document.body.dataset;
  if(!plain){a.href='#';a.setAttribute('role','button');a.removeAttribute('target')}
  a.addEventListener('click',e=>{const t=get();if(!t){if(!plain)e.preventDefault();return}
   e.preventDefault();
+  // เปิดทาง LINE แบบอัตโนมัติแล้ว (มี LIFF ID): พาไปกรอกฟอร์ม เลือก LINE ให้ ไม่ต้องคัดลอกวาง
+  if(b.liff){if(window.quoteVia)window.quoteVia('line');else{goForm('procurement','line');location.href=(/\.html$/.test(location.pathname)||location.protocol==='file:'?'contact.html':'contact')+'#quote'}return}
   const phone=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
   const copy=()=>{try{return navigator.clipboard.writeText(t)}catch(x){return Promise.reject(x)}};
   const el=(n,x,c)=>{const y=document.createElement(n);if(x)y.textContent=x;if(c)y.className=c;return y};
@@ -64,19 +69,36 @@ if(f){
  f.classList.add('js');
  const steps=[...f.querySelectorAll('.step')],prog=[...f.querySelectorAll('.prog span')];let k=0;
  const show=(i,move)=>{k=i;steps.forEach((s,j)=>s.hidden=j!==i);prog.forEach((p,j)=>p.classList.toggle('on',j<=i));if(move){f.scrollIntoView({block:'start',behavior:rm?'auto':'smooth'});const x=steps[i].querySelector('input,select,textarea');if(x)x.focus({preventScroll:true})}};
- const q=new URLSearchParams(location.search),sv=q.get('service');
+ const q=new URLSearchParams(location.search),go=(()=>{try{const g=JSON.parse(sessionStorage.getItem('sbgo'));sessionStorage.removeItem('sbgo');return g||{}}catch(e){return {}}})(),sv=q.get('service')||go.service,liff=document.body.dataset.liff;
  if(sv){const r=[...f.querySelectorAll('input[name=t]')].find(o=>o.value===sv);if(r)r.checked=true}
  const typ=()=>{const r=f.querySelector('input[name=t]:checked');return r?r.closest('label').textContent.trim():''};
- const ok=i=>{if(i===0){const v=!!typ();$('e1').hidden=v;return v}if(i===2){const cs=f.querySelector('input[name=consent]');const v=!!($('n').value.trim()&&$('p').value.trim()&&(!cs||cs.checked));$('e3').hidden=v;return v}return true};
+ const ok=i=>{if(i===0){const v=!!typ();$('e1').hidden=v;return v}if(i===2){const cs=f.querySelector('input[name=consent]'),m=[];
+  if(!$('n').value.trim())m.push('ชื่อผู้ติดต่อ');if($('p').value.replace(/\D/g,'').length<9)m.push('เบอร์โทร');
+  if(via()==='doc'){if(!$('c').value.trim())m.push('ชื่อหน่วยงานหรือบริษัท');if(!$('em').value.trim()||!$('em').checkValidity())m.push('อีเมลที่ถูกต้อง')}
+  if(cs&&!cs.checked)m.push('การยินยอมให้เก็บข้อมูล');
+  $('e3').textContent=m.length?'กรุณากรอก: '+m.join(', '):'';$('e3').hidden=!m.length;return !m.length}return true};
+ // ช่องทางตอบกลับ: LINE (มีเมื่อตั้ง LIFF ID แล้ว), เอกสารทางอีเมล, โทรกลับ
+ const via=()=>f.querySelector('input[name=via]:checked').value;
+ const setVia=v=>{if(v==='line'&&!liff)v='call';if(v)f.querySelector(`input[name=via][value=${v}]`).checked=true;v=via();$('docf').hidden=v!=='doc';$('tm-l').hidden=v!=='call';$('c-opt').hidden=v==='doc';$('ln-note').hidden=v!=='line';$('sb').textContent=v==='line'?'ส่ง แล้วรับสรุปใน LINE':'ส่งข้อมูล';$('e3').hidden=true};
+ if(liff){$('via-line').hidden=false;$('ln-alt').hidden=$('ln-again').hidden=true;window.quoteVia=v=>{setVia(v);show(ok(0)?2:0,true)}}
+ f.addEventListener('change',e=>{if(e.target.name==='via')setVia()});
+ setVia(q.get('via')||go.via||(liff&&/Android|iPhone|iPad/i.test(navigator.userAgent)?'line':'call'));
  f.addEventListener('click',e=>{if(e.target.closest('[data-next]')){if(ok(k))show(k+1,true)}else if(e.target.closest('[data-back]'))show(k-1,true)});
  f.addEventListener('change',e=>{if(e.target.name==='t')$('e1').hidden=true});
- const text=()=>{const v=id=>$(id).value.trim(),need=f.querySelector('input[name=need]:checked');return `${need?need.value:'ติดต่อ'}\nประเภทงาน: ${typ()}\nจังหวัด: ${v('w')}\nรายละเอียด: ${v('d')||'-'}\nขนาดงาน: ${v('z')||'-'}\n\nชื่อ: ${v('n')}\nโทร: ${v('p')}\nบริษัท/หน่วยงาน: ${v('c')||'-'}\nสะดวกให้โทรกลับ: ${v('tm')}`};
+ const text=()=>{const v=id=>$(id).value.trim(),need=f.querySelector('input[name=need]:checked');return `${need?need.value:'ติดต่อ'}\nประเภทงาน: ${typ()}\nจังหวัด: ${v('w')}\nรายละเอียด: ${v('d')||'-'}\nขนาดงาน: ${v('z')||'-'}\n\nชื่อ: ${v('n')}\nโทร: ${v('p')}\nบริษัท/หน่วยงาน: ${v('c')||'-'}\n`+(via()==='doc'?`ตอบกลับทางอีเมล: ${v('em')}\nต้องใช้ภายใน: ${v('du')||'-'}\nระบุในใบเสนอราคา: ${v('bt')||'-'}`:via()==='line'?'ตอบกลับทาง: LINE':`สะดวกให้โทรกลับ: ${v('tm')}`)};
  f.addEventListener('submit',e=>{e.preventDefault();if(!ok(0)){show(0,true);return}if(!ok(2)){show(2,true);return}
   const t=text();steps.forEach(s=>s.hidden=true);f.querySelector('.prog').hidden=true;
   const need=f.querySelector('input[name=need]:checked');
   const mail=()=>{$('out').textContent=t;$('done').hidden=false;$('done').focus();location.href='mailto:sirabhiwat.group@gmail.com?subject='+encodeURIComponent((need?need.value:'ติดต่อ')+': '+typ())+'&body='+encodeURIComponent(t)};
+  const ch=via(),rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))],dt=new Date(),p2=n=>String(n).padStart(2,'0');
+  const ref='Q'+p2((dt.getFullYear()+543)%100)+p2(dt.getMonth()+1)+p2(dt.getDate())+'-'+rnd(4).map(x=>'23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[x%32]).join(''),key=rnd(16).map(x=>x.toString(16).padStart(2,'0')).join('');
+  const sent=()=>{$('rf').textContent=ref;$('sent').querySelectorAll('[data-s]').forEach(x=>x.hidden=x.dataset.s!==ch);
+   if(ch==='line'){$('st').textContent='บันทึกคำขอแล้ว';$('lg').href=liff==='demo'?'line-quote.html':'https://liff.line.me/'+liff+'?k='+key;if(liff==='demo')try{sessionStorage.setItem('sbdemo',JSON.stringify({ref,text:t}))}catch(x){}}
+   if(ch==='doc'){$('emo').textContent=$('em').value.trim();$('ml').href+='?subject='+encodeURIComponent(`[${ref}] ขอใบเสนอราคา ${$('c').value.trim()}`)+'&body='+encodeURIComponent(`อ้างถึงคำขอเลขที่ ${ref}\n\nแนบ TOR / แบบ / BOQ\n`)}
+   $('sent').hidden=false;$('sent').focus()};
+  if(f.dataset.demo!==undefined){sent();return}
   if(f.dataset.api){const v=id=>$(id).value.trim(),hp=f.querySelector('input[name=website]');
-   post(f.dataset.api,{form:'quote',need:need?need.value:'',type:typ(),province:v('w'),detail:v('d'),size:v('z'),name:v('n'),phone:v('p'),org:v('c'),time:v('tm'),consent:'ยินยอม',page:location.pathname+srcTag(),website:hp?hp.value:''}).then(()=>{$('sent').hidden=false;$('sent').focus()}).catch(mail);return}
+   post(f.dataset.api,{form:'quote',need:need?need.value:'',type:typ(),province:v('w'),detail:v('d'),size:v('z'),name:v('n'),phone:v('p'),org:v('c'),time:ch==='call'?v('tm'):'',via:ch,ref,k:ch==='line'?key:'',email:ch==='doc'?v('em'):'',due:ch==='doc'?v('du'):'',billto:ch==='doc'?v('bt'):'',consent:'ยินยอม',page:location.pathname+srcTag(),website:hp?hp.value:''}).then(sent).catch(mail);return}
   mail()});
  $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('cp').textContent='คัดลอกแล้ว'}catch(err){$('cp').textContent='คัดลอกไม่ได้ กรุณาเลือกข้อความด้านบนเอง'}});
  show(0,false);

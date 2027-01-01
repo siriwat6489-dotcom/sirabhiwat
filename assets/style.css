@@ -889,3 +889,13 @@ footer .copy{color:var(--mute);border-color:var(--line)}
 }
 .ln-box .ln-ok{font-weight:600;color:var(--pri)}.ln-main{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0}
 .ln-main .pill{flex:1 1 140px;min-width:0;padding:0 14px;justify-content:center;text-decoration:none}.ln-box .ln-row .pill{flex:1 1 0;min-width:0;width:auto;margin:0;padding:0 10px;justify-content:center}
+
+/* ฟอร์มขอราคา: เลือกช่องทางตอบกลับ และหน้ารับสรุปใน LINE */
+.via{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.via-o{position:relative;display:flex;gap:10px;align-items:flex-start;padding:14px;border:1.5px solid var(--line);border-radius:var(--r);cursor:pointer}.via-o[hidden]{display:none}
+.via-o input{min-height:0;width:20px;height:20px;margin:3px 0 0;flex:none}.via-o b,.via-o small{display:block}.via-o b{color:var(--navy);font-weight:600}
+.via-o:has(:checked){border-color:var(--pri);background:var(--light)}.via-o:has(:focus-visible){outline:3px solid #f7941d}
+.docf{display:grid;gap:14px}.docf[hidden],.two label[hidden],.ln-alt[hidden]{display:none}.two:has(>label[hidden]){grid-template-columns:1fr}
+.refno{font:700 22px Anuphan,sans-serif;color:var(--navy);letter-spacing:.02em;white-space:nowrap}.done [data-s]{display:grid;gap:10px}.done [data-s][hidden]{display:none}.done b{overflow-wrap:anywhere}
+.lq{max-width:560px;text-align:center}.lq h1{color:var(--navy);font-size:clamp(24px,6vw,32px)}.lq pre{white-space:pre-wrap;overflow-wrap:anywhere;text-align:start;font:15px/1.7 Anuphan,sans-serif;background:var(--light);border:1px solid var(--line);border-radius:var(--r);padding:16px}.lq .cta{justify-content:center}.lq .pill[hidden]{display:none}
+.done{align-content:start}.nw{white-space:nowrap}

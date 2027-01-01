@@ -61,6 +61,8 @@ def intl(p): return '+66'+p.replace('-','')[1:]
 # LINE Official: ไอดีมาจาก content/contact.json (ไอดีปัจจุบันใช้ลิงก์ย่อ lin.ee เดิม)
 LINE_ID=CT.get('line') or '@620zdzrg'
 LINE_URL='https://lin.ee/YwKJ702' if LINE_ID=='@620zdzrg' else 'https://line.me/R/ti/p/'+LINE_ID.replace('@','%40')
+# LIFF ID ของฟอร์มขอราคาที่ส่งสรุปเข้า LINE (content/contact.json ช่อง liff) ว่าง = ปิดทาง LINE ใช้กล่องคัดลอกแบบเดิม
+LIFF_ID=CT.get('liff') or ''
 # QR เพิ่มเพื่อนเป็นไฟล์ที่วาดไว้ของลิงก์ lin.ee ปัจจุบัน ถ้าเปลี่ยนบัญชี LINE ต้องวาดใหม่
 LINE_QR='assets/img/line-qr.png' if LINE_ID=='@620zdzrg' else ''
 LINE_SVG='<svg viewBox="0 0 24 24" width="{0}" height="{0}" aria-hidden="true"><path fill="currentColor" d="M12 2.5C6.5 2.5 2 6.1 2 10.6c0 4 3.6 7.4 8.4 8 .3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6.1c1.5-1.6 2.2-3.2 2.2-4.9C22 6.1 17.5 2.5 12 2.5z"/><path fill="#06C755" d="M7.9 12.9H6.1V9.2a.5.5 0 0 0-1 0v4.2c0 .3.2.5.5.5h2.3a.5.5 0 0 0 0-1zm1.9-3.7a.5.5 0 0 0-1 0v4.2a.5.5 0 0 0 1 0zm4.5 0a.5.5 0 0 0-1 0v2.6l-2.1-2.9a.5.5 0 0 0-.9.3v4.2a.5.5 0 0 0 1 0v-2.6l2.1 2.9a.5.5 0 0 0 .9-.3zm3.7 2.6a.5.5 0 0 0 0-1h-1.8v-.6h1.8a.5.5 0 0 0 0-1h-2.3a.5.5 0 0 0-.5.5v4.2c0 .3.2.5.5.5h2.3a.5.5 0 0 0 0-1h-1.8v-.6z"/></svg>'
@@ -352,7 +354,7 @@ def page(fn,title,desc,body,extra=''):
 <link rel="stylesheet" href="assets/style.css">{'<link rel="stylesheet" href="assets/home.css">' if fn=="index.html" else ""}
 {LD if fn in ("index.html","contact.html","about.html") else ""}{WEBSITE if fn=="index.html" else ""}{extra}
 </head>
-<body class="pg-{fn[:-5]}" data-line="{LINE_ID}" data-line-add="{LINE_URL}" data-line-qr="{LINE_QR}">
+<body class="pg-{fn[:-5]}" data-line="{LINE_ID}" data-line-add="{LINE_URL}" data-line-qr="{LINE_QR}" data-liff="{LIFF_ID}">
 <a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
 <header><div class="wrap">
   <a class="logo" href="index.html" aria-label="สิราภิวัฒน์ กรุ๊ป หน้าแรก">
@@ -435,10 +437,10 @@ def photo(w,cls=''):
     c,im,h,pl,_=w
     return f'<figure class="ph {cls}">{plink(im,f'<img src="assets/img/{im}.jpg" loading="lazy" alt="{h} {pl} ผลงานบริษัท สิราภิวัฒน์ กรุ๊ป">')}<figcaption>{plink(im,credit(pl)+(" · ดูโครงการ →" if projof(im) else ""),"caplink")}</figcaption></figure>'
 def contactlist(): return f'<dl class="qct"><div><dt>โทร</dt><dd><a href="tel:{TEL1}">{PHONE1}</a> {WHO1}<br><a href="tel:{PHONE2.replace("-","")}">{PHONE2}</a> {WHO2}</dd></div><div><dt>อีเมล</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div><div><dt>สำนักงานใหญ่</dt><dd>{HQ}</dd></div><div><dt>สาขา</dt><dd>{BR}</dd></div></dl>'
-def band(h='ขอใบเสนอราคา',p='ระบุปริมาณงาน สถานที่ และวันที่ต้องใช้เอกสาร เราออกใบเสนอราคาในนามบริษัทให้ตามนั้น',svc=''):
+def band(h='ขอใบเสนอราคา',p='ระบุปริมาณงาน สถานที่ และวันที่ต้องใช้เอกสาร เราออกใบเสนอราคาในนามบริษัทให้ตามนั้น',svc='',via='',go='ขอใบเสนอราคา'):
     q=f'?service={svc}' if svc else ''
     return f'''<section class="band"><div class="wrap qbox"><div><h2>{h}</h2><p>{p}</p>
-  <div class="cta"><a class="pill p-pri" href="contact.html{q}#quote">ขอใบเสนอราคา</a><a class="pill p-out" href="{LINE_URL}" target="_blank" rel="noopener">เพิ่มเพื่อนใน LINE</a></div></div>{contactlist()}</div></section>'''
+  <div class="cta"><a class="pill p-pri" href="contact.html{q}#quote"{f' data-via="{via}"' if via else ''}>{go}</a><a class="pill p-out" href="{LINE_URL}" target="_blank" rel="noopener">เพิ่มเพื่อนใน LINE</a></div></div>{contactlist()}</div></section>'''
 def feat(): return '<div class="feat">'+''.join(f'<div>{ico(k)}<div><h3>{h}</h3><p>{p}</p></div></div>' for k,h,p in FEAT)+'</div>'
 def faqblock(items): return '<div class="faq">'+''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in items)+'</div>'
 def faq_ld(items): return ldj({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in items]})
@@ -566,7 +568,7 @@ for g in SEG:
 <section class="alt"><div class="wrap"><h2>บริการที่ตรงกับ{g["h"]}</h2>{cards(g["svc"])}</div></section>
 <section><div class="wrap center"><h2>3 ขั้นตอน จบในทีมเดียว</h2>{steps3()}</div></section>
 {artlist([AF[x] for x in SEGART.get(g['id'],[]) if x in AF],'บทความที่น่าอ่าน','alt')}
-{band()}''',crumbs_ld(trail))
+{band('ขอใบเสนอราคาเป็นเอกสาร','ไม่ต้องใช้ LINE กรอกแบบฟอร์ม ระบุวันที่ต้องใช้เอกสาร แล้วส่ง TOR หรือ BOQ ตามมาทางอีเมล เราตอบกลับทางอีเมลของหน่วยงาน',via='doc',go='ขอเอกสารทางอีเมล') if g['id']=='government' else band()}''',crumbs_ld(trail))
 
 
 # ---------- Company Profile (disclosure style)
@@ -676,14 +678,20 @@ pages['contact.html']=('ติดต่อ ขอใบเสนอราคา 
       <label>ขนาดงานโดยประมาณ <small>(ไม่บังคับ)</small><input id="z" placeholder="เช่น ท่อ HDPE 110 มม. ยาว 500 เมตร"></label>
       <p class="hint">{'มีรูปหน้างาน แบบ หรือ BOQ? ส่งมาเพิ่มทางอีเมลหลังส่งฟอร์มได้เลย' if FORM_URL else 'มีรูปหน้างาน แบบ หรือ BOQ? แนบมากับอีเมลที่จะเปิดขึ้นตอนกดส่งได้เลย'}</p>
       <div class="nav"><button class="pill p-ghost" type="button" data-back>← ย้อนกลับ</button><button class="pill p-pri" type="button" data-next>ถัดไป →</button></div></fieldset>
-    <fieldset class="step" data-step="3"><legend>3. ให้เราติดต่อกลับทางไหน?</legend>
+    <fieldset class="step" data-step="3"><legend>3. ให้เราตอบกลับทางไหน?</legend>
+      <div class="via" role="radiogroup" aria-label="ช่องทางตอบกลับ"><label class="via-o" id="via-line" hidden><input type="radio" name="via" value="line"><span><b>LINE</b><small>รับสรุปรายการในแชต แล้วคุยต่อกับเราได้เลย</small></span></label><label class="via-o"><input type="radio" name="via" value="doc"><span><b>เอกสารทางอีเมล</b><small>สำหรับหน่วยงานราชการและฝ่ายจัดซื้อ ไม่ต้องใช้ LINE</small></span></label><label class="via-o"><input type="radio" name="via" value="call" checked><span><b>โทรกลับ</b><small>เลือกช่วงเวลาที่สะดวกได้</small></span></label></div>
       <div class="two"><label>ชื่อผู้ติดต่อ<input id="n" required autocomplete="name"></label><label>เบอร์โทร<input id="p" required inputmode="tel" autocomplete="tel"></label></div>
-      <div class="two"><label>บริษัท หรือหน่วยงาน <small>(ไม่บังคับ)</small><input id="c" autocomplete="organization"></label><label>เวลาที่สะดวกให้โทรกลับ<select id="tm"><option>เวลาไหนก็ได้</option><option>ช่วงเช้า</option><option>ช่วงบ่าย</option><option>หลังเลิกงาน</option></select></label></div>
-      {CONSENT}<p class="err" id="e3" hidden>กรุณากรอกชื่อ เบอร์โทร และติ๊กยินยอมให้เก็บข้อมูล</p>
-      <div class="nav"><button class="pill p-ghost" type="button" data-back>← ย้อนกลับ</button><button class="pill p-pri" type="submit">{svgi('mail')}ส่งข้อมูล</button></div>
-      <p class="ln-alt">หรือส่งรายการเข้า LINE บริษัทเอง <a class="pill p-line ln-send" href="{LINE_URL}">ส่งทาง LINE</a></p></fieldset>
+      <div class="two"><label>บริษัท หรือหน่วยงาน <small id="c-opt">(ไม่บังคับ)</small><input id="c" autocomplete="organization"></label><label id="tm-l">เวลาที่สะดวกให้โทรกลับ<select id="tm"><option>เวลาไหนก็ได้</option><option>ช่วงเช้า</option><option>ช่วงบ่าย</option><option>หลังเลิกงาน</option></select></label></div>
+      <div class="docf" id="docf" hidden><div class="two"><label>อีเมลที่ให้ส่งเอกสาร<input id="em" type="email" autocomplete="email" inputmode="email"></label><label>ต้องใช้เอกสารภายในวันที่ <small>(ไม่บังคับ)</small><input id="du" type="date"></label></div>
+      <label>ชื่อและที่อยู่ที่ให้ระบุในใบเสนอราคา <small>(ไม่บังคับ)</small><textarea id="bt" rows="2" placeholder="เช่น เรียน นายกองค์การบริหารส่วนตำบล... พร้อมที่อยู่"></textarea></label><p class="hint">มี TOR แบบ หรือ BOQ ส่งตามทางอีเมลได้หลังกดส่ง โดยอ้างเลขที่คำขอที่ระบบให้</p></div>
+      {CONSENT}<p class="hint" id="ln-note" hidden>เมื่อเลือก LINE เราจะเก็บชื่อและรหัสผู้ใช้ LINE ของคุณ เพื่อส่งสรุปรายการนี้เท่านั้น</p><p class="err" id="e3" role="alert" hidden></p>
+      <div class="nav"><button class="pill p-ghost" type="button" data-back>← ย้อนกลับ</button><button class="pill p-pri" type="submit">{svgi('mail')}<span id="sb">ส่งข้อมูล</span></button></div>
+      <p class="ln-alt" id="ln-alt">หรือส่งรายการเข้า LINE บริษัทเอง <a class="pill p-line ln-send" href="{LINE_URL}">ส่งทาง LINE</a></p></fieldset>
     <div class="done" id="done" hidden tabindex="-1"><h3>เกือบเสร็จแล้ว</h3><p>เครื่องของคุณจะเปิดแอปอีเมลพร้อมข้อความ กดส่งในแอปอีเมลเพื่อให้ข้อมูลถึงเรา ถ้าอีเมลไม่เปิด ให้คัดลอกข้อความด้านล่างแล้วส่งมาที่ {EMAIL} หรือโทร {PHONE1}</p><div id="out"></div><button class="pill p-ghost" type="button" id="cp">คัดลอกข้อความ</button><p><b>ขั้นต่อไป:</b> ทีมงานจะโทรกลับเพื่อสอบถามรายละเอียด และนัดวันสำรวจหน้างาน</p><p><a class="pill p-line ln-send" href="{LINE_URL}">ส่งทาง LINE แทน</a></p></div>
-    <div class="done" id="sent" hidden tabindex="-1"><h3>ได้รับข้อมูลแล้ว ขอบคุณครับ</h3><p>ทีมงานจะโทรกลับเพื่อสอบถามรายละเอียด และนัดวันสำรวจหน้างาน ถ้ามีรูปหน้างาน แบบ หรือ BOQ ส่งมาเพิ่มได้ที่ {EMAIL} หรือโทร {PHONE1}</p><p><a class="pill p-line ln-send" href="{LINE_URL}">ส่งรายการเดียวกันทาง LINE ด้วย</a></p></div>
+    <div class="done" id="sent" hidden tabindex="-1"><h3 id="st">ส่งคำขอแล้ว ขอบคุณครับ</h3><p>เลขที่คำขอ <b class="refno" id="rf"></b></p>
+      <div data-s="call"><p>ทีมงานจะโทรกลับเพื่อสอบถามรายละเอียด และนัดวันสำรวจหน้างาน ถ้ามีรูปหน้างาน แบบ หรือ BOQ ส่งมาเพิ่มได้ที่ {EMAIL} โดยอ้างเลขที่นี้ หรือโทร {PHONE1}</p><p id="ln-again"><a class="pill p-line ln-send" href="{LINE_URL}">ส่งรายการเดียวกันทาง LINE ด้วย</a></p></div>
+      <div data-s="doc" hidden><p>เราจะตอบกลับทางอีเมล <b id="emo"></b></p><p>มี TOR แบบ หรือ BOQ ส่งมาที่ <b>{EMAIL}</b> และใส่เลขที่คำขอในหัวข้ออีเมล ถ้าเรื่องด่วน โทร <span class="nw">{PHONE1}</span></p><p><a class="pill p-pri" id="ml" href="mailto:{EMAIL}">{svgi('mail')}เปิดอีเมลเพื่อแนบไฟล์</a></p></div>
+      <div data-s="line" hidden><p>เหลืออีกขั้นเดียว กดปุ่มด้านล่างเพื่อรับสรุปรายการในแชต LINE ถ้ายังไม่เป็นเพื่อนกับบริษัท LINE จะให้กดเพิ่มเพื่อนก่อน</p><p><a class="pill p-line" id="lg" href="{LINE_URL}">{LINE_SVG.format(18)}รับสรุปใน LINE</a></p><p class="hint">ไม่สะดวกเปิด LINE ก็ไม่เป็นไร เราได้รับคำขอแล้ว และจะโทรกลับตามเบอร์ที่ให้ไว้</p></div></div>
   </form>
   <div><h2>หรือคุยกับเราโดยตรง</h2><div class="cinfo">{cinfo}</div></div>
 </div></section>
@@ -755,6 +763,10 @@ for i in HIDDEN:
 # ลิงก์เก่า service-procurement ย้ายมาหน้าสินค้า
 open(f'{OUT}/service-procurement.html','w').write(f'<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>ย้ายไปหน้าสินค้า</title><meta http-equiv="refresh" content="0; url=products"><link rel="canonical" href="{url("products.html")}"></head><body><a href="products">ไปหน้าสินค้า</a></body></html>')
 _nf=cleanlinks(page('404.html','ไม่พบหน้านี้ | สิราภิวัฒน์ กรุ๊ป','ไม่พบหน้าที่คุณค้นหา','<section class="sec"><div class="wrap" style="text-align:center;padding:60px 0"><p class="lead"><b>404</b></p><h1>ไม่พบหน้าที่คุณค้นหา</h1><p class="lead">ลิงก์อาจถูกย้ายหรือพิมพ์ผิด ลองเริ่มจากหน้าแรก หรือติดต่อเราโดยตรง</p><p><a class="pill p-pri" href="index.html">กลับหน้าแรก</a> <a class="pill p-ghost" href="contact.html">ติดต่อเรา</a></p></div></section>'))
+# หน้ารับสรุปใน LINE (เปิดผ่าน https://liff.line.me/<LIFF ID>?k=...) ไม่ให้ Google เก็บ และไม่อยู่ใน sitemap
+_lq=cleanlinks(glue(page('line-quote.html','รับสรุปคำขอราคาใน LINE | สิราภิวัฒน์ กรุ๊ป','ส่งสรุปคำขอราคาเข้าแชต LINE ของคุณ',f'''<section><div class="wrap lq" id="lq" data-api="{FORM_URL}"><h1>สรุปคำขอราคาใน LINE</h1><p id="lq-m" role="status">กำลังเตรียมสรุปรายการ...</p><pre id="lq-t" hidden></pre><p class="cta"><a class="pill p-line" id="lq-add" href="{LINE_URL}" target="_blank" rel="noopener" hidden>1. เพิ่มเพื่อนบริษัท</a><button class="pill p-pri" type="button" id="lq-go" hidden>ลองอีกครั้ง</button><a class="pill p-line" id="lq-chat" href="https://line.me/R/oaMessage/{LINE_ID.replace('@','%40')}/" hidden>เปิดแชตบริษัท</a></p><p class="hint">ติดขัดตรงไหน โทร <a href="tel:{TEL1}">{PHONE1}</a> ได้เลย คำขอของคุณบันทึกไว้แล้ว</p></div></section>''')))
+_lq=_lq.replace('<head>','<head><meta name="robots" content="noindex">',1).replace('<script src="assets/site.js"></script>','<script src="assets/site.js"></script><script src="assets/line-quote.js"></script>',1)
+if not PREVIEW: open(f'{OUT}/line-quote.html','w').write(_lq)
 _nf=_nf.replace('<head>','<head><base href="/"><meta name="robots" content="noindex">',1)
 if not PREVIEW: open(f'{OUT}/404.html','w').write(_nf)
 if not PREVIEW: open(f'{OUT}/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n')

@@ -7,7 +7,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT=sys.argv[1
 pages={os.path.basename(f)[:-5] for f in glob.glob(ROOT+'/*.html')}-{'404'}
 BAR='<div style="background:#f7941d;color:#1d1406;font:500 14px/1.5 Anuphan,sans-serif;text-align:center;padding:6px 16px">ฉบับทดลอง ยังไม่ขึ้นเว็บจริง และฟอร์มยังไม่ส่งข้อมูล</div>'
 SEARCH='<meta name="claude:search" content="Trial copy of a Thai pipe and water system company website, before going live. All pages can be opened: services, products, projects with photos, articles, careers and contact. Dark green header, yellow rounded buttons, white cards.">'
-JS="""<script>addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();const b=e.target.querySelector('[type=submit]');if(b)b.textContent='ฉบับทดลอง ยังไม่ส่งข้อมูล'},true)</script>"""
+JS="""<script>addEventListener('submit',e=>{if(e.target.id==='f')return;e.preventDefault();e.stopImmediatePropagation();const b=e.target.querySelector('[type=submit]');if(b)b.textContent='ฉบับทดลอง ยังไม่ส่งข้อมูล'},true)</script>"""
 def link(m):
     h=m.group(2)
     if h in('/','./'): return m.group(1)+'index.html"'
@@ -19,7 +19,8 @@ for p in sorted(pages):
     s=re.sub(r'(<a\b[^>]*?\shref=")([^"]*)"',link,s)
     s=re.sub(r'<link rel="canonical"[^>]*>|<meta name="google-site-verification"[^>]*>|<script type="application/ld\+json">.*?</script>','',s,flags=re.S)
     s=re.sub(r'(http-equiv="refresh" content="[^"]*url=)(?:https?://[^/"]+)?/?([\w-]+)"',r'\1\2.html"',s)
-    s=re.sub(r' data-api="[^"]*"','',s)
+    s=re.sub(r' data-api="[^"]*"','',s).replace('<form id="f"','<form id="f" data-demo',1)
+    s=re.sub(r'data-liff="[^"]*"','data-liff="demo"',s)   # ฉบับทดลองโชว์ทาง LINE ด้วยข้อมูลตัวอย่าง
     s=s.replace('</title>','</title>'+(SEARCH if p=='index' else '')+'<meta name="robots" content="noindex,nofollow">',1)
     s=re.sub(r'(<body[^>]*>)',lambda m:m.group(1)+BAR,s,count=1).replace('</body>',JS+'</body>')
     used|=set(re.findall(r'assets/[\w./-]+\.\w+',s)); open(f'{OUT}/{p}.html','w',encoding='utf-8').write(s)
